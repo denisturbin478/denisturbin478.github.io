@@ -788,6 +788,26 @@ html body .site-shell .community-post > .spin-icon { grid-row: 1 / span 3; align
 html body .site-shell .profile-proof-stats:has(> .spin-icon) { position: relative; padding-left: 56px; min-height: 44px; }
 html body .site-shell .profile-proof-stats > .spin-icon { position: absolute; left: 0; top: 50%; margin-top: -22px; }
 
+/* ---------- Awards: a turning cup and star, one row each. The whole row is the link ---------- */
+html body .site-shell .sidebar .profile-awards { margin-top: 24px; }
+html body .site-shell .sidebar .profile-awards-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+html body .site-shell .sidebar .profile-awards-list > li { margin: 0; padding: 0; }
+html body .site-shell .sidebar .profile-awards-list > li + li { margin-top: 12px; padding-top: 12px; border-top: 1px dotted var(--led-rule); }
+html body .site-shell .sidebar .profile-award { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: start; color: var(--led-2); text-decoration: none; }
+html body .site-shell .sidebar .profile-award-copy { display: grid; min-width: 0; }
+html body .site-shell .sidebar .profile-award-copy > strong { color: #fff; font-weight: inherit; text-transform: uppercase; }
+html body .site-shell .sidebar .profile-award-copy > small { color: var(--led-3); }
+html body .site-shell .sidebar .profile-award-copy > em { color: #fff; font-style: normal; text-transform: uppercase; }
+html body .site-shell .sidebar .profile-award-copy > em::after { content: " \2192"; }
+html[dir=rtl] body .site-shell .sidebar .profile-award-copy > em::after { content: " \2190"; }
+html body .site-shell .sidebar .profile-award:is(:hover, :focus-visible) .profile-award-copy > strong { background: var(--lit) var(--lit-mesh); color: #000; justify-self: start; }
+html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotted #fff; outline-offset: 4px; }
+@media (max-width: 809px) {
+  body:is([data-page=home], [data-page=work]) .site-shell .sidebar .profile-awards { grid-column: 1 / -1; order: 9; margin-top: 16px; }
+  /* Phones keep the prize only, so the work still starts soon. */
+  body:is([data-page=home], [data-page=work]) .site-shell .sidebar .profile-awards-list > li + li { display: none; }
+}
+
 /* ---------- The pictures on the tube switch on like little sets when the start-up hands over: a line of light that opens, tilting up into place ---------- */
 @media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
   html.booted body .site-shell .main-pane .case-masonry { perspective: 1400px; }
