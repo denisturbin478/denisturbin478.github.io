@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="same-origin">
+<title>HUMAN emails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#F7F7F1;color:#1B1B19;font:400 15px/22px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #006B8F;outline-offset:2px}
+.app{display:grid;grid-template-columns:372px minmax(0,1fr);height:100vh;height:100dvh}
+.side{overflow-y:auto;padding:28px 12px 32px 16px;overscroll-behavior:contain}
+.side header{padding:0 12px 4px}
+.logo{display:block;width:148px;height:auto}
+h1{margin:28px 0 0;font-size:34px;line-height:38px;font-weight:500;letter-spacing:-.045em}
+.intro{margin:8px 0 0;color:#56564E;text-wrap:pretty}
+h2{margin:28px 12px 8px;font-size:14px;line-height:20px;font-weight:500;color:#56564E}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.row{display:block;padding:12px;border-radius:16px;text-decoration:none}
+.row:hover{background:#EFEFE8}
+.row[aria-current=true]{background:#1B1B19;color:#fff}
+.row b{display:block;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.row span{display:block;margin-top:2px;font-size:14px;line-height:20px;color:#56564E}
+.row[aria-current=true] span{color:#C9C9C0}
+.main{display:flex;flex-direction:column;min-width:0;padding:16px 16px 16px 4px}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;background:#EAEAE2;border-radius:24px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:16px 16px 16px 24px}
+.head{flex:1;min-width:0}
+.head strong{display:block;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head span{display:block;font-size:14px;line-height:20px;color:#56564E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:flex;background:#F7F7F1;border-radius:22px;padding:4px}
+.seg button{height:36px;padding:0 16px;border:0;border-radius:18px;background:none;font-weight:500;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#1B1B19;color:#fff}
+.ic{width:44px;height:44px;border:0;border-radius:22px;background:#F7F7F1;display:grid;place-items:center;cursor:pointer;flex:none}
+.ic:disabled{opacity:.4;cursor:default}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:0 24px 24px;overscroll-behavior:contain}
+.frame{display:block;margin:0 auto;border:0;width:100%;max-width:720px;height:900px;border-radius:16px;background:#F7F7F1}
+.phone .frame{max-width:390px;border-radius:24px}
+@media (max-width:1100px){.app{grid-template-columns:320px minmax(0,1fr)}}
+@media (max-width:860px){
+ .app{display:block;height:auto}
+ .side{overflow:visible;padding:24px 4px 32px}
+ .main{display:none;padding:0}
+ .open .side{display:none}
+ .open .main{display:flex;height:100vh;height:100dvh}
+ .stage{border-radius:0;background:#F7F7F1}
+ .bar{padding:8px 12px;background:#EAEAE2}
+ .bar .ic{background:#F7F7F1}
+ .back{display:grid}
+ .seg{display:none}
+ .head strong{font-size:15px;line-height:20px}
+ .head span{font-size:13px;line-height:18px}
+ .scroll{padding:0}
+ .frame,.phone .frame{max-width:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <nav class="side" aria-label="Emails">
+  <header>
+   <img class="logo" src="https://framerusercontent.com/images/DlC6vJtse2qQN292VReKN49Onpk.png" alt="HUMAN">
+   <h1>Emails</h1>
+   <p class="intro" id="intro"></p>
+  </header>
+  <div id="list"></div>
+ </nav>
+ <main class="main">
+  <div class="stage" id="stage">
+   <div class="bar">
+    <button class="ic back" id="back" aria-label="All emails"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="head" aria-live="polite"><strong id="t"></strong><span id="p"></span></div>
+    <div class="seg" role="group" aria-label="Screen size"><button data-m="desktop" aria-pressed="true">Desktop</button><button data-m="phone" aria-pressed="false">Phone</button></div>
+    <button class="ic" id="prev" aria-label="Previous email"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ic" id="next" aria-label="Next email"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+   </div>
+   <div class="scroll" id="scroll"></div>
+  </div>
+ </main>
+</div>
+<script>
+const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Joins the waitlist"}, {"s": "welcome-early", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Already on the waitlist"}, {"s": "launch-day", "t": "HUMAN is live", "p": "You joined the waitlist. Today the assessment opens.", "w": "December 28"}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "p": "The first 50 people to start care with HUMAN become founding members.", "w": "Day 2"}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "p": "From the first form to the 90-day report: the six parts of the programme.", "w": "Day 4"}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "p": "Hormone health for men and for women, medical weight management and longevity care. The waitlist is open.", "w": "Care areas"}, {"s": "still-deciding", "t": "Still deciding? Take your time", "p": "There is no clock on this. Here is how HUMAN works, whenever you are ready.", "w": "Not decided yet"}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "p": "Your HUMAN assessment is ready when you are. The rest takes a few minutes.", "w": "Assessment not finished"}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "p": "You can ask your clinician about an add-on to your plan. Here is how that works.", "w": "Before checkout"}]}, {"g": "Week 1", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "p": "Thank you for joining. Here is what happens in your first 90 days, in order.", "w": "New patient"}, {"s": "your-labs", "t": "Your labs, without the guesswork", "p": "Four short steps, from booking your visit to hearing from your clinician.", "w": "Labs"}, {"s": "start-guide", "t": "Your start guide is here", "p": "Three things to do today, what the first weeks look like, and where to send a question.", "w": "Delivery day"}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "p": "One week in. Here is how the short check-ins work, and where to send questions.", "w": "One week in"}]}, {"g": "Month 1", "m": [{"s": "check-in-1", "t": "Six taps: how are you, really?", "p": "Six quick scores just below. It takes about a minute.", "w": "Day 16"}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "p": "A short look back at your first month, what comes in month two, and your refill reminder.", "w": "End of month 1"}]}, {"g": "Month 2", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "p": "A few quick scores, about a minute. Plus what comes next in month 2.", "w": "Check-in 3"}, {"s": "month-2", "t": "Keep one thing, change one thing", "p": "Month two is done: a short summary, a refill reminder and one question for you.", "w": "End of month 2"}]}, {"g": "Month 3", "m": [{"s": "check-in-5", "t": "Five good questions for your clinician", "p": "Your last check-in of the first 90 days, and how the new lab work goes.", "w": "Check-in 5"}, {"s": "plans", "t": "Day 90 is close. What next?", "p": "Day 90 is close. Here are the three ways to go on from here, and a word on sharing HUMAN.", "w": "What comes next"}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "p": "Why I started HUMAN, and one question for you.", "w": "Note from Zach"}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "p": "Three months of check-ins, scores and labs, gathered in one place.", "w": "Day 90"}]}];
+const all=DATA.flatMap(g=>g.m), $=id=>document.getElementById(id), small=matchMedia('(max-width:860px)');
+$('intro').textContent=all.length+' emails, in the order people get them. Draft for your review.';
+for(const g of DATA){
+  const h=document.createElement('h2');h.textContent=g.g;const ul=document.createElement('ul');
+  for(const m of g.m){const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
+    a.className='row';a.href='#'+m.s;b.textContent=m.t;s.textContent=m.w;a.append(b,s);li.append(a);ul.append(li);m.a=a}
+  $('list').append(h,ul);
+}
+let cur=-1,ro,listY=0;
+function fit(f){try{const d=f.contentDocument;f.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'}catch(e){}}
+function show(i){
+  if(i===cur)return;cur=i;const m=all[i];
+  all.forEach((x,k)=>x.a.setAttribute('aria-current',k===i));
+  if(!small.matches)m.a.scrollIntoView({block:'nearest'});
+  $('t').textContent=m.t;$('p').textContent=m.p;document.title=m.t+' · HUMAN emails';
+  $('prev').disabled=i===0;$('next').disabled=i===all.length-1;
+  if(ro)ro.disconnect();
+  const f=document.createElement('iframe');f.className='frame';f.title=m.t;f.src='mail/'+m.s+'.html';
+  f.addEventListener('load',()=>{fit(f);ro=new ResizeObserver(()=>fit(f));ro.observe(f.contentDocument.body);
+    f.contentWindow.addEventListener('keydown',keys)});
+  $('scroll').replaceChildren(f);$('scroll').scrollTop=0;
+}
+function route(){
+  const i=all.findIndex(m=>m.s===location.hash.slice(1)), app=$('app');
+  if(i<0){if(app.classList.contains('open')){app.classList.remove('open');scrollTo(0,listY)}
+    document.title='HUMAN emails';if(!small.matches)show(0);return}
+  if(!app.classList.contains('open')){listY=scrollY;app.classList.add('open')}
+  show(i);
+}
+function go(d){const m=all[cur+d];if(m)history.replaceState(null,'','#'+m.s),route()}
+function keys(e){if(e.target.matches&&e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('back').onclick=()=>{history.replaceState(null,'',location.pathname);route()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const p=b.dataset.m==='phone';$('stage').classList.toggle('phone',p);
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('scroll').scrollTop=0});
+addEventListener('hashchange',route);addEventListener('keydown',keys);small.addEventListener('change',route);route();
+</script>
+</body>
+</html>
