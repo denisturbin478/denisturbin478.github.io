@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How HUMAN works, in six parts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:0;background:#F7F7F1;-webkit-text-size-adjust:100%}
+table{border-collapse:collapse;border-spacing:0}
+img{border:0;display:block}
+a{text-decoration:none}
+@media only screen and (max-width:520px){
+  .outer{padding:0 !important}
+  .h1{font-size:40px !important;line-height:46px !important}
+  .sub{font-size:17px !important;line-height:24px !important}
+  .px{padding-left:24px !important;padding-right:24px !important}
+  .strip img{height:auto !important}
+  .grid{padding-left:24px !important;padding-right:24px !important}
+  .cell{display:block !important;width:100% !important;box-sizing:border-box !important;padding-bottom:32px !important}
+  .cell div{max-width:none !important}
+  .cell-btn{padding-right:0 !important}
+  .h2{font-size:36px !important;line-height:42px !important}
+  .lead{font-size:20px !important;line-height:26px !important}
+  .imgpad{padding-left:20px !important;padding-right:20px !important}
+  .big{height:330px !important}
+  .f-l{padding-left:24px !important}
+  .f-r{padding-right:24px !important}
+  .f-rule1{padding-left:0 !important;padding-right:0 !important}
+  .f-rule2{padding-left:24px !important;padding-right:24px !important}
+  .f-follow{width:96px !important}
+}
+</style>
+<style>@media (max-width:480px){.hfoot{padding-left:24px!important;padding-right:24px!important}}</style>
+<style>
+.lv input.r{position:absolute;opacity:0;width:1px;height:1px;}
+.lv #ic:checked ~ .app{display:block !important;} .lv #ic:checked ~ .fb{display:none !important;}
+.lv label{cursor:pointer;-webkit-tap-highlight-color:transparent;} .lv .a,.lv .h1x{display:none;}
+.lv .o{display:block;box-sizing:border-box;border-radius:16px;padding:14px 18px;background:rgba(255,255,255,.15);font-size:17px;line-height:22px;font-weight:500;color:#FFFFFF;transition:background .2s,color .2s;}
+.lv .o:hover{background:rgba(255,255,255,.26);}
+.lv .g{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;} .lv .g .o{flex:1 1 100%;} .lv .g2 .o{flex:1 1 calc(50% - 4px);text-align:center;} .lv .g2 .o,.lv .gt .o{display:flex;align-items:center;justify-content:center;} .lv .gt .o{flex:1 1 0;padding:14px 4px;text-align:center;}
+.lv .res{margin-top:14px;} .lv .a{animation:vIn .3s cubic-bezier(.2,.8,.2,1);}
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lv .a{animation:none;} .lv *{transition:none !important;}}
+@media (max-width:520px){.vo{padding-top:20px !important;padding-left:16px !important;padding-right:16px !important;} .vw{padding:40px 14px !important;} .vp{padding:22px 16px !important;} .vh{font-size:26px !important;line-height:31px !important;} .lv .o{font-size:16px;padding:13px 14px;} .lv .gt .o{padding:13px 2px;font-size:15px;}}
+.lv #c1:checked ~ .app label[for=c1]{background:#FFFFFF;color:#1B1B19;} .lv #c1:focus-visible ~ .app label[for=c1]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c1:checked ~ .app .a1{display:block;}
+.lv #c2:checked ~ .app label[for=c2]{background:#FFFFFF;color:#1B1B19;} .lv #c2:focus-visible ~ .app label[for=c2]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c2:checked ~ .app .a2{display:block;}
+.lv #c3:checked ~ .app label[for=c3]{background:#FFFFFF;color:#1B1B19;} .lv #c3:focus-visible ~ .app label[for=c3]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c3:checked ~ .app .a3{display:block;}
+.lv #c4:checked ~ .app label[for=c4]{background:#FFFFFF;color:#1B1B19;} .lv #c4:focus-visible ~ .app label[for=c4]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c4:checked ~ .app .a4{display:block;}
+.lv #c5:checked ~ .app label[for=c5]{background:#FFFFFF;color:#1B1B19;} .lv #c5:focus-visible ~ .app label[for=c5]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c5:checked ~ .app .a5{display:block;}
+.lv #c6:checked ~ .app label[for=c6]{background:#FFFFFF;color:#1B1B19;} .lv #c6:focus-visible ~ .app label[for=c6]{outline:3px solid #14B8F4;outline-offset:2px;}
+.lv #c6:checked ~ .app .a6{display:block;}
+</style>
+<style>body,.d-page{background-color:#1B1B19!important}
+.d-card{background-color:#2A2A26!important;box-shadow:none!important}
+.d-stk{stroke:#F2F2EC!important}
+.d-wave{fill:#1B1B19!important}
+.d-in{background-color:#3A3A35!important}
+.d-ink{color:#F2F2EC!important}
+.d-mut{color:#B9B9B0!important}
+.d-link{color:#6CCBF0!important}
+.d-btn{background-color:#F7F7F1!important}
+.d-bt{color:#1B1B19!important}
+.d-bd{border-color:#F2F2EC!important}
+.d-logo{content:url("https://framerusercontent.com/images/bDKRaM7GpauUk6C4igfhDjmt2As.png")}
+.d-ico{filter:invert(1)}</style>
+</head>
+<body style="margin:0;padding:0;background:#F7F7F1;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#F7F7F1;">From the first form to the 90-day report: the six parts of the programme.</div>
+<table class="d-page" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;background:#F7F7F1;">
+<tr><td align="center" class="outer" style="padding:0 40px 18px;">
+<table class="d-card" role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#1B1B19;font-family:'Inter Display','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;color:#FFFFFF;">
+
+
+<tr><td data-sec="header" align="center" style="padding:48px 24px 18px;font-size:0;line-height:0;">
+  <a href="https://gethumanhealth.com/" style="display:inline-block;font-size:30px;line-height:34px;font-weight:800;letter-spacing:-1px;color:#FFFFFF;text-decoration:none;"><img src="https://framerusercontent.com/images/bDKRaM7GpauUk6C4igfhDjmt2As.png" width="180" height="22" alt="HUMAN" style="display:inline-block;vertical-align:middle;border:0;width:180px;height:22px"></a>
+</td></tr>
+
+
+<tr><td data-sec="hero" align="center" class="px" style="padding:16px 40px 40px;">
+  <div class="h1" style="font-size:60px;line-height:62px;font-weight:400;letter-spacing:-0.045em;color:#FFFFFF;">Assess. Review.<br>Begin.</div>
+  <div class="sub" style="max-width:460px;margin:13px auto 0;font-size:19px;line-height:24px;font-weight:400;color:#FFFFFF;">How HUMAN works, from your first form to your 90-day report, in six parts.</div>
+  <div style="padding-top:36px;font-size:0;line-height:0;">
+    <a href="https://gethumanhealth.com/" style="display:inline-block;width:165px;height:46px;line-height:46px;border-radius:23px;background:#FFFFFF;color:#1B1B19;font-size:16px;font-weight:500;text-align:center;text-decoration:none;">Get started</a>
+  </div>
+</td></tr>
+
+
+<tr><td data-sec="strip" style="padding:0;">
+  <table role="presentation" class="strip" width="100%" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;">
+    <tr>
+      <td style="padding:0;font-size:0;line-height:0;"><img src="img/c-vials.jpg?v=1241" width="680" height="251" alt="Four hands of four different people, two from the left and two from the right, laid on top of each other." style="display:block;width:100%;height:auto;"></td>
+    </tr>
+  </table>
+</td></tr>
+
+
+<tr><td data-sec="features" class="grid" style="padding:64px 20px 39px 60px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;">
+    <tr>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 41px;">
+        <img src="img/i-form.png?v=1320" width="36" height="36" alt="Assessment" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">Online assessment</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">A short form about you, your history and your goals.</div>
+      </td>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 41px;">
+        <img src="img/i-lab.png?v=1320" width="36" height="36" alt="Lab work" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">Lab work</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">Blood work shows your clinician where you stand.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 42px;">
+        <img src="img/i-doctor.png?v=1320" width="36" height="36" alt="Clinician review" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">Clinician review</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">A licensed clinician reads your results and history.</div>
+      </td>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 42px;">
+        <img src="img/i-box.png?v=1320" width="36" height="36" alt="Delivery" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">Delivery, if prescribed</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">Treatment ships to your door only if it is prescribed.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 39px;">
+        <img src="img/i-check.png?v=1320" width="36" height="36" alt="Check-ins" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">Regular check-ins</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">Five short check-ins. A few scores, about a minute.</div>
+      </td>
+      <td class="cell" valign="top" width="50%" style="width:50%;padding:0 0 39px;">
+        <img src="img/i-report.png?v=1320" width="36" height="36" alt="Report" style="display:block;border:0;width:36px;height:36px;">
+        <div style="padding-top:18px;font-size:18px;line-height:22px;font-weight:500;color:#FFFFFF;">90-day report</div>
+        <div style="max-width:215px;padding-top:5px;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">Your first three months in one clear summary.</div>
+      </td>
+    </tr>
+    <tr><td colspan="2" class="cell-btn" align="center" style="padding:0 40px 0 0;font-size:0;line-height:0;">
+      <a href="https://gethumanhealth.com/" style="display:inline-block;width:116px;height:46px;line-height:46px;border-radius:23px;background:#FFFFFF;color:#1B1B19;font-size:16px;font-weight:500;text-align:center;text-decoration:none;">Care areas</a>
+    </td></tr>
+  </table>
+</td></tr>
+
+
+<tr><td data-sec="value" class="vo" style="padding:24px 24px 0;"><div class="lv" style="position:relative;"><input type="checkbox" id="ic" checked tabindex="-1" aria-hidden="true" style="display:none;"><input class="r" type="radio" name="c" id="c1" aria-label="1" checked><input class="r" type="radio" name="c" id="c2" aria-label="2"><input class="r" type="radio" name="c" id="c3" aria-label="3"><input class="r" type="radio" name="c" id="c4" aria-label="4"><input class="r" type="radio" name="c" id="c5" aria-label="5"><input class="r" type="radio" name="c" id="c6" aria-label="6">
+<div class="app" style="display:none;"><div class="vw" style="padding:64px 40px;border-radius:24px;background:#1B1B19 url(img/v-c-blur.jpg?v=1530) 50% 50%/cover no-repeat;"><div class="vp" style="max-width:500px;margin:0 auto;box-sizing:border-box;padding:28px;border-radius:24px;background:rgba(18,18,20,.8);text-align:left;font-family:Inter,-apple-system,Helvetica,Arial,sans-serif;"><div class="vh" style="font-size:30px;line-height:35px;font-weight:500;letter-spacing:-0.04em;color:#FFFFFF;">What to have ready</div><div style="padding-top:8px;font-size:15px;line-height:22px;color:#DCDCD4;">Six steps. Tap a number to make that step easier.</div><div class="g gt"><label class="o" for="c1">1</label><label class="o" for="c2">2</label><label class="o" for="c3">3</label><label class="o" for="c4">4</label><label class="o" for="c5">5</label><label class="o" for="c6">6</label></div><div class="res"><div class="a a1" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Online assessment</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Have the names and amounts of what you take, and one sentence about what you want to change.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Start the assessment</a></div></div><div class="a a2" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Lab work</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Read your booking message the day before. It tells you if you need to fast.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">How lab work goes</a></div></div><div class="a a3" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Clinician review</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Write down two questions. The best one is: what does this mean for me?</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="mailto:?subject=Two%20questions%20for%20my%20clinician&amp;body=1.%20What%20does%20this%20mean%20for%20me%3F%0A2.%20" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Note my questions</a></div></div><div class="a a4" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Delivery, if prescribed</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Check the name on the label and read the guide before you begin.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="mailto:support@gethumanhealth.com?subject=A%20question%20about%20delivery&amp;body=My%20question%3A%20" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Ask about delivery</a></div></div><div class="a a5" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Check-ins</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Think about the last seven days, not only today.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">See a check-in</a></div></div><div class="a a6" style="background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">90-day report</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Look for one score that moved and one that did not. Ask about both.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">See what is in it</a></div></div></div></div></div></div>
+<div class="fb"><div class="vw" style="padding:64px 40px;border-radius:24px;background:#1B1B19 url(img/v-c-blur.jpg?v=1530) 50% 50%/cover no-repeat;"><div class="vp" style="max-width:500px;margin:0 auto;box-sizing:border-box;padding:28px;border-radius:24px;background:rgba(18,18,20,.8);text-align:left;font-family:Inter,-apple-system,Helvetica,Arial,sans-serif;"><div class="vh" style="font-size:30px;line-height:35px;font-weight:500;letter-spacing:-0.04em;color:#FFFFFF;">What to have ready</div><div style="padding-top:8px;font-size:15px;line-height:22px;color:#DCDCD4;">Six steps, and how to make each one easier.</div><div style="height:8px;font-size:0;">&nbsp;</div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">1</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Online assessment</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Have the names and amounts of what you take, and one sentence about what you want to change.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Start the assessment</a></div></div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">2</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Lab work</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Read your booking message the day before. It tells you if you need to fast.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">How lab work goes</a></div></div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">3</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Clinician review</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Write down two questions. The best one is: what does this mean for me?</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="mailto:?subject=Two%20questions%20for%20my%20clinician&amp;body=1.%20What%20does%20this%20mean%20for%20me%3F%0A2.%20" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Note my questions</a></div></div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">4</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Delivery, if prescribed</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Check the name on the label and read the guide before you begin.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="mailto:support@gethumanhealth.com?subject=A%20question%20about%20delivery&amp;body=My%20question%3A%20" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">Ask about delivery</a></div></div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">5</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">Check-ins</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Think about the last seven days, not only today.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">See a check-in</a></div></div><div style="margin-top:12px;background:#FFFFFF;border-radius:16px;padding:20px 22px 22px;"><div style="padding-bottom:4px;font-size:14px;line-height:20px;color:#56564E;">6</div><div style="font-size:21px;line-height:26px;font-weight:500;letter-spacing:-0.03em;color:#1B1B19;">90-day report</div><div style="padding-top:6px;font-size:16px;line-height:24px;color:#1B1B19;">Look for one score that moved and one that did not. Ask about both.</div><div style="padding-top:18px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/" style="display:inline-block;height:46px;line-height:46px;padding:0 24px;border-radius:23px;background:#1B1B19;font-size:15px;font-weight:500;color:#FFFFFF;text-decoration:none;">See what is in it</a></div></div></div></div></div>
+</div></td></tr>
+
+
+<tr><td data-sec="story" align="center" class="px" style="padding:39px 40px 45px;">
+  <div class="h2" style="font-size:50px;line-height:56px;font-weight:400;letter-spacing:-0.04em;color:#FFFFFF;">Ninety days,<br>step by step.</div>
+  <div class="lead" style="padding-top:23px;font-size:26px;line-height:32px;font-weight:400;letter-spacing:-0.02em;color:#FFFFFF;">You always know what the next step is.</div>
+  <div style="max-width:520px;margin:24px auto 0;font-size:15px;line-height:19px;font-weight:400;color:#FFFFFF;">After your assessment come labs and a review by a licensed clinician. If treatment is prescribed, it ships to your door, followed by five short check-ins and a 90-day report.</div>
+  <div style="padding-top:31px;font-size:0;line-height:0;">
+    <a href="https://gethumanhealth.com/" style="display:inline-block;width:200px;height:46px;line-height:46px;border-radius:23px;background:#FFFFFF;color:#1B1B19;font-size:16px;font-weight:500;text-align:center;text-decoration:none;">Start your assessment</a>
+  </div>
+</td></tr>
+
+
+<tr><td data-sec="image" class="imgpad" style="padding:0 23px;font-size:0;line-height:0;">
+  <img class="big" src="img/r-stones.jpg?v=1300" width="554" height="500" alt="A woman in a yellow raincoat crosses a calm river on stepping stones, one step at a time" style="display:block;width:100%;height:500px;object-fit:cover;object-position:50% 50%;border-radius:8px;">
+</td></tr>
+
+
+<tr><td  height="48" style="height:48px;font-size:0;line-height:0;">&nbsp;</td></tr>
+<tr><td data-sec="footer"  class="onefoot" align="center" style="padding:64px 24px 40px;background:#1B1B19;text-align:center;font-family:'Inter Display','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;">
+<div style="font-size:26px;line-height:32px;font-weight:500;letter-spacing:-0.03em;color:#FFFFFF;max-width:440px;margin:0 auto;text-wrap:balance;">You are not doing this alone</div>
+<div style="font-size:16px;line-height:25px;color:#FFFFFF;max-width:440px;margin:0 auto;text-wrap:balance;padding-top:12px;">Behind every step there is a person who answers. Ask anything, even if it feels small.</div>
+<div style="padding-top:24px;font-size:0;line-height:0;"><img src="img/sig-white.png" width="132" height="59" alt="Zach's signature" style="display:inline-block;border:0;width:132px;height:59px;"></div>
+<div style="font-size:13px;line-height:18px;color:#C9C9C0;padding-top:10px;">Zach, founder of HUMAN</div>
+<div style="padding-top:56px;font-size:0;line-height:0;"><a href="https://gethumanhealth.com/"><img src="https://framerusercontent.com/images/bDKRaM7GpauUk6C4igfhDjmt2As.png" width="180" height="22" alt="HUMAN" style="display:inline-block;border:0;width:180px;height:22px;"></a></div>
+<div style="padding-top:14px;font-size:0;line-height:0;"><a href="#instagram" title="HUMAN on Instagram" style="display:inline-block;padding:10px;"><img src="img/ig-white.png" width="24" height="24" alt="HUMAN on Instagram" style="display:block;width:24px;height:24px;border:0;"></a></div>
+<div style="font-size:14px;line-height:20px;color:#C9C9C0;padding-top:10px;text-wrap:balance;">You're receiving this email because you joined the HUMAN waitlist at gethumanhealth.com.<br>HUMAN &nbsp;&middot;&nbsp; Business address goes here</div>
+<div style="font-size:14px;line-height:20px;color:#C9C9C0;padding-top:12px;text-wrap:balance;">HUMAN does not provide emergency care. If this is an emergency, call 911.</div>
+<div style="font-size:14px;line-height:20px;color:#C9C9C0;padding-top:12px;"><a href="mailto:support@gethumanhealth.com" style="color:#C9C9C0;text-decoration:underline;">support@gethumanhealth.com</a><br><a href="https://gethumanhealth.com/legal/privacy-policy" style="color:#C9C9C0;text-decoration:underline;white-space:nowrap;">Privacy policy</a> &nbsp;&middot;&nbsp; <a href="#" style="color:#C9C9C0;text-decoration:underline;">Unsubscribe</a></div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+<script>
+document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');
+ if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener'}
+ else if(h.charAt(0)==='#'){a.addEventListener('click',function(e){var t=h.length>1&&document.getElementById(h.slice(1));if(!t)e.preventDefault()})}});
+</script>
+</body>
+</html>

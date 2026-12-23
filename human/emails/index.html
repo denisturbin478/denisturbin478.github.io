@@ -4,126 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="same-origin">
 <title>HUMAN emails</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#F7F7F1;color:#1B1B19;font:400 15px/22px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button,a{font:inherit;color:inherit}
+body{margin:0;overflow:hidden;background:#F7F7F1;color:#1B1B19;font:400 14px/20px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:2px solid #006B8F;outline-offset:2px}
-.app{display:grid;grid-template-columns:372px minmax(0,1fr);height:100vh;height:100dvh}
-.side{overflow-y:auto;padding:28px 12px 32px 16px;overscroll-behavior:contain}
-.side header{padding:0 12px 4px}
-.logo{display:block;width:148px;height:auto}
-h1{margin:28px 0 0;font-size:34px;line-height:38px;font-weight:500;letter-spacing:-.045em}
-.intro{margin:8px 0 0;color:#56564E;text-wrap:pretty}
-h2{margin:28px 12px 8px;font-size:14px;line-height:20px;font-weight:500;color:#56564E}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.row{display:block;padding:12px;border-radius:16px;text-decoration:none}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);height:100vh;height:100dvh}
+.side{overflow-y:auto;padding:24px 8px 24px 12px}
+.logo{display:block;width:124px;margin:0 12px 20px}
+h2{margin:20px 12px 4px;font-size:13px;line-height:18px;font-weight:400;color:#56564E}
+.row{display:block;padding:8px 12px;border-radius:12px;text-decoration:none;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.row small{display:block;font-size:13px;line-height:18px;font-weight:400;letter-spacing:0;color:#56564E}
 .row:hover{background:#EFEFE8}
 .row[aria-current=true]{background:#1B1B19;color:#fff}
-.row b{display:block;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
-.row span{display:block;margin-top:2px;font-size:14px;line-height:20px;color:#56564E}
-.row[aria-current=true] span{color:#C9C9C0}
-.main{display:flex;flex-direction:column;min-width:0;padding:16px 16px 16px 4px}
-.stage{flex:1;min-height:0;display:flex;flex-direction:column;background:#EAEAE2;border-radius:24px;overflow:hidden}
-.bar{display:flex;align-items:center;gap:8px;padding:16px 16px 16px 24px}
-.head{flex:1;min-width:0}
-.head strong{display:block;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.head span{display:block;font-size:14px;line-height:20px;color:#56564E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.seg{display:flex;background:#F7F7F1;border-radius:22px;padding:4px}
-.seg button{height:36px;padding:0 16px;border:0;border-radius:18px;background:none;font-weight:500;font-size:14px;cursor:pointer}
+.row[aria-current=true] small{color:#C9C9C0}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;margin:12px 12px 12px 0;background:#D6D6CD;border-radius:24px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 20px}
+.bar h1{flex:1;min-width:0;margin:0;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;background:#F7F7F1;border-radius:20px;padding:4px}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:16px;background:none;font-weight:500}
 .seg button[aria-pressed=true]{background:#1B1B19;color:#fff}
-.ic{width:44px;height:44px;border:0;border-radius:22px;background:#F7F7F1;display:grid;place-items:center;cursor:pointer;flex:none}
+.ic{width:40px;height:40px;border:0;border-radius:20px;background:#F7F7F1;display:grid;place-items:center;flex:none}
 .ic:disabled{opacity:.4;cursor:default}
-.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.back{display:none}
-.scroll{flex:1;min-height:0;overflow-y:auto;padding:0 24px 24px;overscroll-behavior:contain}
-.frame{display:block;margin:0 auto;border:0;width:100%;max-width:720px;height:900px;border-radius:16px;background:#F7F7F1}
-.phone .frame{max-width:390px;border-radius:24px}
-@media (max-width:1100px){.app{grid-template-columns:320px minmax(0,1fr)}}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;gap:16px;padding:4px 16px 16px}
+.dev{flex:none;display:flex;flex-direction:column;min-height:0}
+.dev p{margin:0 0 8px;font-size:13px;line-height:18px;text-align:center;color:#1B1B19}
+.scr{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:16px;background:#F7F7F1}
+.dk .scr{background:#1B1B19}
+.ph .scr{border-radius:24px}
+.scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.menu,.thm{display:none}
 @media (max-width:860px){
- .app{display:block;height:auto}
- .side{overflow:visible;padding:24px 4px 32px}
- .main{display:none;padding:0}
- .open .side{display:none}
- .open .main{display:flex;height:100vh;height:100dvh}
- .stage{border-radius:0;background:#F7F7F1}
+ .app{display:block}
+ .side{height:100%;padding:20px 8px 32px}
+ .row{padding:12px}
+ .main{display:none;height:100%;margin:0;border-radius:0}
+ .open .side{display:none}.open .main{display:flex}
  .bar{padding:8px 12px;background:#EAEAE2}
- .bar .ic{background:#F7F7F1}
- .back{display:grid}
- .seg{display:none}
- .head strong{font-size:15px;line-height:20px}
- .head span{font-size:13px;line-height:18px}
- .scroll{padding:0}
- .frame,.phone .frame{max-width:none;border-radius:0}
+ .bar h1{font-size:15px;line-height:20px}
+ .menu{display:grid}.thm{display:flex}.sz{display:none}
+ .thm button{padding:0 12px}
+ .stage{padding:0}
+ .dev p{display:none}
+ .scr,.ph .scr{border-radius:0}
 }
 </style>
 </head>
 <body>
 <div class="app" id="app">
- <nav class="side" aria-label="Emails">
-  <header>
-   <img class="logo" src="https://framerusercontent.com/images/DlC6vJtse2qQN292VReKN49Onpk.png" alt="HUMAN">
-   <h1>Emails</h1>
-   <p class="intro" id="intro"></p>
-  </header>
-  <div id="list"></div>
- </nav>
- <main class="main">
-  <div class="stage" id="stage">
-   <div class="bar">
-    <button class="ic back" id="back" aria-label="All emails"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="head" aria-live="polite"><strong id="t"></strong><span id="p"></span></div>
-    <div class="seg" role="group" aria-label="Screen size"><button data-m="desktop" aria-pressed="true">Desktop</button><button data-m="phone" aria-pressed="false">Phone</button></div>
-    <button class="ic" id="prev" aria-label="Previous email"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="ic" id="next" aria-label="Next email"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-   </div>
-   <div class="scroll" id="scroll"></div>
-  </div>
- </main>
+<nav class="side" id="side" aria-label="Emails"><img class="logo" src="https://framerusercontent.com/images/DlC6vJtse2qQN292VReKN49Onpk.png" alt="HUMAN"></nav>
+<main class="main">
+<div class="bar">
+<button class="ic menu" id="menu" aria-label="All emails"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<h1 id="t"></h1>
+<div class="seg sz" id="sz" role="group" aria-label="Screens"><button data-v="all" aria-pressed="true">All screens</button><button data-v="desktop" aria-pressed="false">Desktop</button><button data-v="phone" aria-pressed="false">Phone</button></div>
+<div class="seg thm" id="thm" role="group" aria-label="Theme"><button data-v="light" aria-pressed="true">Light</button><button data-v="dark" aria-pressed="false">Dark</button></div>
+<button class="ic" id="prev" aria-label="Previous email"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="ic" id="next" aria-label="Next email"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="stage" id="stage"></div>
+</main>
 </div>
 <script>
 const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Joins the waitlist"}, {"s": "welcome-early", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Already on the waitlist"}, {"s": "launch-day", "t": "HUMAN is live", "p": "You joined the waitlist. Today the assessment opens.", "w": "December 28"}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "p": "The first 50 people to start care with HUMAN become founding members.", "w": "Day 2"}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "p": "From the first form to the 90-day report: the six parts of the programme.", "w": "Day 4"}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "p": "Hormone health for men and for women, medical weight management and longevity care. The waitlist is open.", "w": "Care areas"}, {"s": "still-deciding", "t": "Still deciding? Take your time", "p": "There is no clock on this. Here is how HUMAN works, whenever you are ready.", "w": "Not decided yet"}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "p": "Your HUMAN assessment is ready when you are. The rest takes a few minutes.", "w": "Assessment not finished"}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "p": "You can ask your clinician about an add-on to your plan. Here is how that works.", "w": "Before checkout"}]}, {"g": "Week 1", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "p": "Thank you for joining. Here is what happens in your first 90 days, in order.", "w": "New patient"}, {"s": "your-labs", "t": "Your labs, without the guesswork", "p": "Four short steps, from booking your visit to hearing from your clinician.", "w": "Labs"}, {"s": "start-guide", "t": "Your start guide is here", "p": "Three things to do today, what the first weeks look like, and where to send a question.", "w": "Delivery day"}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "p": "One week in. Here is how the short check-ins work, and where to send questions.", "w": "One week in"}]}, {"g": "Month 1", "m": [{"s": "check-in-1", "t": "Six taps: how are you, really?", "p": "Six quick scores just below. It takes about a minute.", "w": "Day 16"}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "p": "A short look back at your first month, what comes in month two, and your refill reminder.", "w": "End of month 1"}]}, {"g": "Month 2", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "p": "A few quick scores, about a minute. Plus what comes next in month 2.", "w": "Check-in 3"}, {"s": "month-2", "t": "Keep one thing, change one thing", "p": "Month two is done: a short summary, a refill reminder and one question for you.", "w": "End of month 2"}]}, {"g": "Month 3", "m": [{"s": "check-in-5", "t": "Five good questions for your clinician", "p": "Your last check-in of the first 90 days, and how the new lab work goes.", "w": "Check-in 5"}, {"s": "plans", "t": "Day 90 is close. What next?", "p": "Day 90 is close. Here are the three ways to go on from here, and a word on sharing HUMAN.", "w": "What comes next"}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "p": "Why I started HUMAN, and one question for you.", "w": "Note from Zach"}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "p": "Three months of check-ins, scores and labs, gathered in one place.", "w": "Day 90"}]}];
-const all=DATA.flatMap(g=>g.m), $=id=>document.getElementById(id), small=matchMedia('(max-width:860px)');
-$('intro').textContent=all.length+' emails, in the order people get them. Draft for your review.';
-for(const g of DATA){
-  const h=document.createElement('h2');h.textContent=g.g;const ul=document.createElement('ul');
-  for(const m of g.m){const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
-    a.className='row';a.href='#'+m.s;b.textContent=m.t;s.textContent=m.w;a.append(b,s);li.append(a);ul.append(li);m.a=a}
-  $('list').append(h,ul);
-}
-let cur=-1,ro,listY=0;
-function fit(f){try{const d=f.contentDocument;f.style.height=Math.ceil(d.body.getBoundingClientRect().height)+'px'}catch(e){}}
-function show(i){
-  if(i===cur)return;cur=i;const m=all[i];
-  all.forEach((x,k)=>x.a.setAttribute('aria-current',k===i));
-  if(!small.matches)m.a.scrollIntoView({block:'nearest'});
-  $('t').textContent=m.t;$('p').textContent=m.p;document.title=m.t+' · HUMAN emails';
-  $('prev').disabled=i===0;$('next').disabled=i===all.length-1;
-  if(ro)ro.disconnect();
-  const f=document.createElement('iframe');f.className='frame';f.title=m.t;f.src='mail/'+m.s+'.html';
-  f.addEventListener('load',()=>{fit(f);ro=new ResizeObserver(()=>fit(f));ro.observe(f.contentDocument.body);
-    f.contentWindow.addEventListener('keydown',keys)});
-  $('scroll').replaceChildren(f);$('scroll').scrollTop=0;
-}
-function route(){
-  const i=all.findIndex(m=>m.s===location.hash.slice(1)), app=$('app');
-  if(i<0){if(app.classList.contains('open')){app.classList.remove('open');scrollTo(0,listY)}
-    document.title='HUMAN emails';if(!small.matches)show(0);return}
-  if(!app.classList.contains('open')){listY=scrollY;app.classList.add('open')}
-  show(i);
-}
-function go(d){const m=all[cur+d];if(m)history.replaceState(null,'','#'+m.s),route()}
-function keys(e){if(e.target.matches&&e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('back').onclick=()=>{history.replaceState(null,'',location.pathname);route()};
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const p=b.dataset.m==='phone';$('stage').classList.toggle('phone',p);
-  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('scroll').scrollTop=0});
-addEventListener('hashchange',route);addEventListener('keydown',keys);small.addEventListener('change',route);route();
+const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)');
+for(const g of DATA){const h=document.createElement('h2');h.textContent=g.g;$('side').append(h);
+ for(const m of g.m){const a=document.createElement('a'),s=document.createElement('small');a.className='row';a.href='#'+m.s;a.textContent=m.t;s.textContent=m.w;a.append(s);$('side').append(a);m.a=a}}
+const W={desktop:712,phone:375};
+let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0;
+function kinds(){
+ if(small.matches)return[['phone',theme]];
+ if(view!=='all')return[[view,'light'],[view,'dark']];
+ return[['desktop','light'],['desktop','dark'],['phone','light'],['phone','dark']]}
+function layout(){
+ const st=$('stage'),cs=getComputedStyle(st),w=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ if(!w||!devs.length)return;
+ const sum=devs.reduce((n,d)=>n+W[d.k]*(view==='all'&&d.k==='phone'?1.12:1),0),k=small.matches?1:Math.min(1,(w-16*(devs.length-1))/sum);
+ for(const d of devs){const s=small.matches?1:Math.min(1,k*(view==='all'&&d.k==='phone'?1.12:1)),vw=small.matches?w:W[d.k];
+  d.el.style.width=vw*s+'px';const h=d.scr.clientHeight;d.f.style.width=vw+'px';d.f.style.height=h/s+'px';d.f.style.transform='scale('+s+')'}}
+const root=d=>{try{return d.f.contentDocument.scrollingElement}catch(e){return null}};
+function sync(d){
+ const now=performance.now();if(lead&&lead!==d&&now-leadT<160)return;lead=d;leadT=now;
+ const r=root(d);if(!r)return;const p=r.scrollTop/Math.max(1,r.scrollHeight-r.clientHeight);
+ for(const o of devs)if(o!==d){const q=root(o);if(q)q.scrollTop=p*(q.scrollHeight-q.clientHeight)}}
+function render(){
+ const m=all[cur];lead=null;devs=kinds().map(([k,t])=>{
+  const el=document.createElement('div'),p=document.createElement('p'),scr=document.createElement('div'),f=document.createElement('iframe'),d={k,t,el,scr,f};
+  el.className='dev '+(k==='phone'?'ph ':'')+(t==='dark'?'dk':'');p.textContent=(k==='phone'?'Phone':'Desktop')+', '+t;scr.className='scr';
+  f.title=m.t+', '+p.textContent;f.src='mail/'+m.s+(t==='dark'?'-dark':'')+'.html';
+  f.onload=()=>{const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
+   // the same tap shows on every screen
+   w.document.addEventListener('change',e=>{if(!e.isTrusted||!e.target.id)return;for(const o of devs)if(o!==d){const x=o.f.contentDocument.getElementById(e.target.id);if(x)x.checked=e.target.checked}})};
+  scr.append(f);el.append(p,scr);return d});
+ $('stage').replaceChildren(...devs.map(d=>d.el));layout()}
+function show(i){cur=i;const m=all[i];all.forEach((x,k)=>x.a.setAttribute('aria-current',k===i));
+ if(!small.matches)m.a.scrollIntoView({block:'nearest'});
+ $('t').textContent=m.t;document.title=m.t+' · HUMAN emails';$('prev').disabled=!i;$('next').disabled=i===all.length-1;render()}
+function route(){const i=all.findIndex(m=>m.s===location.hash.slice(1));$('app').classList.toggle('open',i>=0);
+ if(i>=0)show(i);else if(!small.matches)show(0);else document.title='HUMAN emails'}
+function go(n){const m=all[cur+n];if(m){history.replaceState(null,'','#'+m.s);route()}}
+function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
+function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
+seg('sz',v=>view=v);seg('thm',v=>theme=v);
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('menu').onclick=()=>{history.replaceState(null,'',location.pathname);route()};
+$('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
+addEventListener('hashchange',route);addEventListener('keydown',keys);small.addEventListener('change',route);new ResizeObserver(layout).observe($('stage'));route();
 </script>
 </body>
 </html>
