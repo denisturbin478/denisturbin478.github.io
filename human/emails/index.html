@@ -15,30 +15,35 @@ body.reading{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid #006B8F;outline-offset:4px}
+:focus-visible{outline:2px solid #1B1B19;outline-offset:4px}
+.quiet:focus-visible{outline:none}
 .seg{display:flex;background:#F7F7F1;border-radius:22px;padding:4px}
 .seg button{height:36px;padding:0 16px;border:0;border-radius:18px;background:none;font-size:14px;font-weight:500}
 .seg button[aria-pressed=true]{background:#1B1B19;color:#fff}
 
-/* gallery: every card is the email itself, full bleed, no frame around it */
-.gal{max-width:1600px;margin:0 auto;padding:32px 32px 96px}
+/* gallery: every card is the desktop email itself, edge to edge; point at it and it plays from top to bottom */
+.gal{max-width:1680px;margin:0 auto;padding:32px 32px 112px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;width:148px}
 h1{margin:0;font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.045em}
 .intro{padding:48px 0 0}
-#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 20px;padding-top:40px}
-section{grid-column:1/-1}
-section.half{grid-column:span 2}
+section{padding-top:64px}
+.intro+main section:first-child{padding-top:40px}
 h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.03em}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
-.half .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
 .card{display:block;text-decoration:none;border-radius:24px}
-.pic{display:block;aspect-ratio:2/3;overflow:hidden;border-radius:24px;background:#EAEAE2;transform:translateZ(0)}
-.pic img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,0,0,1)}
-.card b{display:block;padding:14px 4px 0;font-weight:500;font-size:17px;line-height:23px;letter-spacing:-.02em;text-wrap:pretty}
-.card small{display:block;padding:2px 4px 0;font-size:14px;line-height:20px;color:#56564E}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover img{transform:translateY(-37.5%);transition:transform 2.4s cubic-bezier(.45,0,.3,1) .15s}}
-@media (max-width:1100px){#list,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}section.half{grid-column:1/-1}.half .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pic{position:relative;display:block;aspect-ratio:960/1310;overflow:hidden;border-radius:24px;background:#EAEAE2;isolation:isolate}
+.pic img{position:absolute;left:0;top:0;display:block;width:100%;height:auto}
+.pic .full{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.pic .full.in{opacity:1;visibility:visible;will-change:transform;transition:opacity .25s}
+.go{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:28px;background:#1B1B19;color:#fff;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s cubic-bezier(.2,0,0,1)}
+.go svg{position:absolute;inset:0;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go .t{stroke:rgba(255,255,255,.28)}.go .p{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:28px 28px}
+.card.on .go,.card:focus-visible .go{opacity:1;transform:none}
+.card b{display:block;padding:16px 4px 0;font-weight:500;font-size:19px;line-height:26px;letter-spacing:-.02em;text-wrap:pretty}
+.card small{display:block;padding:2px 4px 0;font-size:15px;line-height:22px;color:#56564E}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pic:has(.in)>img:first-child{visibility:hidden;transition:visibility 0s .25s}   /* no hairline of the cover around the playing email */
 
 /* one email */
 .read{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;background:#DEDED5}
@@ -52,23 +57,27 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cnt{padding:0 8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stage{flex:1;min-height:0;display:flex;justify-content:center;gap:16px;padding:0 16px 16px}
-.dev{flex:none;display:flex;flex-direction:column;min-height:0}
+.dev{position:relative;flex:none;display:flex;flex-direction:column;min-height:0}
 .dev p{margin:0 0 8px;font-size:13px;line-height:18px;text-align:center}
 .scr{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:16px;background:#F7F7F1}
 .dk .scr{background:#1B1B19}
 .ph .scr{border-radius:24px}
-.scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .08s}
+.scr.up iframe{opacity:1;transition-duration:.2s}
+.scr img{position:absolute;display:block;height:auto}
 .read .thm{display:none}
 @media (max-width:860px){
  .gal{padding:20px 16px 64px}
  .logo{width:124px}
  h1{font-size:40px;line-height:44px}
  .intro{padding:32px 0 0}
- #list{gap:40px 12px;padding-top:28px}
+ section{padding-top:48px}
+ .intro+main section:first-child{padding-top:28px}
  h2{font-size:22px;line-height:28px;margin-bottom:16px}
- .grid,.half .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
- .pic,.card{border-radius:16px}
- .card b{padding-top:10px;font-size:15px;line-height:20px}.card small{font-size:13px;line-height:18px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .pic,.card{border-radius:20px}
+ .go{right:12px;bottom:12px}
+ .card b{padding-top:12px;font-size:17px;line-height:24px}.card small{font-size:14px;line-height:20px}
  .bar{grid-template-columns:auto 1fr;padding:8px 12px}
  .ttl,.sz,.cnt{display:none}
  .read .thm{display:flex}
@@ -99,14 +108,48 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 <div class="stage" id="stage"></div>
 </div>
 <script>
-const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Joins the waitlist"}, {"s": "welcome-early", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Already on the waitlist"}, {"s": "launch-day", "t": "HUMAN is live", "p": "You joined the waitlist. Today the assessment opens.", "w": "December 28"}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "p": "The first 50 people to start care with HUMAN become founding members.", "w": "Day 2"}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "p": "From the first form to the 90-day report: the six parts of the programme.", "w": "Day 4"}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "p": "Hormone health for men and for women, medical weight management and longevity care. The waitlist is open.", "w": "Care areas"}, {"s": "still-deciding", "t": "Still deciding? Take your time", "p": "There is no clock on this. Here is how HUMAN works, whenever you are ready.", "w": "Not decided yet"}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "p": "Your HUMAN assessment is ready when you are. The rest takes a few minutes.", "w": "Assessment not finished"}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "p": "You can ask your clinician about an add-on to your plan. Here is how that works.", "w": "Before checkout"}]}, {"g": "Week 1", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "p": "Thank you for joining. Here is what happens in your first 90 days, in order.", "w": "New patient"}, {"s": "your-labs", "t": "Your labs, without the guesswork", "p": "Four short steps, from booking your visit to hearing from your clinician.", "w": "Labs"}, {"s": "start-guide", "t": "Your start guide is here", "p": "Three things to do today, what the first weeks look like, and where to send a question.", "w": "Delivery day"}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "p": "One week in. Here is how the short check-ins work, and where to send questions.", "w": "One week in"}]}, {"g": "Month 1", "m": [{"s": "check-in-1", "t": "Six taps: how are you, really?", "p": "Six quick scores just below. It takes about a minute.", "w": "Day 16"}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "p": "A short look back at your first month, what comes in month two, and your refill reminder.", "w": "End of month 1"}]}, {"g": "Month 2", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "p": "A few quick scores, about a minute. Plus what comes next in month 2.", "w": "Check-in 3"}, {"s": "month-2", "t": "Keep one thing, change one thing", "p": "Month two is done: a short summary, a refill reminder and one question for you.", "w": "End of month 2"}]}, {"g": "Month 3", "m": [{"s": "check-in-5", "t": "Five good questions for your clinician", "p": "Your last check-in of the first 90 days, and how the new lab work goes.", "w": "Check-in 5"}, {"s": "plans", "t": "Day 90 is close. What next?", "p": "Day 90 is close. Here are the three ways to go on from here, and a word on sharing HUMAN.", "w": "What comes next"}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "p": "Why I started HUMAN, and one question for you.", "w": "Note from Zach"}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "p": "Three months of check-ins, scores and labs, gathered in one place.", "w": "Day 90"}]}];
+const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "w": "Joins the waitlist", "d": {"i": 40, "t": 24, "y": 0, "h": 6786, "b": "#F7F7F1", "hd": 6786, "bd": "#1B1B19"}}, {"s": "welcome-early", "t": "Welcome to HUMAN", "w": "Already on the waitlist", "d": {"i": 40, "t": 24, "y": 4572, "h": 6826, "b": "#F7F7F1", "hd": 6826, "bd": "#1B1B19"}}, {"s": "launch-day", "t": "HUMAN is live", "w": "December 28", "d": {"i": 56, "t": 20, "y": 0, "h": 8688, "b": "#F7F7F1", "hd": 8688, "bd": "#1B1B19"}}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "w": "Day 2", "d": {"i": 56, "t": 0, "y": 0, "h": 3272, "b": "#F7F7F1", "hd": 3272, "bd": "#1B1B19"}}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "w": "Day 4", "d": {"i": 56, "t": 36, "y": 0, "h": 5374, "b": "#1B1B19", "hd": 5374, "bd": "#1B1B19"}}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "w": "Care areas", "d": {"i": 74, "t": 0, "y": 0, "h": 7956, "b": "#F7F7F1", "hd": 7956, "bd": "#1B1B19"}}, {"s": "still-deciding", "t": "Still deciding? Take your time", "w": "Not decided yet", "d": {"i": 36, "t": 24, "y": 0, "h": 6936, "b": "#F7F7F1", "hd": 6936, "bd": "#1B1B19"}}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "w": "Assessment not finished", "d": {"i": 56, "t": 20, "y": 0, "h": 3722, "b": "#F7F7F1", "hd": 3722, "bd": "#1B1B19"}}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "w": "Before checkout", "d": {"i": 40, "t": 24, "y": 0, "h": 3424, "b": "#1B1B19", "hd": 3424, "bd": "#1B1B19"}}]}, {"g": "The first month", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "w": "New patient", "d": {"i": 56, "t": 8, "y": 0, "h": 5697, "b": "#F7F7F1", "hd": 5697, "bd": "#1B1B19"}}, {"s": "your-labs", "t": "Your labs, without the guesswork", "w": "Labs", "d": {"i": 46, "t": 36, "y": 0, "h": 6636, "b": "#F7F7F1", "hd": 6636, "bd": "#1B1B19"}}, {"s": "start-guide", "t": "Your start guide is here", "w": "Delivery day", "d": {"i": 56, "t": 16, "y": 0, "h": 5194, "b": "#1B1B19", "hd": 5194, "bd": "#1B1B19"}}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "w": "One week in", "d": {"i": 16, "t": 20, "y": 0, "h": 8120, "b": "#F7F7F1", "hd": 8120, "bd": "#1B1B19"}}, {"s": "check-in-1", "t": "Six taps: how are you, really?", "w": "Day 16", "d": {"i": 56, "t": 20, "y": 0, "h": 6248, "b": "#F7F7F1", "hd": 6248, "bd": "#1B1B19"}}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "w": "End of month 1", "d": {"i": 46, "t": 24, "y": 0, "h": 6333, "b": "#F7F7F1", "hd": 6333, "bd": "#1B1B19"}}]}, {"g": "Months 2 and 3", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "w": "Check-in 3", "d": {"i": 28, "t": 30, "y": 0, "h": 5464, "b": "#F7F7F1", "hd": 5464, "bd": "#1B1B19"}}, {"s": "month-2", "t": "Keep one thing, change one thing", "w": "End of month 2", "d": {"i": 56, "t": 24, "y": 0, "h": 7534, "b": "#F7F7F1", "hd": 7534, "bd": "#1B1B19"}}, {"s": "check-in-5", "t": "Five good questions for your clinician", "w": "Check-in 5", "d": {"i": 26, "t": 55, "y": 0, "h": 4756, "b": "#F7F7F1", "hd": 4756, "bd": "#1B1B19"}}, {"s": "plans", "t": "Day 90 is close. What next?", "w": "What comes next", "d": {"i": 56, "t": 46, "y": 0, "h": 5500, "b": "#F7F7F1", "hd": 5500, "bd": "#1B1B19"}}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "w": "Note from Zach", "d": {"i": 36, "t": 12, "y": 0, "h": 5622, "b": "#F7F7F1", "hd": 5622, "bd": "#1B1B19"}}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "w": "Day 90", "d": {"i": 56, "t": 28, "y": 0, "h": 5127, "b": "#1B1B19", "hd": 5127, "bd": "#1B1B19"}}]}];
 const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)');
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-for(const g of DATA){const sec=mk('section',g.m.length===2?'half':''),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
- for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img');a.href='#'+m.s;i.loading='lazy';i.alt='';i.width=750;i.height=1800;i.src='cover/'+m.s+'.webp?v=3';p.append(i);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);m.a=a;m.i=i}
+const V='?v=4',calm=matchMedia('(prefers-reduced-motion:reduce)'),mouse=matchMedia('(hover:hover)');
+const ICON='<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="26"/><circle class="p" cx="28" cy="28" r="26" pathLength="1"/><path d="M22.5 33.5l11-11M24.5 22.5h9v9"/></svg>';
+let look='';                                                    // '' light, '-dark' dark
+const src=(m,x)=>'cover/'+m.s+look+x+'.webp'+V;
+for(const g of DATA){const sec=mk('section'),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
+ for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img'),o=mk('span','go');a.href='#'+m.s;i.loading='lazy';i.decoding='async';i.alt='';i.width=960;i.height=1310;i.onload=()=>p.style.background='none';i.src=src(m,'');o.innerHTML=ICON;
+  p.append(i,o);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);Object.assign(m,{a,p,i,ring:o.querySelector('.p')});
+  a.onpointerenter=e=>{if(e.pointerType==='mouse')play(m)};a.onpointerleave=()=>stop(m);
+  a.onfocus=()=>{if(a.matches(':focus-visible:not(.quiet)'))play(m)};a.onblur=()=>{if($('read').hidden)a.classList.remove('quiet');if(!a.matches(':hover'))stop(m)};
+  a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();a.classList.toggle('quiet',e.detail>0);Promise.race([small.matches||calm.matches?0:long(m),new Promise(r=>setTimeout(r,300))]).then(()=>{if(location.hash!=='#'+m.s){history.pushState(null,'','#'+m.s);move()}})}}
  $('list').append(sec)}
+/* playing one email: the long picture takes the place of the cover and travels to its end at an even pace.
+   m.d: i/t = px cut off the sides/top of the 712px desktop email, y = where the resting card starts, h/hd = height of the long picture (960 wide), b/bd = page colour */
+const PACE=330,EVEN='cubic-bezier(.3,0,.7,1)';                  // px a second
+const high=m=>m.d[look?'hd':'h'],to=v=>({transform:'translateY('+-v*100+'%)'}),at=m=>{const t=getComputedStyle(m.f).transform;return t==='none'?m.d.y/high(m):-new DOMMatrix(t).m42/m.f.clientHeight};
+function long(m){
+ if(m.f&&m.fl===look)return m.fr;
+ if(m.f)m.f.remove();const f=m.f=mk('img','full');m.fl=look;f.alt='';f.decoding='async';f.src=src(m,'-full');f.style.transform='translateY('+-m.d.y/high(m)*100+'%)';
+ m.i.after(f);return m.fr=f.decode().then(()=>m.f===f,()=>false)}
+function play(m,wait=140){
+ if(m.on||calm.matches)return;m.on=true;m.a.classList.add('on');clearTimeout(m.w1);
+ m.w1=setTimeout(async()=>{
+  if(!await long(m)||!m.on)return;m.f.classList.add('in');
+  const h=high(m),rest=m.d.y/h,end=(h-1310)/h,a=m.an?at(m):rest,up=m.d.y&&Math.abs(a-rest)<.001,lift=up?900:0;   // a card that rests lower first glides up to the beginning
+  const t=Math.max(900,(end-(up?0:a))*h*m.p.clientWidth/960/PACE*1000),duration=lift+t,offset=lift/duration,p0=up?1:1-a/end;
+  if(m.an)m.an.cancel();if(m.rn)m.rn.cancel();
+  m.an=m.f.animate(up?[{...to(a),easing:'cubic-bezier(.4,0,.2,1)'},{...to(0),offset,easing:EVEN},to(end)]:[{...to(a),easing:EVEN},to(end)],{duration,fill:'forwards'});
+  m.rn=m.ring.animate([{strokeDashoffset:p0},{strokeDashoffset:p0,offset,easing:EVEN},{strokeDashoffset:0}],{duration,fill:'forwards'})},wait)}
+function stop(m,cut){
+ if(!m.on)return;m.on=false;m.a.classList.remove('on');clearTimeout(m.w1);if(!m.an)return;
+ const a=at(m);m.an.cancel();if(m.rn){m.rn.cancel();m.rn=null}
+ const b=m.an=m.f.animate([to(a),to(m.d.y/high(m))],{duration:cut?1:Math.min(900,350+a*high(m)*.08),easing:'cubic-bezier(.3,0,0,1)',fill:'forwards'});
+ b.onfinish=()=>{if(m.an===b){b.cancel();m.an=null;m.f.classList.remove('in')}}}
+/* with a mouse: cards on screen quietly get their long picture ready. On a phone: the card in the middle of the screen plays by itself */
+const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&mouse.matches&&!calm.matches){const m=all.find(x=>x.a===e.target);(window.requestIdleCallback||setTimeout)(()=>{const n=new Image();n.fetchPriority='low';n.src=src(m,'-full');if(m.d.y)new Image().src=src(m,'-top')},{timeout:3000})}},{threshold:.2});
+const mid=new IntersectionObserver(es=>{for(const e of es){const m=all.find(x=>x.p===e.target);if(!mouse.matches&&small.matches&&e.intersectionRatio>.95&&$('read').hidden)play(m,700);else if(!mouse.matches)stop(m)}},{rootMargin:'-14% 0px -14% 0px',threshold:[0,.96]});
+for(const m of all){seen.observe(m.a);mid.observe(m.p)}
 const W={desktop:712,phone:375};
-let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0;
+let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0,hold=null;
 function kinds(){
  if(small.matches)return[['phone',theme]];
  if(view!=='all')return[[view,'light'],[view,'dark']];
@@ -116,7 +159,8 @@ function layout(){
  if(!w||!devs.length)return;
  const sum=devs.reduce((n,d)=>n+W[d.k]*(view==='all'&&d.k==='phone'?1.12:1),0),k=small.matches?1:Math.min(1,(w-16*(devs.length-1))/sum);
  for(const d of devs){const s=small.matches?1:Math.min(1,k*(view==='all'&&d.k==='phone'?1.12:1)),vw=small.matches?w:W[d.k];
-  d.el.style.width=vw*s+'px';const h=d.scr.clientHeight;d.f.style.width=vw+'px';d.f.style.height=h/s+'px';d.f.style.transform='scale('+s+')'}}
+  d.el.style.width=vw*s+'px';const h=d.scr.clientHeight;d.f.style.width=vw+'px';d.f.style.height=h/s+'px';d.f.style.transform='scale('+s+')';
+  if(d.im)d.im.style.cssText='left:'+d.m.i*s+'px;top:'+d.m.t*s+'px;width:'+(712-2*d.m.i)*s+'px'}}
 const root=d=>{try{return d.f.contentDocument.scrollingElement}catch(e){return null}};
 function sync(d){
  const now=performance.now();if(lead&&lead!==d&&now-leadT<160)return;lead=d;leadT=now;
@@ -126,26 +170,53 @@ function render(){
  const m=all[cur];lead=null;devs=kinds().map(([k,t])=>{
   const el=document.createElement('div'),p=document.createElement('p'),scr=document.createElement('div'),f=document.createElement('iframe'),d={k,t,el,scr,f};
   el.className='dev '+(k==='phone'?'ph ':'')+(t==='dark'?'dk':'');p.textContent=(k==='phone'?'Phone':'Desktop')+', '+t;scr.className='scr';
-  f.title=m.t+', '+p.textContent;f.src='mail/'+m.s+(t==='dark'?'-dark':'')+'.html';
-  f.onload=()=>{const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
+  f.title=m.t+', '+p.textContent;const dk=t==='dark'?'-dark':'';scr.style.background=m.d[dk?'bd':'b'];
+  if(k==='desktop'){const im=d.im=mk('img');d.m=m.d;im.alt='';im.src='cover/'+m.s+dk+(m.d.y?'-top':'')+'.webp'+V;scr.append(im)}
+  const load=()=>{f.src='mail/'+m.s+dk+'.html'};hold?hold.then(load):load();
+  f.onload=()=>{if(f.contentWindow.location.href==='about:blank')return;scr.classList.add('up');const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
    // the same tap shows on every screen
    w.document.addEventListener('change',e=>{if(!e.isTrusted||!e.target.id)return;for(const o of devs)if(o!==d){const x=o.f.contentDocument.getElementById(e.target.id);if(x)x.checked=e.target.checked}})};
   scr.append(f);el.append(p,scr);return d});
  $('stage').replaceChildren(...devs.map(d=>d.el));layout()}
 function show(i){cur=i;const m=all[i];$('t').textContent=m.t;$('cnt').textContent=(i+1)+' of '+all.length;document.title=m.t+' · HUMAN emails';$('prev').disabled=!i;$('next').disabled=i===all.length-1;render()}
-function route(){const i=all.findIndex(m=>m.s===location.hash.slice(1)),was=!$('read').hidden;
+let was=null;
+function route(){const slug=location.hash.slice(1),i=all.findIndex(m=>m.s===slug);if(i===was)return;const fresh=was===null||was<0;was=i;
  $('read').hidden=i<0;$('gal').inert=i>=0;document.body.classList.toggle('reading',i>=0);
- if(i>=0){show(i);if(!was)$('back').focus({preventScroll:true})}
- else{document.title='HUMAN emails';$('stage').replaceChildren();devs=[];if(cur>=0){const a=all[cur].a,r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}}}
-function close(){if(!$('read').hidden){history.pushState(null,'',location.pathname);route()}}
+ if(i>=0){for(const m of all)stop(m,true);show(i);if(fresh)$('back').focus({preventScroll:true})}
+ else{document.title='HUMAN emails';$('stage').replaceChildren();devs=[];if(cur>=0){const a=all[cur].a,r=a.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}}}
+/* open and close: the card itself grows into the email and shrinks back; the pages inside load when it has landed */
+let fly=null;
+const lead0=()=>devs.find(d=>d.im&&d.t===(look?'dark':'light'))||devs.find(d=>d.im);
+function ends(d,p){                                             // where the card is, seen from the opened screen
+ const c=p.getBoundingClientRect(),r=d.scr.getBoundingClientRect(),s=r.width/712,x=d.m.i*s,y=d.m.t*s,w=(712-2*d.m.i)*s,h=w*1310/960,k=c.width/w;
+ return[{transformOrigin:'0 0',transform:`translate(${c.left-r.left-x*k}px,${c.top-r.top-y*k}px) scale(${k})`,clipPath:`inset(${y}px ${r.width-x-w}px ${Math.max(0,r.height-y-h)}px ${x}px round ${parseFloat(getComputedStyle(p).borderRadius)/k}px)`},
+  {transformOrigin:'0 0',transform:'none',clipPath:`inset(0px 0px 0px 0px round ${getComputedStyle(d.scr).borderRadius})`}]}
+function move(){
+ const i=all.findIndex(m=>m.s===location.hash.slice(1)),opening=i>=0;if(fly)fly();if(i===was)return;
+ if(calm.matches||small.matches||document.hidden||(was>=0&&opening))return route();
+ const m=all[opening?i:cur],y0=m.on&&m.an?at(m):m.d.y/high(m),ready=m.f&&m.fl===look&&m.f.complete&&m.f.naturalWidth;let free;
+ if(opening){hold=new Promise(r=>free=r);route();hold=null}
+ else{const r=m.a.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)m.a.scrollIntoView({block:'center'})}
+ const d=lead0();if(!d||!d.im){if(free)free();else route();return}
+ const [card,open]=ends(d,m.p),o={duration:opening?460:400,easing:'cubic-bezier(.2,0,0,1)',fill:'both'},fade=opening?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],an=[],go=(e,k,t)=>an.push(e.animate(k,t));
+ if(ready){d.im.decoding='sync';d.im.src=m.f.src;go(d.im,opening?[to(y0),to(0)]:[to(0),to(m.d.y/high(m))],o)}
+ d.el.style.zIndex=1;m.p.style.visibility='hidden';
+ go(d.scr,opening?[card,open]:[open,card],o);
+ if(!opening){d.scr.classList.remove('up')}
+ const soft={duration:opening?240:180,delay:opening?120:0,fill:'both'};
+ go($('read'),[{backgroundColor:opening?'rgba(222,222,213,0)':'rgb(222,222,213)'},{backgroundColor:opening?'rgb(222,222,213)':'rgba(222,222,213,0)'}],{duration:240,fill:'both'});
+ for(const e of [$('read').querySelector('.bar'),d.el.querySelector('p'),...devs.filter(x=>x!==d).map(x=>x.el)])go(e,fade,soft);
+ let done=false;const end=()=>{if(done)return;done=true;fly=null;m.p.style.visibility='';if(!opening)route();for(const a of an)a.cancel();if(free)free()};
+ fly=end;an[an.length>1&&ready?1:0].finished.then(end,()=>0);setTimeout(end,900)}
+function close(){if(!$('read').hidden){history.pushState(null,'',location.pathname+location.search);move()}}
 function go(n){const m=!$('read').hidden&&all[cur+n];if(m){history.replaceState(null,'','#'+m.s);route()}}
 function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')close()}
 function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
 seg('sz',v=>view=v);seg('thm',v=>theme=v);
-$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const m of all)m.i.src='cover/'+m.s+(b.dataset.v==='dark'?'-dark':'')+'.webp?v=3'});
+$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));look=b.dataset.v==='dark'?'-dark':'';for(const m of all){stop(m,true);m.i.src=src(m,'')}for(const m of all){seen.unobserve(m.a);seen.observe(m.a)}});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('back').onclick=e=>{e.preventDefault();close()};
 $('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
-addEventListener('hashchange',route);addEventListener('popstate',route);addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)render()});new ResizeObserver(layout).observe($('stage'));route();
+addEventListener('hashchange',()=>route());addEventListener('popstate',e=>e.hasUAVisualTransition?route():move());addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)render()});new ResizeObserver(layout).observe($('stage'));route();
 </script>
 </body>
 </html>
