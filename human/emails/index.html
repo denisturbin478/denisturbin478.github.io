@@ -101,7 +101,7 @@ const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "p
 const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)');
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 for(const g of DATA){const sec=mk('section'),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
- for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img');a.href='#'+m.s;i.loading='lazy';i.alt='';i.width=720;i.height=900;i.src='cover/'+m.s+'.jpg';p.append(i);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);m.a=a;m.i=i}
+ for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img');a.href='#'+m.s;i.loading='lazy';i.alt='';i.width=720;i.height=900;i.src='cover/'+m.s+'.jpg?v=2';p.append(i);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);m.a=a;m.i=i}
  $('list').append(sec)}
 const W={desktop:712,phone:375};
 let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0;
@@ -140,7 +140,7 @@ function go(n){const m=!$('read').hidden&&all[cur+n];if(m){history.replaceState(
 function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')close()}
 function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
 seg('sz',v=>view=v);seg('thm',v=>theme=v);
-$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const m of all)m.i.src='cover/'+m.s+(b.dataset.v==='dark'?'-dark':'')+'.jpg'});
+$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const m of all)m.i.src='cover/'+m.s+(b.dataset.v==='dark'?'-dark':'')+'.jpg?v=2'});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('back').onclick=e=>{e.preventDefault();close()};
 $('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
 addEventListener('hashchange',route);addEventListener('popstate',route);addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)render()});new ResizeObserver(layout).observe($('stage'));route();
