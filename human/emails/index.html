@@ -27,27 +27,32 @@ a{color:inherit}
 .logo{display:block;width:148px}
 h1{margin:0;font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.045em}
 .intro{padding:48px 0 0}
-section{padding-top:64px}
+section{padding-top:56px}
 .intro+main section:first-child{padding-top:40px}
 h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.03em}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:40px 20px}
 .card{display:block;text-decoration:none;border-radius:24px}
-.pic{position:relative;display:block;aspect-ratio:960/1310;overflow:hidden;border-radius:24px;background:#EAEAE2;isolation:isolate}
+.pic{position:relative;display:block;aspect-ratio:960/1310;overflow:hidden;border-radius:24px;background:#EAEAE2;isolation:isolate;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.card:active .pic{transform:scale(.985)}
 .pic img{position:absolute;left:0;top:0;display:block;width:100%;height:auto}
+.pic>img:first-child{opacity:0;transition:opacity .35s}.pic.ok>img:first-child{opacity:1}
 .pic .full{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .pic .full.in{opacity:1;visibility:visible;will-change:transform;transition:opacity .25s}
 .go{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:28px;background:#1B1B19;color:#fff;opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s cubic-bezier(.2,0,0,1)}
 .go svg{position:absolute;inset:0;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .go .t{stroke:rgba(255,255,255,.28)}.go .p{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:28px 28px}
 .card.on .go,.card:focus-visible .go{opacity:1;transform:none}
-.card b{display:block;padding:16px 4px 0;font-weight:500;font-size:19px;line-height:26px;letter-spacing:-.02em;text-wrap:pretty}
-.card small{display:block;padding:2px 4px 0;font-size:15px;line-height:22px;color:#56564E}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pic:has(.in)>img:first-child{visibility:hidden;transition:visibility 0s .25s}   /* no hairline of the cover around the playing email */
+.card b{display:block;padding:16px 4px 0;font-weight:500;font-size:17px;line-height:24px;letter-spacing:-.02em;text-wrap:pretty}
+.card small{display:block;padding:2px 4px 0;font-size:14px;line-height:20px;color:#56564E}
+/* tablet: one wall of 3 x 7, no half-empty rows */
+@media (min-width:621px) and (max-width:1100px){#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px;padding-top:32px}#list section,#list .grid{display:contents}#list h2{display:none}}
+.pic:has(.in)>img:first-child{visibility:hidden;transition:opacity .35s,visibility 0s .25s}   /* no hairline of the cover around the playing email */
 
 /* one email */
-.read{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;background:#DEDED5}
-.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px}
+.read{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column}
+.read.off{pointer-events:none}
+.veil{position:absolute;inset:0;background:#DEDED5}
+.bar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px}
 .l,.r{display:flex;align-items:center;gap:8px;min-width:0}.r{justify-content:flex-end}
 .back{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:22px;background:#F7F7F1;font-size:14px;font-weight:500;text-decoration:none}
 .back svg{width:18px;height:18px;fill:currentColor}
@@ -56,17 +61,19 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 .ic:disabled{opacity:.4;cursor:default}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cnt{padding:0 8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stage{flex:1;min-height:0;display:flex;justify-content:center;gap:16px;padding:0 16px 16px}
-.dev{position:relative;flex:none;display:flex;flex-direction:column;min-height:0}
-.dev p{margin:0 0 8px;font-size:13px;line-height:18px;text-align:center}
-.scr{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:16px;background:#F7F7F1}
-.dk .scr{background:#1B1B19}
+.stage{position:relative;flex:1;min-height:0}
+.dev{position:absolute;top:0;bottom:16px;display:flex;flex-direction:column}
+.dev p{margin:0 0 8px;font-size:13px;line-height:18px;text-align:center;white-space:nowrap}
+.scr{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:16px;background:#DEDED5;transform-origin:0 0}
 .ph .scr{border-radius:24px}
-.scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .08s}
-.scr.up iframe{opacity:1;transition-duration:.2s}
-.scr img{position:absolute;display:block;height:auto}
+.pg{position:absolute;left:0;top:0;height:100%;overflow:hidden;border-radius:16px}
+.ph .pg{border-radius:24px}
+.pg iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .08s}
+.pg.up iframe{opacity:1;transition-duration:.25s}
+.pg img{position:absolute;display:block;height:auto;transition:opacity .25s}
+.gh{position:absolute;left:0;top:0;width:100%;height:auto}
 .read .thm{display:none}
-@media (max-width:860px){
+@media (max-width:620px){
  .gal{padding:20px 16px 64px}
  .logo{width:124px}
  h1{font-size:40px;line-height:44px}
@@ -77,14 +84,16 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
  .grid{grid-template-columns:minmax(0,1fr);gap:32px}
  .pic,.card{border-radius:20px}
  .go{right:12px;bottom:12px}
- .card b{padding-top:12px;font-size:17px;line-height:24px}.card small{font-size:14px;line-height:20px}
+ .card b{padding-top:12px}
+}
+@media (max-width:860px){
  .bar{grid-template-columns:auto 1fr;padding:8px 12px}
  .ttl,.sz,.cnt{display:none}
  .read .thm{display:flex}
  .read .seg button{padding:0 12px}
- .stage{padding:0}
+ .dev{bottom:0}
  .dev p{display:none}
- .scr,.ph .scr{border-radius:0}
+ .scr,.pg,.ph .scr,.ph .pg{border-radius:0}
 }
 @media (max-width:380px){.back span{display:none}.back{padding:0 13px}}
 </style>
@@ -97,7 +106,8 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 <main id="list"></main>
 </div>
 <div class="read" id="read" role="dialog" aria-modal="true" aria-labelledby="t" hidden>
-<div class="bar">
+<div class="veil" id="veil"></div>
+<div class="bar" id="bar">
 <div class="l"><a class="back" id="back" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="10" y="1" width="7" height="7" rx="2"/><rect x="1" y="10" width="7" height="7" rx="2"/><rect x="10" y="10" width="7" height="7" rx="2"/></svg><span>All emails</span></a><div class="ttl" id="t"></div></div>
 <div class="seg sz" id="sz" role="group" aria-label="Screens"><button data-v="all" aria-pressed="true">All screens</button><button data-v="desktop" aria-pressed="false">Desktop</button><button data-v="phone" aria-pressed="false">Phone</button></div>
 <div class="r"><div class="seg thm" id="thm" role="group" aria-label="Theme"><button data-v="light" aria-pressed="true">Light</button><button data-v="dark" aria-pressed="false">Dark</button></div>
@@ -108,19 +118,21 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 <div class="stage" id="stage"></div>
 </div>
 <script>
-const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "w": "Joins the waitlist", "d": {"i": 40, "t": 24, "y": 0, "h": 6786, "b": "#F7F7F1", "hd": 6786, "bd": "#1B1B19"}}, {"s": "welcome-early", "t": "Welcome to HUMAN", "w": "Already on the waitlist", "d": {"i": 40, "t": 24, "y": 4572, "h": 6826, "b": "#F7F7F1", "hd": 6826, "bd": "#1B1B19"}}, {"s": "launch-day", "t": "HUMAN is live", "w": "December 28", "d": {"i": 56, "t": 20, "y": 0, "h": 8688, "b": "#F7F7F1", "hd": 8688, "bd": "#1B1B19"}}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "w": "Day 2", "d": {"i": 56, "t": 0, "y": 0, "h": 3272, "b": "#F7F7F1", "hd": 3272, "bd": "#1B1B19"}}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "w": "Day 4", "d": {"i": 56, "t": 36, "y": 0, "h": 5374, "b": "#1B1B19", "hd": 5374, "bd": "#1B1B19"}}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "w": "Care areas", "d": {"i": 74, "t": 0, "y": 0, "h": 7956, "b": "#F7F7F1", "hd": 7956, "bd": "#1B1B19"}}, {"s": "still-deciding", "t": "Still deciding? Take your time", "w": "Not decided yet", "d": {"i": 36, "t": 24, "y": 0, "h": 6936, "b": "#F7F7F1", "hd": 6936, "bd": "#1B1B19"}}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "w": "Assessment not finished", "d": {"i": 56, "t": 20, "y": 0, "h": 3722, "b": "#F7F7F1", "hd": 3722, "bd": "#1B1B19"}}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "w": "Before checkout", "d": {"i": 40, "t": 24, "y": 0, "h": 3424, "b": "#1B1B19", "hd": 3424, "bd": "#1B1B19"}}]}, {"g": "The first month", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "w": "New patient", "d": {"i": 56, "t": 8, "y": 0, "h": 5697, "b": "#F7F7F1", "hd": 5697, "bd": "#1B1B19"}}, {"s": "your-labs", "t": "Your labs, without the guesswork", "w": "Labs", "d": {"i": 46, "t": 36, "y": 0, "h": 6636, "b": "#F7F7F1", "hd": 6636, "bd": "#1B1B19"}}, {"s": "start-guide", "t": "Your start guide is here", "w": "Delivery day", "d": {"i": 56, "t": 16, "y": 0, "h": 5194, "b": "#1B1B19", "hd": 5194, "bd": "#1B1B19"}}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "w": "One week in", "d": {"i": 16, "t": 20, "y": 0, "h": 8120, "b": "#F7F7F1", "hd": 8120, "bd": "#1B1B19"}}, {"s": "check-in-1", "t": "Six taps: how are you, really?", "w": "Day 16", "d": {"i": 56, "t": 20, "y": 0, "h": 6248, "b": "#F7F7F1", "hd": 6248, "bd": "#1B1B19"}}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "w": "End of month 1", "d": {"i": 46, "t": 24, "y": 0, "h": 6333, "b": "#F7F7F1", "hd": 6333, "bd": "#1B1B19"}}]}, {"g": "Months 2 and 3", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "w": "Check-in 3", "d": {"i": 28, "t": 30, "y": 0, "h": 5464, "b": "#F7F7F1", "hd": 5464, "bd": "#1B1B19"}}, {"s": "month-2", "t": "Keep one thing, change one thing", "w": "End of month 2", "d": {"i": 56, "t": 24, "y": 0, "h": 7534, "b": "#F7F7F1", "hd": 7534, "bd": "#1B1B19"}}, {"s": "check-in-5", "t": "Five good questions for your clinician", "w": "Check-in 5", "d": {"i": 26, "t": 55, "y": 0, "h": 4756, "b": "#F7F7F1", "hd": 4756, "bd": "#1B1B19"}}, {"s": "plans", "t": "Day 90 is close. What next?", "w": "What comes next", "d": {"i": 56, "t": 46, "y": 0, "h": 5500, "b": "#F7F7F1", "hd": 5500, "bd": "#1B1B19"}}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "w": "Note from Zach", "d": {"i": 36, "t": 12, "y": 0, "h": 5622, "b": "#F7F7F1", "hd": 5622, "bd": "#1B1B19"}}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "w": "Day 90", "d": {"i": 56, "t": 28, "y": 0, "h": 5127, "b": "#1B1B19", "hd": 5127, "bd": "#1B1B19"}}]}];
-const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)');
+const DATA=[{"g": "Waitlist and launch", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "w": "Joins the waitlist", "d": {"i": 40, "t": 24, "y": 0, "h": 6786, "b": "#F7F7F1", "hd": 6786, "bd": "#1B1B19"}}, {"s": "welcome-early", "t": "Welcome to HUMAN", "w": "Already on the waitlist", "d": {"i": 40, "t": 24, "y": 4572, "h": 6826, "b": "#F7F7F1", "hd": 6826, "bd": "#1B1B19"}}, {"s": "launch-day", "t": "HUMAN is live", "w": "December 28", "d": {"i": 56, "t": 20, "y": 0, "h": 8688, "b": "#F7F7F1", "hd": 8688, "bd": "#1B1B19"}}, {"s": "founding-member", "t": "Founding member: a place for the first 50", "w": "Day 2", "d": {"i": 56, "t": 0, "y": 0, "h": 3272, "b": "#F7F7F1", "hd": 3272, "bd": "#1B1B19"}}]}, {"g": "Before the first order", "m": [{"s": "how-human-works", "t": "How HUMAN works, in six parts", "w": "Day 4", "d": {"i": 56, "t": 36, "y": 0, "h": 5374, "b": "#1B1B19", "hd": 5374, "bd": "#1B1B19"}}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "w": "Care areas", "d": {"i": 74, "t": 0, "y": 0, "h": 7956, "b": "#F7F7F1", "hd": 7956, "bd": "#1B1B19"}}, {"s": "still-deciding", "t": "Still deciding? Take your time", "w": "Not decided yet", "d": {"i": 36, "t": 24, "y": 0, "h": 6936, "b": "#F7F7F1", "hd": 6936, "bd": "#1B1B19"}}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "w": "Assessment not finished", "d": {"i": 56, "t": 20, "y": 0, "h": 3722, "b": "#F7F7F1", "hd": 3722, "bd": "#1B1B19"}}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "w": "Before checkout", "d": {"i": 40, "t": 24, "y": 0, "h": 3424, "b": "#1B1B19", "hd": 3424, "bd": "#1B1B19"}}]}, {"g": "The first week", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "w": "New patient", "d": {"i": 56, "t": 8, "y": 0, "h": 5697, "b": "#F7F7F1", "hd": 5697, "bd": "#1B1B19"}}, {"s": "your-labs", "t": "Your labs, without the guesswork", "w": "Labs", "d": {"i": 46, "t": 36, "y": 0, "h": 6636, "b": "#F7F7F1", "hd": 6636, "bd": "#1B1B19"}}, {"s": "start-guide", "t": "Your start guide is here", "w": "Delivery day", "d": {"i": 56, "t": 16, "y": 0, "h": 5194, "b": "#1B1B19", "hd": 5194, "bd": "#1B1B19"}}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "w": "One week in", "d": {"i": 16, "t": 20, "y": 0, "h": 8120, "b": "#F7F7F1", "hd": 8120, "bd": "#1B1B19"}}]}, {"g": "The first two months", "m": [{"s": "check-in-1", "t": "Six taps: how are you, really?", "w": "Day 16", "d": {"i": 56, "t": 20, "y": 0, "h": 6248, "b": "#F7F7F1", "hd": 6248, "bd": "#1B1B19"}}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "w": "End of month 1", "d": {"i": 46, "t": 24, "y": 0, "h": 6333, "b": "#F7F7F1", "hd": 6333, "bd": "#1B1B19"}}, {"s": "check-in-3", "t": "What feels different since last time?", "w": "Check-in 3", "d": {"i": 28, "t": 30, "y": 0, "h": 5464, "b": "#F7F7F1", "hd": 5464, "bd": "#1B1B19"}}, {"s": "month-2", "t": "Keep one thing, change one thing", "w": "End of month 2", "d": {"i": 56, "t": 24, "y": 0, "h": 7534, "b": "#F7F7F1", "hd": 7534, "bd": "#1B1B19"}}]}, {"g": "Month 3", "m": [{"s": "check-in-5", "t": "Five good questions for your clinician", "w": "Check-in 5", "d": {"i": 26, "t": 55, "y": 0, "h": 4756, "b": "#F7F7F1", "hd": 4756, "bd": "#1B1B19"}}, {"s": "plans", "t": "Day 90 is close. What next?", "w": "What comes next", "d": {"i": 56, "t": 46, "y": 0, "h": 5500, "b": "#F7F7F1", "hd": 5500, "bd": "#1B1B19"}}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "w": "Note from Zach", "d": {"i": 36, "t": 12, "y": 0, "h": 5622, "b": "#F7F7F1", "hd": 5622, "bd": "#1B1B19"}}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "w": "Day 90", "d": {"i": 56, "t": 28, "y": 0, "h": 5127, "b": "#1B1B19", "hd": 5127, "bd": "#1B1B19"}}]}];
+const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)'),list1=matchMedia('(max-width:620px)');
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const V='?v=4',calm=matchMedia('(prefers-reduced-motion:reduce)'),mouse=matchMedia('(hover:hover)');
 const ICON='<svg viewBox="0 0 56 56" aria-hidden="true"><circle class="t" cx="28" cy="28" r="26"/><circle class="p" cx="28" cy="28" r="26" pathLength="1"/><path d="M22.5 33.5l11-11M24.5 22.5h9v9"/></svg>';
+let still=false;addEventListener('pointermove',()=>still=false,true);   // after closing, a card under a resting mouse waits until the mouse moves
 let look='';                                                    // '' light, '-dark' dark
 const src=(m,x)=>'cover/'+m.s+look+x+'.webp'+V;
-for(const g of DATA){const sec=mk('section'),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
- for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img'),o=mk('span','go');a.href='#'+m.s;i.loading='lazy';i.decoding='async';i.alt='';i.width=960;i.height=1310;i.onload=()=>p.style.background='none';i.src=src(m,'');o.innerHTML=ICON;
+for(const g of DATA){const sec=mk('section'),grid=mk('div','grid');grid.style.setProperty('--n',g.m.length);sec.append(mk('h2','',g.g),grid);
+ for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img'),o=mk('span','go');a.href='#'+m.s;i.loading='lazy';i.decoding='async';i.alt='';i.width=960;i.height=1310;p.style.background=m.d.b;i.onload=()=>{p.classList.add('ok');setTimeout(()=>p.style.background='none',400)};i.onerror=()=>{if(!i.again){i.again=1;setTimeout(()=>i.src=src(m,'')+'&again',700)}};i.src=src(m,'');o.innerHTML=ICON;
   p.append(i,o);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);Object.assign(m,{a,p,i,ring:o.querySelector('.p')});
-  a.onpointerenter=e=>{if(e.pointerType==='mouse')play(m)};a.onpointerleave=()=>stop(m);
+  const point=e=>{if(e.pointerType!=='mouse'||still||m.on)return;play(m);clearTimeout(m.w2);m.w2=setTimeout(()=>warm(m),250)};
+  a.onpointerenter=a.onpointermove=point;a.onpointerleave=()=>{clearTimeout(m.w2);stop(m)};a.onpointerdown=()=>warm(m);
   a.onfocus=()=>{if(a.matches(':focus-visible:not(.quiet)'))play(m)};a.onblur=()=>{if($('read').hidden)a.classList.remove('quiet');if(!a.matches(':hover'))stop(m)};
-  a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();a.classList.toggle('quiet',e.detail>0);Promise.race([small.matches||calm.matches?0:long(m),new Promise(r=>setTimeout(r,300))]).then(()=>{if(location.hash!=='#'+m.s){history.pushState(null,'','#'+m.s);move()}})}}
+  a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();a.classList.toggle('quiet',e.detail>0);Promise.race([calm.matches?0:Promise.all([long(m),warm(m)]),new Promise(r=>setTimeout(r,250))]).then(()=>{if(location.hash!=='#'+m.s){history.scrollRestoration='manual';history.pushState({g:1},'','#'+m.s);history.scrollRestoration='manual';move()}})}}
  $('list').append(sec)}
 /* playing one email: the long picture takes the place of the cover and travels to its end at an even pace.
    m.d: i/t = px cut off the sides/top of the 712px desktop email, y = where the resting card starts, h/hd = height of the long picture (960 wide), b/bd = page colour */
@@ -139,84 +151,150 @@ function play(m,wait=140){
   if(m.an)m.an.cancel();if(m.rn)m.rn.cancel();
   m.an=m.f.animate(up?[{...to(a),easing:'cubic-bezier(.4,0,.2,1)'},{...to(0),offset,easing:EVEN},to(end)]:[{...to(a),easing:EVEN},to(end)],{duration,fill:'forwards'});
   m.rn=m.ring.animate([{strokeDashoffset:p0},{strokeDashoffset:p0,offset,easing:EVEN},{strokeDashoffset:0}],{duration,fill:'forwards'})},wait)}
+const back=(m,a)=>({duration:Math.min(900,350+Math.abs(a-m.d.y/high(m))*high(m)*.08),easing:'cubic-bezier(.3,0,0,1)',fill:'forwards'});
+function rest(m,a,t){const b=m.an=m.f.animate([to(a),to(m.d.y/high(m))],t);b.onfinish=()=>{if(m.an===b){b.cancel();m.an=null;m.f.classList.remove('in')}}}
 function stop(m,cut){
  if(!m.on)return;m.on=false;m.a.classList.remove('on');clearTimeout(m.w1);if(!m.an)return;
- const a=at(m);m.an.cancel();if(m.rn){m.rn.cancel();m.rn=null}
- const b=m.an=m.f.animate([to(a),to(m.d.y/high(m))],{duration:cut?1:Math.min(900,350+a*high(m)*.08),easing:'cubic-bezier(.3,0,0,1)',fill:'forwards'});
- b.onfinish=()=>{if(m.an===b){b.cancel();m.an=null;m.f.classList.remove('in')}}}
+ const a=at(m);m.an.cancel();if(m.rn){m.rn.cancel();m.rn=null}rest(m,a,cut?{duration:1,fill:'forwards'}:back(m,a))}
 /* with a mouse: cards on screen quietly get their long picture ready. On a phone: the card in the middle of the screen plays by itself */
 const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&mouse.matches&&!calm.matches){const m=all.find(x=>x.a===e.target);(window.requestIdleCallback||setTimeout)(()=>{const n=new Image();n.fetchPriority='low';n.src=src(m,'-full');if(m.d.y)new Image().src=src(m,'-top')},{timeout:3000})}},{threshold:.2});
-const mid=new IntersectionObserver(es=>{for(const e of es){const m=all.find(x=>x.p===e.target);if(!mouse.matches&&small.matches&&e.intersectionRatio>.95&&$('read').hidden)play(m,700);else if(!mouse.matches)stop(m)}},{rootMargin:'-14% 0px -14% 0px',threshold:[0,.96]});
+const mid=new IntersectionObserver(es=>{for(const e of es){const m=all.find(x=>x.p===e.target);if(!mouse.matches&&list1.matches&&e.intersectionRatio>.95&&$('read').hidden)play(m,700);else if(!mouse.matches)stop(m)}},{rootMargin:'-14% 0px -14% 0px',threshold:[0,.96]});
 for(const m of all){seen.observe(m.a);mid.observe(m.p)}
+addEventListener('load',()=>setTimeout(()=>{for(const m of all)m.i.loading='eager'},300));   // all covers are ready before anyone scrolls to them
+/* pictures of an email that is about to open, so that nothing on the four screens is ever empty */
+const kept=new Map();
+function warm(m){
+ const x=small.matches?['-phone']:['-full','-dark-full','-phone','-dark-phone'];
+ return Promise.all(x.map(k=>{const dk=small.matches?(look||''):'',u='cover/'+m.s+dk+k+'.webp'+V;let i=kept.get(u);
+  if(!i){i=new Image();i.src=u;i.ok=i.decode().catch(()=>0);kept.set(u,i);if(kept.size>16)kept.delete(kept.keys().next().value)}return i.ok}))}
+const take=u=>{let i=kept.get(u);if(i&&i.complete&&i.naturalWidth)kept.delete(u);else{i=new Image();i.src=u}return i};
 const W={desktop:712,phone:375};
-let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0,hold=null;
-function kinds(){
- if(small.matches)return[['phone',theme]];
- if(view!=='all')return[[view,'light'],[view,'dark']];
- return[['desktop','light'],['desktop','dark'],['phone','light'],['phone','dark']]}
-function layout(){
- const st=$('stage'),cs=getComputedStyle(st),w=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
- if(!w||!devs.length)return;
- const sum=devs.reduce((n,d)=>n+W[d.k]*(view==='all'&&d.k==='phone'?1.12:1),0),k=small.matches?1:Math.min(1,(w-16*(devs.length-1))/sum);
- for(const d of devs){const s=small.matches?1:Math.min(1,k*(view==='all'&&d.k==='phone'?1.12:1)),vw=small.matches?w:W[d.k];
-  d.el.style.width=vw*s+'px';const h=d.scr.clientHeight;d.f.style.width=vw+'px';d.f.style.height=h/s+'px';d.f.style.transform='scale('+s+')';
-  if(d.im)d.im.style.cssText='left:'+d.m.i*s+'px;top:'+d.m.t*s+'px;width:'+(712-2*d.m.i)*s+'px'}}
-const root=d=>{try{return d.f.contentDocument.scrollingElement}catch(e){return null}};
+let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0;
+const G={desktop:1,phone:1};                                    // how much room each kind of screen has now, 0 to 1
+const want=()=>({desktop:view==='phone'?0:1,phone:view==='desktop'?0:1});
+/* every screen has its place; G in between 0 and 1 is the way from one set of screens to another */
+function layout(lo){
+ const st=$('stage'),sm=small.matches,w=st.clientWidth-(sm?0:32);if(!st.clientWidth||!devs.length)return;
+ const g=d=>sm?1:G[d.k],f=d=>d.k==='phone'?1+.12*G.desktop:1,n=devs.reduce((a,d)=>a+g(d),0),gap=16*Math.max(0,n-1),k=Math.min(1,(w-gap)/devs.reduce((a,d)=>a+W[d.k]*f(d)*g(d),0));
+ for(const d of devs){d.vw=sm?w:W[d.k];d.s=sm?1:Math.min(1,k*f(d))}
+ let x=(st.clientWidth-devs.reduce((a,d)=>a+d.vw*d.s*g(d),0)-gap)/2;
+ for(const d of devs){const q=g(d),b=d.vw*d.s;Object.assign(d.el.style,{left:x+'px',width:b*q+'px',opacity:q<1?q*q:'',visibility:q?'':'hidden'});x+=(b+16)*q;place(d,lo)}}
+function place(d,lo){
+ const s=d.s,h=d.scr.clientHeight,p=d.pg;if(!p)return;
+ p.el.style.width=d.vw*s+'px';p.f.style.cssText='width:'+d.vw+'px;height:'+h/(lo?lo[d.k]:s)+'px;transform:scale('+s+')';
+ const i=d.k==='desktop'?p.m.d.i:0,t=d.k==='desktop'?p.m.d.t:0;p.im.style.left=i*s+'px';p.im.style.top=t*s+'px';p.im.style.width=(d.vw-2*i)*s+'px'}
+const root=d=>{try{return d.pg.f.contentDocument.scrollingElement}catch(e){return null}};
+const part=d=>{const r=root(d);return r?r.scrollTop/Math.max(1,r.scrollHeight-r.clientHeight):0};
 function sync(d){
  const now=performance.now();if(lead&&lead!==d&&now-leadT<160)return;lead=d;leadT=now;
- const r=root(d);if(!r)return;const p=r.scrollTop/Math.max(1,r.scrollHeight-r.clientHeight);
- for(const o of devs)if(o!==d){const q=root(o);if(q)q.scrollTop=p*(q.scrollHeight-q.clientHeight)}}
-function render(){
- const m=all[cur];lead=null;devs=kinds().map(([k,t])=>{
-  const el=document.createElement('div'),p=document.createElement('p'),scr=document.createElement('div'),f=document.createElement('iframe'),d={k,t,el,scr,f};
-  el.className='dev '+(k==='phone'?'ph ':'')+(t==='dark'?'dk':'');p.textContent=(k==='phone'?'Phone':'Desktop')+', '+t;scr.className='scr';
-  f.title=m.t+', '+p.textContent;const dk=t==='dark'?'-dark':'';scr.style.background=m.d[dk?'bd':'b'];
-  if(k==='desktop'){const im=d.im=mk('img');d.m=m.d;im.alt='';im.src='cover/'+m.s+dk+(m.d.y?'-top':'')+'.webp'+V;scr.append(im)}
-  const load=()=>{f.src='mail/'+m.s+dk+'.html'};hold?hold.then(load):load();
-  f.onload=()=>{if(f.contentWindow.location.href==='about:blank')return;scr.classList.add('up');const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
-   // the same tap shows on every screen
-   w.document.addEventListener('change',e=>{if(!e.isTrusted||!e.target.id)return;for(const o of devs)if(o!==d){const x=o.f.contentDocument.getElementById(e.target.id);if(x)x.checked=e.target.checked}})};
-  scr.append(f);el.append(p,scr);return d});
+ const p=part(d);for(const o of devs)if(o!==d){const q=root(o);if(q)q.scrollTop=p*(q.scrollHeight-q.clientHeight)}}
+/* one email on one screen: its picture is there at once, the real page takes over after `wait` */
+function page(d,m,wait,delay=0){
+ const el=mk('div','pg'),f=mk('iframe'),dk=d.t==='dark'?'-dark':'',im=take('cover/'+m.s+dk+(d.k==='desktop'?'-full':'-phone')+'.webp'+V),p={el,f,im,m};
+ el.style.background=m.d[dk?'bd':'b'];im.alt='';
+ if(!im.complete){im.style.opacity=0;im.onload=()=>im.style.opacity=''}
+ f.title=m.t+', '+d.k+', '+d.t;
+ p.ready=new Promise(done=>{f.onload=()=>{const w=f.contentWindow;if(w.location.href==='about:blank')return;
+  const y=w.document.createElement('style');y.textContent='html{scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);
+  w.addEventListener('scroll',()=>{if(d.pg===p)sync(d)},{passive:true});w.addEventListener('keydown',keys);
+  // the same tap shows on every screen
+  w.document.addEventListener('change',e=>{if(!e.isTrusted||!e.target.id)return;for(const o of devs)if(o!==d){const x=o.pg.f.contentDocument.getElementById(e.target.id);if(x)x.checked=e.target.checked}});
+  el.classList.add('up');done()}});
+ wait.then(()=>setTimeout(()=>{if(el.isConnected)f.src='mail/'+m.s+dk+'.html'},delay));
+ el.append(im,f);return p}
+function build(wait=Promise.resolve()){
+ const m=all[cur];lead=null;Object.assign(G,want());
+ devs=(small.matches?[['phone',theme]]:[['desktop','light'],['desktop','dark'],['phone','light'],['phone','dark']]).map(([k,t],n)=>{
+  const el=mk('div','dev'+(k==='phone'?' ph':'')),name=mk('p','',(k==='phone'?'Phone':'Desktop')+', '+t),scr=mk('div','scr'),d={k,t,el,name,scr};
+  d.pg=page(d,m,wait,n*50);scr.append(d.pg.el);el.append(name,scr);return d});
  $('stage').replaceChildren(...devs.map(d=>d.el));layout()}
-function show(i){cur=i;const m=all[i];$('t').textContent=m.t;$('cnt').textContent=(i+1)+' of '+all.length;document.title=m.t+' · HUMAN emails';$('prev').disabled=!i;$('next').disabled=i===all.length-1;render()}
+function label(){const m=all[cur];$('t').textContent=m.t;$('cnt').textContent=(cur+1)+' of '+all.length;document.title=m.t+' · HUMAN emails';$('prev').disabled=!cur;$('next').disabled=cur===all.length-1}
+/* the neighbours and the way back are ready before they are needed */
+function near(){const i=cur;setTimeout(()=>{if(cur!==i||$('read').hidden)return;long(all[i]);for(const n of [i+1,i-1])if(all[n])warm(all[n])},500)}
 let was=null;
-function route(){const slug=location.hash.slice(1),i=all.findIndex(m=>m.s===slug);if(i===was)return;const fresh=was===null||was<0;was=i;
- $('read').hidden=i<0;$('gal').inert=i>=0;document.body.classList.toggle('reading',i>=0);
- if(i>=0){for(const m of all)stop(m,true);show(i);if(fresh)$('back').focus({preventScroll:true})}
- else{document.title='HUMAN emails';$('stage').replaceChildren();devs=[];if(cur>=0){const a=all[cur].a,r=a.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}}}
-/* open and close: the card itself grows into the email and shrinks back; the pages inside load when it has landed */
-let fly=null;
-const lead0=()=>devs.find(d=>d.im&&d.t===(look?'dark':'light'))||devs.find(d=>d.im);
-function ends(d,p){                                             // where the card is, seen from the opened screen
- const c=p.getBoundingClientRect(),r=d.scr.getBoundingClientRect(),s=r.width/712,x=d.m.i*s,y=d.m.t*s,w=(712-2*d.m.i)*s,h=w*1310/960,k=c.width/w;
- return[{transformOrigin:'0 0',transform:`translate(${c.left-r.left-x*k}px,${c.top-r.top-y*k}px) scale(${k})`,clipPath:`inset(${y}px ${r.width-x-w}px ${Math.max(0,r.height-y-h)}px ${x}px round ${parseFloat(getComputedStyle(p).borderRadius)/k}px)`},
-  {transformOrigin:'0 0',transform:'none',clipPath:`inset(0px 0px 0px 0px round ${getComputedStyle(d.scr).borderRadius})`}]}
+function lock(on){const b=document.body,bar=innerWidth-document.documentElement.clientWidth;if(on===b.classList.contains('reading'))return;b.classList.toggle('reading',on);b.style.paddingRight=on&&bar>0?bar+'px':''}
+function route(wait){const slug=location.hash.slice(1),i=all.findIndex(m=>m.s===slug);if(i===was)return;const fresh=was===null||was<0;was=i;
+ lock(i>=0);$('read').hidden=i<0;$('gal').inert=i>=0;
+ if(i>=0){for(const m of all)stop(m,true);if(fresh){theme=look?'dark':'light';press('thm',theme)}cur=i;label();build(wait);near();if(fresh)$('back').focus({preventScroll:true})}
+ else{history.scrollRestoration='auto';document.title='HUMAN emails';$('stage').replaceChildren();devs=[];if(cur>=0){still=true;show(all[cur]);all[cur].a.focus({preventScroll:true})}}}
+const show=m=>{const r=m.p.getBoundingClientRect();if(r.top<0&&r.bottom<innerHeight*.5||r.bottom>innerHeight&&r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-(innerHeight-r.height)/2,behavior:'instant'})};
+
+/* open and close: the card itself grows into the email and shrinks back into its place.
+   Every part knows two states, closed and open, so a flight can be turned around half-way. */
+let fl=null;
+const EASE='cubic-bezier(.32,.72,0,1)',lead0=()=>{const t=small.matches?theme:look?'dark':'light',v=devs.filter(d=>small.matches||want()[d.k]);return v.find(d=>d.k==='desktop'&&d.t===t)||v.find(d=>d.t===t)||v[0]};
+function ends(d,p){                                             // the card, seen from the opened screen
+ const c=p.getBoundingClientRect(),o=$('stage').getBoundingClientRect(),q=d.k==='desktop'?d.pg.m.d:{i:0,t:0},s=d.s,
+  L=o.left+d.el.offsetLeft,T=o.top+d.el.offsetTop+d.scr.offsetTop,RW=d.scr.clientWidth,RH=d.scr.clientHeight,x=q.i*s,y=q.t*s,w=(d.vw-2*q.i)*s,h=w*1310/960,k=c.width/w;
+ return[{transform:`translate(${c.left-L-x*k}px,${c.top-T-y*k}px) scale(${k})`,clipPath:`inset(${y}px ${RW-x-w}px ${RH-y-h}px ${x}px round ${parseFloat(getComputedStyle(p).borderRadius)/k}px)`},
+  {transform:'none',clipPath:`inset(0px 0px 0px 0px round ${getComputedStyle(d.scr).borderRadius})`}]}
+const seen0=(e,k)=>{const c=getComputedStyle(e),o={};for(const x of k)o[x]=c[x];return o};
 function move(){
- const i=all.findIndex(m=>m.s===location.hash.slice(1)),opening=i>=0;if(fly)fly();if(i===was)return;
- if(calm.matches||small.matches||document.hidden||(was>=0&&opening))return route();
- const m=all[opening?i:cur],y0=m.on&&m.an?at(m):m.d.y/high(m),ready=m.f&&m.fl===look&&m.f.complete&&m.f.naturalWidth;let free;
- if(opening){hold=new Promise(r=>free=r);route();hold=null}
- else{const r=m.a.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80)m.a.scrollIntoView({block:'center'})}
- const d=lead0();if(!d||!d.im){if(free)free();else route();return}
- const [card,open]=ends(d,m.p),o={duration:opening?460:400,easing:'cubic-bezier(.2,0,0,1)',fill:'both'},fade=opening?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],an=[],go=(e,k,t)=>an.push(e.animate(k,t));
- if(ready){d.im.decoding='sync';d.im.src=m.f.src;go(d.im,opening?[to(y0),to(0)]:[to(0),to(m.d.y/high(m))],o)}
- d.el.style.zIndex=1;m.p.style.visibility='hidden';
- go(d.scr,opening?[card,open]:[open,card],o);
- if(!opening){d.scr.classList.remove('up')}
- const soft={duration:opening?240:180,delay:opening?120:0,fill:'both'};
- go($('read'),[{backgroundColor:opening?'rgba(222,222,213,0)':'rgb(222,222,213)'},{backgroundColor:opening?'rgb(222,222,213)':'rgba(222,222,213,0)'}],{duration:240,fill:'both'});
- for(const e of [$('read').querySelector('.bar'),d.el.querySelector('p'),...devs.filter(x=>x!==d).map(x=>x.el)])go(e,fade,soft);
- let done=false;const end=()=>{if(done)return;done=true;fly=null;m.p.style.visibility='';if(!opening)route();for(const a of an)a.cancel();if(free)free()};
- fly=end;an[an.length>1&&ready?1:0].finished.then(end,()=>0);setTimeout(end,900)}
-function close(){if(!$('read').hidden){history.pushState(null,'',location.pathname+location.search);move()}}
-function go(n){const m=!$('read').hidden&&all[cur+n];if(m){history.replaceState(null,'','#'+m.s);route()}}
+ const i=all.findIndex(m=>m.s===location.hash.slice(1)),open=i>=0;
+ if(fl&&(open?i!==fl.i:false))fl.end();
+ if(fl?fl.open===open:i===was)return;
+ if(calm.matches||document.hidden||(was>=0&&open&&!fl)){if(fl)fl.end();return route()}
+ const turn=fl,m=all[open?i:cur],ready=m.f&&m.fl===look&&m.f.complete&&m.f.naturalWidth,r0=m.d.y/high(m),y0=m.an&&ready?at(m):r0;
+ let free=turn&&turn.free;
+ if(!turn){
+  if(open){const wait=new Promise(r=>free=r);route(wait)}else{lock(false);$('gal').inert=false;show(m);lock(true)}}
+ const d=turn?turn.d:lead0(),n=devs.filter(x=>x!==d&&(small.matches||G[x.k])),[card,full]=ends(d,m.p),desk=d.k==='desktop';
+ const up=y=>({opacity:0,transform:`translateY(${y}px)`}),on={opacity:1,transform:'none'};
+ // [part, closed, open, opening [duration, delay], closing [duration, delay]]
+ const parts=[[d.scr,card,full,[540,0],[460,0]],[$('veil'),{opacity:0},{opacity:1},[240,0],[260,110]],[$('bar'),up(-12),on,[360,160],[130,0]],[d.name,{opacity:0},{opacity:1},[240,260],[100,0]],
+  ...n.map((x,q)=>[x.el,up(open?40:16),on,[480,150+q*50],[150,0]])];
+ // the picture inside travels too: from where the card was playing to the top, and back
+ let tail=null;const im=d.pg.im;
+ if(desk&&ready){
+  if(open)parts.push([im,to(y0),to(0),[540,0]]);
+  else{const r=turn?null:root(d),k=960/(712-2*m.d.i),a=turn?-new DOMMatrix(getComputedStyle(im).transform).m42/im.clientHeight:r?Math.min(1-1310/high(m),r.scrollTop*k/high(m)):0,t=back(m,a);t.duration=Math.max(460,t.duration);
+   if(Math.abs(a-r0)>.0005){m.f.classList.add('in');tail=()=>rest(m,a,t);parts.push([im,to(r0),to(a),0,0,t])}else im.style.transform=to(a).transform}}
+ // a phone screen shows the phone version: the picture of the card melts into it
+ let g=turn&&turn.g;if(!desk&&!g){g=mk('img','gh');g.alt='';const l=ready&&(open||!m.d.y);g.src=l?m.f.src:m.i.src;g.style.transform=l?to(open?y0:0).transform:'none';d.scr.append(g)}
+ if(g)parts.push([g,{opacity:1},{opacity:0},[130,20],[150,190]]);
+ const from=turn&&parts.map(([e,c])=>seen0(e,Object.keys(c)));
+ if(turn)for(const a of turn.an)a.cancel();
+ if(!open)d.pg.el.classList.remove(...(desk&&ready?['up']:[]));
+ $('read').classList.toggle('off',!open);d.el.style.zIndex=1;m.p.style.opacity=0;
+ const an=parts.map(([e,c,o,tin,tout,own],q)=>{const [duration,delay]=open?tin:tout||[0,0];return e.animate([from?from[q]:open?c:o,open?o:c],own||{duration,delay:turn?0:delay,easing:EASE,fill:'both'})});
+ $('gal').inert=open;if(tail)tail();
+ const F=fl={i:open?i:cur,open,d,g,an,free,end(){if(fl!==F)return;fl=null;clearTimeout(F.w);m.p.style.opacity='';$('read').classList.remove('off');d.el.style.zIndex='';if(!open){F.shut=true;route()}for(const a of an)a.cancel();if(g)g.remove();if(open&&free)free();if(open&&d.pg.f.contentWindow&&d.pg.f.src&&!d.pg.el.classList.contains('up')){const r=root(d);if(r){r.scrollTop=0;if(r.scrollHeight>400)d.pg.el.classList.add('up')}}}};
+ const last=open?an:an.slice(0,2);Promise.all(last.map(a=>a.finished)).then(()=>F.end(),()=>0);F.w=setTimeout(()=>F.end(),1400)}
+function close(){if($('read').hidden||fl&&!fl.open)return;if(history.state&&history.state.g)history.back();else{history.pushState(null,'',location.pathname+location.search);move()}}
+/* next and previous: the screens stay, the emails slide through them */
+let tn=null;
+function go(n){
+ const i=cur+n,m=!$('read').hidden&&!fl&&all[i];if(!m)return;if(tn)tn();
+ history.replaceState(history.state,'','#'+m.s);was=cur=i;label();lead=null;
+ let free;const wait=new Promise(r=>free=r),t={duration:calm.matches||document.hidden?1:520,easing:EASE,fill:'both'},an=[],old=devs.map(d=>d.pg);
+ devs.forEach((d,q)=>{const p=d.pg=page(d,m,wait,q*50);d.scr.append(p.el);place(d);const far=v=>({transform:`translateX(calc(${v*100}% + ${v*16}px))`});
+  an.push(old[q].el.animate([far(0),far(-n)],t),p.el.animate([far(n),far(0)],t))});
+ const end=tn=()=>{if(tn!==end)return;tn=null;for(const o of old)o.el.remove();for(const a of an)a.cancel();free();near()};
+ Promise.all(an.map(a=>a.finished)).then(end,()=>0);setTimeout(end,t.duration+300)}
+/* All screens, Desktop, Phone: the screens make room for each other and keep their place in the email */
+let mt=0;
+function morph(){
+ const a={...G},b=want(),t0=performance.now(),id=++mt,sc=()=>Object.fromEntries(devs.map(d=>[d.k,d.s])),done=()=>{Object.assign(G,b);layout()};
+ if(small.matches||!devs.length||calm.matches||document.hidden)return done();
+ const s0=sc();Object.assign(G,b);layout();const s1=sc(),lo={desktop:Math.min(s0.desktop,s1.desktop),phone:Math.min(s0.phone,s1.phone)};Object.assign(G,a);layout(lo);
+ const step=now=>{if(id!==mt)return;const x=Math.max(0,Math.min(1,(now-t0)/480)),e=1-Math.pow(1-x,4);for(const k in G)G[k]=a[k]+(b[k]-a[k])*e;if(x<1){layout(lo);requestAnimationFrame(step)}else done()};requestAnimationFrame(step)}
+/* light and dark on a phone: the new page fades in over the old one at the same place */
+function dye(){
+ const d=devs[0];if(!small.matches||!d)return;d.t=theme;const old=d.pg,at=part(d),p=page(d,old.m,Promise.resolve());d.pg=p;p.im.style.visibility='hidden';p.el.style.opacity=0;d.scr.append(p.el);place(d);
+ p.ready.then(()=>{const r=root(d);if(d.pg!==p){p.el.remove();return}r.scrollTop=at*(r.scrollHeight-r.clientHeight);p.el.style.opacity='';p.el.animate([{opacity:0},{opacity:1}],{duration:calm.matches?1:260}).finished.then(()=>old.el.remove(),()=>0)})}
 function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')close()}
-function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
-seg('sz',v=>view=v);seg('thm',v=>theme=v);
-$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));look=b.dataset.v==='dark'?'-dark':'';for(const m of all){stop(m,true);m.i.src=src(m,'')}for(const m of all){seen.unobserve(m.a);seen.observe(m.a)}});
+function press(id,v){$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
+function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{press(id,b.dataset.v);fn(b.dataset.v)})}
+seg('sz',v=>{view=v;morph()});seg('thm',v=>{if(v!==theme){theme=v;dye()}});
+/* light and dark in the gallery: the new cover fades in over the old one */
+seg('gt',v=>{const l=v==='dark'?'-dark':'';if(l===look)return;look=l;
+ for(const m of all){stop(m,true);const r=m.a.getBoundingClientRect(),near=r.bottom>0&&r.top<innerHeight;m.p.style.background='none';
+  if(!near||calm.matches){m.i.src=src(m,'');continue}
+  const n=new Image(),u=src(m,'');n.src=u;n.decode().catch(()=>0).then(()=>{if(src(m,'')!==u)return;n.alt='';n.style.opacity=1;m.i.after(n);n.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease'}).finished.then(()=>{m.i.src=u;m.i.decode().catch(()=>0).then(()=>n.remove())},()=>0)})}
+ for(const m of all){seen.unobserve(m.a);seen.observe(m.a)}});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('back').onclick=e=>{e.preventDefault();close()};
 $('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
-addEventListener('hashchange',()=>route());addEventListener('popstate',e=>e.hasUAVisualTransition?route():move());addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)render()});new ResizeObserver(layout).observe($('stage'));route();
+addEventListener('hashchange',()=>{if(!fl)route()});addEventListener('popstate',e=>e.hasUAVisualTransition?route():move());addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)build()});new ResizeObserver(()=>layout()).observe($('stage'));route();
 </script>
 </body>
 </html>
