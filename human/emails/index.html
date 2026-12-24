@@ -9,39 +9,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html{overscroll-behavior:none;background:#F7F7F1}
-body{margin:0;background:#F7F7F1;color:#1B1B19;font:400 15px/22px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{overscroll-behavior:none;background:#DEDED5}
+body{margin:0;background:#DEDED5;color:#1B1B19;font:400 15px/22px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body.reading{overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid #006B8F;outline-offset:4px}
-.seg{display:flex;background:#EAEAE2;border-radius:22px;padding:4px}
+.seg{display:flex;background:#F7F7F1;border-radius:22px;padding:4px}
 .seg button{height:36px;padding:0 16px;border:0;border-radius:18px;background:none;font-size:14px;font-weight:500}
 .seg button[aria-pressed=true]{background:#1B1B19;color:#fff}
 
-/* gallery */
-.gal{max-width:1520px;margin:0 auto;padding:40px 40px 96px}
+/* gallery: every card is the email itself, full bleed, no frame around it */
+.gal{max-width:1600px;margin:0 auto;padding:32px 32px 96px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;width:148px}
 h1{margin:0;font-size:56px;line-height:60px;font-weight:500;letter-spacing:-.045em}
-.intro{padding:72px 0 8px}
-section{padding-top:56px}
+.intro{padding:48px 0 0}
+#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 20px;padding-top:40px}
+section{grid-column:1/-1}
+section.half{grid-column:span 2}
 h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.03em}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.half .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:block;text-decoration:none;border-radius:24px}
-.pic{display:block;position:relative;aspect-ratio:4/4.6;overflow:hidden;border-radius:24px;background:#E0E0D7}
-.pic img{position:absolute;left:10%;top:10%;width:80%;height:auto;border-radius:12px;transition:transform .3s cubic-bezier(.2,0,0,1)}
+.pic{display:block;aspect-ratio:2/3;overflow:hidden;border-radius:24px;background:#EAEAE2;transform:translateZ(0)}
+.pic img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,0,0,1)}
 .card b{display:block;padding:14px 4px 0;font-weight:500;font-size:17px;line-height:23px;letter-spacing:-.02em;text-wrap:pretty}
 .card small{display:block;padding:2px 4px 0;font-size:14px;line-height:20px;color:#56564E}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover img{transform:translateY(-10px)}}
-@media (max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover img{transform:translateY(-37.5%);transition:transform 2.4s cubic-bezier(.45,0,.3,1) .15s}}
+@media (max-width:1100px){#list,.grid{grid-template-columns:repeat(3,minmax(0,1fr))}section.half{grid-column:1/-1}.half .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* one email */
-.read{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;background:#D6D6CD}
+.read{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;background:#DEDED5}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px}
 .l,.r{display:flex;align-items:center;gap:8px;min-width:0}.r{justify-content:flex-end}
-.read .seg{background:#F7F7F1}
 .back{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:22px;background:#F7F7F1;font-size:14px;font-weight:500;text-decoration:none}
 .back svg{width:18px;height:18px;fill:currentColor}
 .ttl{min-width:0;padding-left:8px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -61,11 +63,11 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
  .gal{padding:20px 16px 64px}
  .logo{width:124px}
  h1{font-size:40px;line-height:44px}
- .intro{padding:40px 0 0}
- section{padding-top:40px}
+ .intro{padding:32px 0 0}
+ #list{gap:40px 12px;padding-top:28px}
  h2{font-size:22px;line-height:28px;margin-bottom:16px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
- .pic,.card{border-radius:16px}.pic img{border-radius:8px}
+ .grid,.half .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .pic,.card{border-radius:16px}
  .card b{padding-top:10px;font-size:15px;line-height:20px}.card small{font-size:13px;line-height:18px}
  .bar{grid-template-columns:auto 1fr;padding:8px 12px}
  .ttl,.sz,.cnt{display:none}
@@ -100,8 +102,8 @@ h2{margin:0 0 20px;font-size:26px;line-height:32px;font-weight:500;letter-spacin
 const DATA=[{"g": "Waitlist", "m": [{"s": "welcome", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Joins the waitlist"}, {"s": "welcome-early", "t": "Welcome to HUMAN", "p": "Just in time for 2027. Let's make it your year.", "w": "Already on the waitlist"}, {"s": "launch-day", "t": "HUMAN is live", "p": "You joined the waitlist. Today the assessment opens.", "w": "December 28"}]}, {"g": "Before the first order", "m": [{"s": "founding-member", "t": "Founding member: a place for the first 50", "p": "The first 50 people to start care with HUMAN become founding members.", "w": "Day 2"}, {"s": "how-human-works", "t": "How HUMAN works, in six parts", "p": "From the first form to the 90-day report: the six parts of the programme.", "w": "Day 4"}, {"s": "care-areas", "t": "Explore the four care areas at HUMAN", "p": "Hormone health for men and for women, medical weight management and longevity care. The waitlist is open.", "w": "Care areas"}, {"s": "still-deciding", "t": "Still deciding? Take your time", "p": "There is no clock on this. Here is how HUMAN works, whenever you are ready.", "w": "Not decided yet"}, {"s": "pick-up", "t": "You stopped halfway. It is still open", "p": "Your HUMAN assessment is ready when you are. The rest takes a few minutes.", "w": "Assessment not finished"}, {"s": "add-on", "t": "Before you check out: ask about an add-on", "p": "You can ask your clinician about an add-on to your plan. Here is how that works.", "w": "Before checkout"}]}, {"g": "Week 1", "m": [{"s": "new-patient", "t": "Welcome to HUMAN: your first 90 days", "p": "Thank you for joining. Here is what happens in your first 90 days, in order.", "w": "New patient"}, {"s": "your-labs", "t": "Your labs, without the guesswork", "p": "Four short steps, from booking your visit to hearing from your clinician.", "w": "Labs"}, {"s": "start-guide", "t": "Your start guide is here", "p": "Three things to do today, what the first weeks look like, and where to send a question.", "w": "Delivery day"}, {"s": "hows-it-going", "t": "One week in. How is it, honestly?", "p": "One week in. Here is how the short check-ins work, and where to send questions.", "w": "One week in"}]}, {"g": "Month 1", "m": [{"s": "check-in-1", "t": "Six taps: how are you, really?", "p": "Six quick scores just below. It takes about a minute.", "w": "Day 16"}, {"s": "month-1", "t": "One month in. Pick one habit to keep", "p": "A short look back at your first month, what comes in month two, and your refill reminder.", "w": "End of month 1"}]}, {"g": "Month 2", "m": [{"s": "check-in-3", "t": "What feels different since last time?", "p": "A few quick scores, about a minute. Plus what comes next in month 2.", "w": "Check-in 3"}, {"s": "month-2", "t": "Keep one thing, change one thing", "p": "Month two is done: a short summary, a refill reminder and one question for you.", "w": "End of month 2"}]}, {"g": "Month 3", "m": [{"s": "check-in-5", "t": "Five good questions for your clinician", "p": "Your last check-in of the first 90 days, and how the new lab work goes.", "w": "Check-in 5"}, {"s": "plans", "t": "Day 90 is close. What next?", "p": "Day 90 is close. Here are the three ways to go on from here, and a word on sharing HUMAN.", "w": "What comes next"}, {"s": "note-from-zach", "t": "Three months in: a note from Zach", "p": "Why I started HUMAN, and one question for you.", "w": "Note from Zach"}, {"s": "day-90", "t": "Day 1 next to day 90: your report", "p": "Three months of check-ins, scores and labs, gathered in one place.", "w": "Day 90"}]}];
 const all=DATA.flatMap(g=>g.m),$=id=>document.getElementById(id),small=matchMedia('(max-width:860px)');
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-for(const g of DATA){const sec=mk('section'),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
- for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img');a.href='#'+m.s;i.loading='lazy';i.alt='';i.width=720;i.height=900;i.src='cover/'+m.s+'.jpg?v=2';p.append(i);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);m.a=a;m.i=i}
+for(const g of DATA){const sec=mk('section',g.m.length===2?'half':''),grid=mk('div','grid');sec.append(mk('h2','',g.g),grid);
+ for(const m of g.m){const a=mk('a','card'),p=mk('span','pic'),i=mk('img');a.href='#'+m.s;i.loading='lazy';i.alt='';i.width=750;i.height=1800;i.src='cover/'+m.s+'.webp?v=3';p.append(i);a.append(p,mk('b','',m.t),mk('small','',m.w));grid.append(a);m.a=a;m.i=i}
  $('list').append(sec)}
 const W={desktop:712,phone:375};
 let cur=-1,view='all',theme='light',devs=[],lead=null,leadT=0;
@@ -140,7 +142,7 @@ function go(n){const m=!$('read').hidden&&all[cur+n];if(m){history.replaceState(
 function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')close()}
 function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
 seg('sz',v=>view=v);seg('thm',v=>theme=v);
-$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const m of all)m.i.src='cover/'+m.s+(b.dataset.v==='dark'?'-dark':'')+'.jpg?v=2'});
+$('gt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('gt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));for(const m of all)m.i.src='cover/'+m.s+(b.dataset.v==='dark'?'-dark':'')+'.webp?v=3'});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('back').onclick=e=>{e.preventDefault();close()};
 $('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
 addEventListener('hashchange',route);addEventListener('popstate',route);addEventListener('keydown',keys);small.addEventListener('change',()=>{if(!$('read').hidden)render()});new ResizeObserver(layout).observe($('stage'));route();
