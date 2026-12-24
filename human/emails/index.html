@@ -10,12 +10,12 @@
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;overflow:hidden;background:#F7F7F1;color:#1B1B19;font:400 14px/20px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow:hidden;overscroll-behavior:none;background:#F7F7F1;color:#1B1B19;font:400 14px/20px Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:2px solid #006B8F;outline-offset:2px}
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);height:100vh;height:100dvh}
-.side{overflow-y:auto;padding:24px 8px 24px 12px}
+.side{overflow-y:auto;scrollbar-width:none;padding:24px 8px 24px 12px}
 .logo{display:block;width:124px;margin:0 12px 20px}
 h2{margin:20px 12px 4px;font-size:13px;line-height:18px;font-weight:400;color:#56564E}
 .row{display:block;padding:8px 12px;border-radius:12px;text-decoration:none;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
@@ -40,6 +40,17 @@ h2{margin:20px 12px 4px;font-size:13px;line-height:18px;font-weight:400;color:#5
 .ph .scr{border-radius:24px}
 .scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
 .menu,.thm{display:none}
+.shade{display:none}
+@media (min-width:861px) and (max-width:1240px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .main{margin:12px}
+ .menu{display:grid}
+ .bar{padding-left:12px}
+ .side{position:fixed;z-index:3;left:12px;top:12px;bottom:12px;width:288px;background:#F7F7F1;border-radius:24px;visibility:hidden}
+ .shade{display:block;position:fixed;inset:0;z-index:2;background:rgba(27,27,25,.4);border:0;visibility:hidden}
+ .nav .side,.nav .shade{visibility:visible}
+}
+@media (min-width:861px) and (max-width:1000px){.seg button{padding:0 10px}}
 @media (max-width:860px){
  .app{display:block}
  .side{height:100%;padding:20px 8px 32px}
@@ -59,6 +70,7 @@ h2{margin:20px 12px 4px;font-size:13px;line-height:18px;font-weight:400;color:#5
 <body>
 <div class="app" id="app">
 <nav class="side" id="side" aria-label="Emails"><img class="logo" src="https://framerusercontent.com/images/DlC6vJtse2qQN292VReKN49Onpk.png" alt="HUMAN"></nav>
+<button class="shade" id="shade" aria-label="Close the list" tabindex="-1"></button>
 <main class="main">
 <div class="bar">
 <button class="ic menu" id="menu" aria-label="All emails"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -98,7 +110,7 @@ function render(){
   const el=document.createElement('div'),p=document.createElement('p'),scr=document.createElement('div'),f=document.createElement('iframe'),d={k,t,el,scr,f};
   el.className='dev '+(k==='phone'?'ph ':'')+(t==='dark'?'dk':'');p.textContent=(k==='phone'?'Phone':'Desktop')+', '+t;scr.className='scr';
   f.title=m.t+', '+p.textContent;f.src='mail/'+m.s+(t==='dark'?'-dark':'')+'.html';
-  f.onload=()=>{const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
+  f.onload=()=>{const w=f.contentWindow,y=w.document.createElement('style');y.textContent='html{scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}';w.document.head.append(y);w.addEventListener('scroll',()=>sync(d),{passive:true});w.addEventListener('keydown',keys);
    // the same tap shows on every screen
    w.document.addEventListener('change',e=>{if(!e.isTrusted||!e.target.id)return;for(const o of devs)if(o!==d){const x=o.f.contentDocument.getElementById(e.target.id);if(x)x.checked=e.target.checked}})};
   scr.append(f);el.append(p,scr);return d});
@@ -106,13 +118,14 @@ function render(){
 function show(i){cur=i;const m=all[i];all.forEach((x,k)=>x.a.setAttribute('aria-current',k===i));
  if(!small.matches)m.a.scrollIntoView({block:'nearest'});
  $('t').textContent=m.t;document.title=m.t+' · HUMAN emails';$('prev').disabled=!i;$('next').disabled=i===all.length-1;render()}
-function route(){const i=all.findIndex(m=>m.s===location.hash.slice(1));$('app').classList.toggle('open',i>=0);
+function route(){const i=all.findIndex(m=>m.s===location.hash.slice(1));$('app').classList.toggle('open',i>=0);$('app').classList.remove('nav');
  if(i>=0)show(i);else if(!small.matches)show(0);else document.title='HUMAN emails'}
 function go(n){const m=all[cur+n];if(m){history.replaceState(null,'','#'+m.s);route()}}
-function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
+function keys(e){if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key==='Escape')$('app').classList.remove('nav')}
 function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);render()})}
 seg('sz',v=>view=v);seg('thm',v=>theme=v);
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('menu').onclick=()=>{history.replaceState(null,'',location.pathname);route()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('menu').onclick=()=>{if(small.matches){history.replaceState(null,'',location.pathname);route()}else $('app').classList.toggle('nav')};
+$('shade').onclick=()=>$('app').classList.remove('nav');
 $('stage').addEventListener('wheel',e=>{const r=devs[0]&&root(devs[0]);if(r)r.scrollTop+=e.deltaY*1.5},{passive:true});
 addEventListener('hashchange',route);addEventListener('keydown',keys);small.addEventListener('change',route);new ResizeObserver(layout).observe($('stage'));route();
 </script>
