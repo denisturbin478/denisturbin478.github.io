@@ -1112,10 +1112,12 @@ function morph(){
  const s0=sc();Object.assign(G,b);layout();const s1=sc(),lo={desktop:Math.min(s0.desktop,s1.desktop),phone:Math.min(s0.phone,s1.phone)};Object.assign(G,a);layout(lo);
  for(const k in M)M[k].to=b[k];let l=t0;const step=t=>{if(id!==mt)return;const dt=clamp((t-l)/1000,.001,.05);l=t;let go=false;for(const k in G){M[k].step(dt);G[k]=clamp(M[k].x,0,1);go=go||!M[k].still}if(go){layout(lo);raf(step)}else done()};raf(step)}
 /* light and dark on a phone: the new page fades in over the old one at the same place */
+// and with the same cards open, without playing the opening again
+function keep(o,n){if(!o||!n)return;const y=n.createElement('style');y.textContent='*{transition:none!important}';n.head.append(y);for(const x of o.querySelectorAll('input[id]')){const q=n.getElementById(x.id);if(q)q.checked=x.checked}n.body.offsetHeight;y.remove()}
 function dye(){
  const d=devs[0];if(!small.matches||!d)return;d.t=theme;const old=d.pg,at=part(d),p=page(d,old.m);d.pg=p;d.pages=[p];p.im.style.visibility='hidden';p.el.style.opacity=0;d.scr.append(p.el);place(d);p.f.style.transition='none';p.load();   // the page is whole before it fades in, so the screen never goes black in between
 
- p.ready.then(()=>{const r=root(d);if(d.pg!==p){p.el.remove();return}near();r.scrollTop=at*(r.scrollHeight-r.clientHeight);p.el.style.opacity='';p.el.animate([{opacity:0},{opacity:1}],{duration:calm.matches?1:260}).finished.then(()=>old.el.remove(),()=>0)})}
+ p.ready.then(()=>{const r=root(d);if(d.pg!==p){p.el.remove();return}near();keep(docOf(d,old),docOf(d,p));r.scrollTop=at*(r.scrollHeight-r.clientHeight);p.el.style.opacity='';p.el.animate([{opacity:0},{opacity:1}],{duration:calm.matches?1:260}).finished.then(()=>old.el.remove(),()=>0)})}
 let rep=0;function keys(e){if(e.key==='Escape'&&F)return shut();if(F&&pan.contains(e.target))return;if(e.target.matches&&e.target.matches('textarea,select,input'))return;if(/^Arrow(Left|Right)$/.test(e.key)){const t=performance.now();if(e.repeat&&t-rep<240)return;rep=t;go(e.key==='ArrowRight'?1:-1)}if(e.key==='Escape')close()}
 function press(id,v){$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));thumb($(id))}
 function seg(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{press(id,b.dataset.v);fn(b.dataset.v)})}
