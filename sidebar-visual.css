@@ -439,6 +439,13 @@ body.case-gallery-layout .sidebar .about-working-facts > div:nth-child(3) { --sv
 body.case-gallery-layout .sidebar .about-working-facts > div:nth-child(4) { --sv-icon: url("/assets/icons3d/spin/bubble.webp"); }
 body.case-gallery-layout .sidebar .about-working-facts > div:nth-child(5) { --sv-icon: url("/assets/icons3d/spin/star.webp"); }
 body.case-gallery-layout .sidebar .about-working-facts > div:nth-child(6) { --sv-icon: url("/assets/icons3d/spin/link.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(1) { --sv-icon: url("/assets/icons3d/spin/framer.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(2) { --sv-icon: url("/assets/icons3d/spin/figma.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(3) { --sv-icon: url("/assets/icons3d/spin/bubble.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(4) { --sv-icon: url("/assets/icons3d/spin/star.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(5) { --sv-icon: url("/assets/icons3d/spin/spline.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(6) { --sv-icon: url("/assets/icons3d/spin/link.webp"); }
+body[data-page=hire].case-gallery-layout .sidebar .about-working-facts > div:nth-child(7) { --sv-icon: url("/assets/icons3d/spin/question.webp"); }
 
 /* Languages: one line each, level right-aligned. */
 body.case-gallery-layout .sidebar .fact-languages { display: grid; gap: 6px; }

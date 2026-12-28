@@ -1,0 +1,74 @@
+# Denis Turbin
+
+> Denis Turbin is a freelance web and product designer. Websites designed and built in Framer or Astro, live in a week, from $1,200. Works remotely with clients in any country.
+
+- Services and starting prices: web development from $1,200, product design from $2,500, hourly work $50–$75.
+- Tools: Framer, Astro, Figma, Spline, Unicorn Studio.
+- Working languages: English and Russian. Learning French.
+- Award: Winner, Video.js Skins Design Challenge (Contra, 2026).
+- Reviews: 5.0 on Contra, 16 client reviews across Contra and Fiverr.
+- Contact: denis@trbn.design, https://trbn.design/contact/
+
+## Pages
+
+- [Hire a web designer](https://trbn.design/hire/): prices, timing, languages and how to start. Also in [French](https://trbn.design/hire/fr/), [Russian](https://trbn.design/hire/ru/), [Armenian](https://trbn.design/hire/hy/) and [Georgian](https://trbn.design/hire/ka/).
+- [Work](https://trbn.design/work/): all projects.
+- [Services](https://trbn.design/services/): what is included in each service, and client reviews.
+- [About](https://trbn.design/about/): how he works, tools and profiles.
+- [CV](https://trbn.design/cv/): experience and education. [In French](https://trbn.design/cv/fr/).
+
+## Questions
+
+### How much does a website cost?
+
+Websites start from $1,200 and product design from $2,500. Hourly work is $50–$75 per hour. The scope and the quote are agreed before any work starts.
+
+### How long does a project take?
+
+A landing page or focused website goes live in about a week once content and direction are agreed. Larger sites and product work take longer. Share your target date, and I’ll confirm a schedule after reviewing the brief.
+
+### Do you work with clients in other countries?
+
+Yes, I work remotely: calls, messages and a live preview you can open at any time. I take projects from France, Armenia, Georgia, Russia and any other country.
+
+### Which languages do you speak?
+
+I work in English and Russian. I am learning French and I am still a beginner.
+
+### What makes your websites different?
+
+Motion, 3D and sound, used where they help the idea. This website is an example: a working television in the browser, which I designed and built with AI tools.
+
+### How do I hire you?
+
+Send a short brief or book a 30-minute call. Then we agree on the scope, the timing and the quote. You can also hire me on Contra.
+
+## Projects
+
+- [HUMAN](https://trbn.design/work/human/): Telehealth. Brand direction, a full Framer website and a waitlist site for a men's and women's health brand. HUMAN — a project by Denis Turbin.
+- [Basepoint](https://trbn.design/work/basepoint/): Healthcare. Responsive layouts and an editable Framer build for a healthcare brand. Basepoint — a project by Denis Turbin.
+- [Sunfreaks](https://trbn.design/work/sunfreaks/): Sunscreen. A retro-inspired sunscreen website with a brand story and waitlist. Sunfreaks — a project by Denis Turbin.
+- [Sabsus platform](https://trbn.design/work/sabsus-platform/): Product design for a restaurant system: orders, kitchen, supplier portal, payment, kiosk and courier app. Sabsus platform — a project by Denis Turbin.
+- [Root Square](https://trbn.design/work/root-framer/): Math education. An illustrated Framer website for an online math school. Root Square — a project by Denis Turbin.
+- [Janna Deloume](https://trbn.design/work/janna/): French lessons. A French teacher’s website connecting lesson information with direct inquiries. Janna Deloume — a project by Denis Turbin.
+- [Mortgage CRM](https://trbn.design/work/mortgage/): Mortgage lending. Loan pipelines, borrower screens and document workflows in one place. Mortgage CRM — a project by Denis Turbin.
+- [Sabsus](https://trbn.design/work/sabsus/): CRM software. A CRM website combining 3D visuals, interaction and product storytelling. Sabsus — a project by Denis Turbin.
+- [Prime Clicks](https://trbn.design/work/prime/): Marketing. Service pages, case studies and editable CMS content for a marketing agency. Prime Clicks — a project by Denis Turbin.
+- [Undo Studio](https://trbn.design/work/concepts/undo-studio/): Concept study. A self-initiated tattoo-removal landing page concept with a cursor-driven portrait reveal. Undo Studio — a project by Denis Turbin.
+- [Automation Workflow Builder](https://trbn.design/work/node/): Automation. A visual workflow builder with connected nodes and contextual controls. Automation Workflow Builder — a project by Denis Turbin.
+- [TRBN One](https://trbn.design/work/template/): Creative portfolio. A cinematic, editable portfolio template for independent creatives. TRBN One — a project by Denis Turbin.
+- [Wave Checkup](https://trbn.design/work/wave/): Wellness. A wellness app interface with photo results, subscriptions and audio content. Wave Checkup — a project by Denis Turbin.
+- [Better Ask Den](https://trbn.design/work/portfolio/): Framer. A one-screen Framer portfolio arranged as cards on a wooden desk. Better Ask Den — a project by Denis Turbin.
+- [Coiffure Master](https://trbn.design/work/wallet/): Beauty education. Onboarding, lessons and learning paths for a beauty education app concept. Coiffure Master — a project by Denis Turbin.
+- [Sabsus Restaurant CRM](https://trbn.design/work/restaurant/): Restaurant tech. Client profiles, sales calls and onboarding across connected product modules. Sabsus Restaurant CRM — a project by Denis Turbin.
+- [AirTexno](https://trbn.design/work/airtexno/): Repair services. An appliance repair website organised around services and repair requests. AirTexno — a project by Denis Turbin.
+- [Street observations.](https://trbn.design/work/street-observations/): 90 photographs. Faces, murals and passing moments. A personal street collection. Street observations — a project by Denis Turbin.
+- [Chat portfolio](https://trbn.design/work/experiments/chat-portfolio/): Interaction design. A conversational portfolio with guided questions, project previews and a brief shaped from the conversation. Chat portfolio — a project by Denis Turbin.
+- [Al-Futtaim dashboard themes](https://trbn.design/work/concepts/al-futtaim-themes/): Concept study. Theme explorations for an automotive market dashboard, with light and dark treatments of maps, country summaries and brand-performance charts. Al-Futtaim dashboard themes — a project by Denis Turbin.
+- [Root Square explorations](https://trbn.design/work/concepts/root-square-explorations/): Concept study. Three early website directions for a math school, from a fixed sidebar to colourful and hand-drawn mathematical worlds. Root Square explorations — a project by Denis Turbin.
+- [Hermes](https://trbn.design/work/behance/hermes/): 2024. Timesheet dashboard and interface design. Hermes — a project by Denis Turbin.
+- [Finance Management](https://trbn.design/work/behance/finance-management/): 2024. Finance management app and adaptive website design. Finance Management — a project by Denis Turbin.
+- [Educational App](https://trbn.design/work/behance/educational-app/): 2024. An educational app presented through UX, UI and product design. Educational App — a project by Denis Turbin.
+- [Travel Agency](https://trbn.design/work/behance/travel-agency/): 2024. An adaptive website design for a travel agency. Travel Agency — a project by Denis Turbin.
+- [Content Agency](https://trbn.design/work/behance/content-agency/): 2024. An adaptive website design for a content agency. Content Agency — a project by Denis Turbin.
+- [Industrial & Redesign](https://trbn.design/work/behance/industrial-redesign/): 2024. An industrial website redesign and adaptive interface. Industrial & Redesign — a project by Denis Turbin.

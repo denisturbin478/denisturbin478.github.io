@@ -45,6 +45,8 @@
    Native fonts supply scripts not present in Inter Tight; none are downloaded. */
 html{--locale-font-family:'Inter Tight',Arial,sans-serif}
 html:lang(ar),html:lang(fa){--locale-font-family:'Inter Tight','Geeza Pro','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+html:lang(hy){--locale-font-family:'Inter Tight','Mshtakan','Noto Sans Armenian','Segoe UI',Sylfaen,Arial,sans-serif}
+html:lang(ka){--locale-font-family:'Inter Tight','Helvetica Neue','Noto Sans Georgian','Segoe UI',Sylfaen,Arial,sans-serif}
 html:lang(he){--locale-font-family:'Inter Tight','Arial Hebrew','Noto Sans Hebrew','Segoe UI',Arial,sans-serif}
 html:lang(ur){--locale-font-family:'Inter Tight','Geeza Pro','Noto Naskh Arabic','Nirmala UI','Noto Nastaliq Urdu',Tahoma,Arial,sans-serif}
 html:lang(hi){--locale-font-family:'Inter Tight','Kohinoor Devanagari','Nirmala UI',Mangal,'Noto Sans Devanagari',sans-serif}

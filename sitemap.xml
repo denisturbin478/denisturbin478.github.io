@@ -1,1 +1,43 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://trbn.design/</loc></url><url><loc>https://trbn.design/work/</loc></url><url><loc>https://trbn.design/services/</loc></url><url><loc>https://trbn.design/about/</loc></url><url><loc>https://trbn.design/contact/</loc></url><url><loc>https://trbn.design/cv/</loc></url><url><loc>https://trbn.design/cv/fr/</loc></url><url><loc>https://trbn.design/work/portfolio/</loc></url><url><loc>https://trbn.design/work/human/</loc></url><url><loc>https://trbn.design/work/basepoint/</loc></url><url><loc>https://trbn.design/work/template/</loc></url><url><loc>https://trbn.design/work/prime/</loc></url><url><loc>https://trbn.design/work/sabsus/</loc></url><url><loc>https://trbn.design/work/janna/</loc></url><url><loc>https://trbn.design/work/root-framer/</loc></url><url><loc>https://trbn.design/work/sunfreaks/</loc></url><url><loc>https://trbn.design/work/airtexno/</loc></url><url><loc>https://trbn.design/work/sabsus-platform/</loc></url><url><loc>https://trbn.design/work/mortgage/</loc></url><url><loc>https://trbn.design/work/node/</loc></url><url><loc>https://trbn.design/work/restaurant/</loc></url><url><loc>https://trbn.design/work/wallet/</loc></url><url><loc>https://trbn.design/work/wave/</loc></url><url><loc>https://trbn.design/work/concepts/undo-studio/</loc></url><url><loc>https://trbn.design/work/concepts/root-square-explorations/</loc></url><url><loc>https://trbn.design/work/concepts/al-futtaim-themes/</loc></url><url><loc>https://trbn.design/work/behance/hermes/</loc></url><url><loc>https://trbn.design/work/behance/finance-management/</loc></url><url><loc>https://trbn.design/work/behance/educational-app/</loc></url><url><loc>https://trbn.design/work/behance/travel-agency/</loc></url><url><loc>https://trbn.design/work/behance/content-agency/</loc></url><url><loc>https://trbn.design/work/behance/industrial-redesign/</loc></url><url><loc>https://trbn.design/work/experiments/chat-portfolio/</loc></url><url><loc>https://trbn.design/work/street-observations/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://trbn.design/</loc></url>
+<url><loc>https://trbn.design/work/</loc></url>
+<url><loc>https://trbn.design/hire/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/hire/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/hire/fr/"/><xhtml:link rel="alternate" hreflang="ru" href="https://trbn.design/hire/ru/"/><xhtml:link rel="alternate" hreflang="hy" href="https://trbn.design/hire/hy/"/><xhtml:link rel="alternate" hreflang="ka" href="https://trbn.design/hire/ka/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://trbn.design/hire/"/></url>
+<url><loc>https://trbn.design/services/</loc></url>
+<url><loc>https://trbn.design/about/</loc></url>
+<url><loc>https://trbn.design/contact/</loc></url>
+<url><loc>https://trbn.design/cv/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/cv/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/cv/fr/"/></url>
+<url><loc>https://trbn.design/hire/fr/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/hire/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/hire/fr/"/><xhtml:link rel="alternate" hreflang="ru" href="https://trbn.design/hire/ru/"/><xhtml:link rel="alternate" hreflang="hy" href="https://trbn.design/hire/hy/"/><xhtml:link rel="alternate" hreflang="ka" href="https://trbn.design/hire/ka/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://trbn.design/hire/"/></url>
+<url><loc>https://trbn.design/hire/hy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/hire/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/hire/fr/"/><xhtml:link rel="alternate" hreflang="ru" href="https://trbn.design/hire/ru/"/><xhtml:link rel="alternate" hreflang="hy" href="https://trbn.design/hire/hy/"/><xhtml:link rel="alternate" hreflang="ka" href="https://trbn.design/hire/ka/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://trbn.design/hire/"/></url>
+<url><loc>https://trbn.design/hire/ka/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/hire/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/hire/fr/"/><xhtml:link rel="alternate" hreflang="ru" href="https://trbn.design/hire/ru/"/><xhtml:link rel="alternate" hreflang="hy" href="https://trbn.design/hire/hy/"/><xhtml:link rel="alternate" hreflang="ka" href="https://trbn.design/hire/ka/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://trbn.design/hire/"/></url>
+<url><loc>https://trbn.design/hire/ru/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/hire/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/hire/fr/"/><xhtml:link rel="alternate" hreflang="ru" href="https://trbn.design/hire/ru/"/><xhtml:link rel="alternate" hreflang="hy" href="https://trbn.design/hire/hy/"/><xhtml:link rel="alternate" hreflang="ka" href="https://trbn.design/hire/ka/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://trbn.design/hire/"/></url>
+<url><loc>https://trbn.design/work/human/</loc></url>
+<url><loc>https://trbn.design/work/basepoint/</loc></url>
+<url><loc>https://trbn.design/work/sunfreaks/</loc></url>
+<url><loc>https://trbn.design/work/sabsus-platform/</loc></url>
+<url><loc>https://trbn.design/work/root-framer/</loc></url>
+<url><loc>https://trbn.design/work/janna/</loc></url>
+<url><loc>https://trbn.design/work/mortgage/</loc></url>
+<url><loc>https://trbn.design/work/sabsus/</loc></url>
+<url><loc>https://trbn.design/work/prime/</loc></url>
+<url><loc>https://trbn.design/work/concepts/undo-studio/</loc></url>
+<url><loc>https://trbn.design/work/node/</loc></url>
+<url><loc>https://trbn.design/work/template/</loc></url>
+<url><loc>https://trbn.design/work/wave/</loc></url>
+<url><loc>https://trbn.design/work/portfolio/</loc></url>
+<url><loc>https://trbn.design/work/wallet/</loc></url>
+<url><loc>https://trbn.design/work/restaurant/</loc></url>
+<url><loc>https://trbn.design/work/airtexno/</loc></url>
+<url><loc>https://trbn.design/work/street-observations/</loc></url>
+<url><loc>https://trbn.design/work/experiments/chat-portfolio/</loc></url>
+<url><loc>https://trbn.design/work/concepts/al-futtaim-themes/</loc></url>
+<url><loc>https://trbn.design/work/concepts/root-square-explorations/</loc></url>
+<url><loc>https://trbn.design/work/behance/hermes/</loc></url>
+<url><loc>https://trbn.design/work/behance/finance-management/</loc></url>
+<url><loc>https://trbn.design/work/behance/educational-app/</loc></url>
+<url><loc>https://trbn.design/work/behance/travel-agency/</loc></url>
+<url><loc>https://trbn.design/work/behance/content-agency/</loc></url>
+<url><loc>https://trbn.design/work/behance/industrial-redesign/</loc></url>
+<url><loc>https://trbn.design/cv/fr/</loc><xhtml:link rel="alternate" hreflang="en" href="https://trbn.design/cv/"/><xhtml:link rel="alternate" hreflang="fr" href="https://trbn.design/cv/fr/"/></url>
+<url><loc>https://trbn.design/vhs/</loc></url>
+</urlset>
