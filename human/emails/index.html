@@ -322,7 +322,7 @@ a.st:focus-visible .go{opacity:1;transform:none}
 @media (max-width:374px){.vote button{padding:0 16px 0 13px}.dock button{gap:6px;padding:0 11px 0 9px}.ro{gap:12px}.rp{width:80px}}
 /* the progress: four lanes run to the light of January 1, each as far as it is ready. Under them what is done, then the next steps */
 .prg{position:relative;margin-top:40px;border-radius:24px;background:#430C1D linear-gradient(#430C1D,#5C1324);color:#fff;overflow:hidden;--c:228px;--rh:368px;--dw:900px}
-.sk{position:absolute;inset:0;pointer-events:none}.sk::after{content:'';position:absolute;inset:0;background:url(plan/speck.png) 0 0/320px}
+.sk{position:absolute;inset:0;pointer-events:none}.sk::after{content:'';position:absolute;inset:0;background:url(plan/speck.png?1) 0 0/320px}
 .sk img{position:absolute;width:var(--dw);max-width:none;height:auto;translate:-50% -50%}.sk i{position:absolute;width:360px;height:360px;margin:-180px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#FFFDF6,rgba(255,226,170,.7) 34%,rgba(255,190,110,.2) 68%,rgba(255,190,110,0))}
 .prg .mh{position:relative;min-height:0}.prg .mh h2{font-size:64px;line-height:66px;letter-spacing:-.05em}
 .ps{width:min(460px,46%)}.ps p{margin:4px 0 20px;font-size:17px;line-height:25px;letter-spacing:-.01em;text-wrap:pretty}
@@ -651,7 +651,7 @@ const P0={mail:'<path d="M5 5h14a2 2 0 0 1 2 2v.5l-9 5.600-9-5.600V7a2 2 0 0 1 2
  pill:'<path fill-rule="evenodd" d="M3.700 13.700l10-10a4.700 4.700 0 0 1 6.600 6.600l-10 10a4.700 4.700 0 0 1-6.600-6.600zM8 9.400l6.600 6.600 1.400-1.400L9.400 8z"/>',
  find:'<path fill-rule="evenodd" d="M10.300 2.200a8.100 8.100 0 1 0 4.700 14.700l4.100 4.100a1.900 1.900 0 0 0 2.700-2.700l-4.100-4.100A8.100 8.100 0 0 0 10.300 2.200zm0 3.500a4.600 4.600 0 1 1 0 9.200 4.600 4.600 0 0 1 0-9.200z"/>',
  two:'<circle cx="8.400" cy="8" r="4.200"/><path d="M1.200 20.800c0-4.900 3.200-7.200 7.200-7.200s7.200 2.300 7.200 7.200z"/><path d="M15.300 11.700a3.900 3.900 0 1 0-1.400-7.300 6.200 6.200 0 0 1 .3 6.800zM18 20.800h4.800c0-4.500-2.500-7-6.100-7.100 1.100 1.600 1.500 4 1.300 7.100z"/>'};
-const LIGHT=n=>['u','div class="lit"><b'].map(t=>`<${t}><img class="wd" src="plan/${n}-w.webp" alt=""><img class="tl" src="plan/${n}-t.webp" alt=""></${t==='u'?'u':'b></div'}>`).join('')+'<div class="sun"></div>';   // the line, the same line in full light, the runner
+const LIGHT=(n,v='')=>['u','div class="lit"><b'].map(t=>`<${t}><img class="wd" src="plan/${n}-w.webp${v}" alt=""><img class="tl" src="plan/${n}-t.webp${v}" alt=""></${t==='u'?'u':'b></div'}>`).join('')+'<div class="sun"></div>';   // the line, the same line in full light, the runner
 const ico=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${P0[n]}</svg>`,by=Object.fromEntries(all.map(m=>[m.s,m]));
 const laneOf=s=>s.art==='visit'?3:s.by.includes('Zach')?2:s.by==='Text'?1:0,face='<img class="face" src="plan/face.webp" alt="">';
 const how=s=>s.art==='visit'?ico('visit')+'Clinician visit':s.by==='Email and text'?ico('mail')+ico('chat')+'Email, text':s.by.includes('Zach')?ico('user')+(s.by.startsWith('Text')?'Text from Zach':'From Zach'):s.by==='Text'?ico('chat')+'Text':ico('mail')+'Email';
@@ -913,18 +913,18 @@ let yv=false;function runTo(v){yp.to=v;if(calm.matches||document.hidden){yp.x=v;
  const big=left>1?left+' days<br>to January 1':left===1?'1 day<br>to January 1':left?'January 1,<br>opening day':'Today<br>HUMAN opens',DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',KEY=['#FFD27C','#FFF0CF','#FFB777','#FFA98C'];
  const wide=u=>1-.72*Math.pow(clamp(u,0,1),1.25),laneY=(l,u)=>.5+((l+.5)/4-.5)*wide(u);                    // the same rule as lane_y in plan_art.py
  const cut=l=>{const P=[],y=(e,i)=>i/12*100+'% '+((.5+(e/4-.5)*wide(i/12))*100).toFixed(2)+'%';for(let i=0;i<=12;i++)P.push(y(l,i));for(let i=12;i>=0;i--)P.push(y(l+1,i));return`polygon(${P.join()})`};
- const PIC='<picture><source media="(max-width:620px)" srcset="plan/road-t.webp"><img src="plan/road-w.webp" alt=""></picture>';
+ const PIC='<picture><source media="(max-width:620px)" srcset="plan/road-t.webp?1"><img src="plan/road-w.webp?1" alt=""></picture>';
  box.innerHTML=`<div class="intro"><h1>What’s done, what’s next</h1><p class="lead">Where everything stands on ${Q.updated}: what is ready, what needs a word from you, and what happens on opening day.</p></div>
-<div class="prg"><div class="sk"><img src="plan/dawn.webp" alt=""><i></i></div><div class="mh"><h2>${big}</h2><div class="ps"><p>${Q.say}</p><button class="cta w" type="button">Your turn${DOWN}</button></div></div>
+<div class="prg"><div class="sk"><img src="plan/dawn.webp?1" alt=""><i></i></div><div class="mh"><h2>${big}</h2><div class="ps"><p>${Q.say}</p><button class="cta w" type="button">Your turn${DOWN}</button></div></div>
 <div class="rd"><div class="rw">${Q.lanes.map((_,l)=>`<div class="rl" style="clip-path:${cut(l)}"><u>${PIC}</u><div class="lit"><b>${PIC}</b></div></div>`).join('')}${Q.lanes.map(()=>'<div class="hd"><div class="sun"></div></div>').join('')}</div><div class="rn">${Q.lanes.map((s,l)=>`<button type="button" data-l="${l}" aria-label="${s.t}, ${s.n} of ${s.of} done"><b>${ico(s.i)}${s.t}</b><small><span>${s.n}</span> of ${s.of}</small></button>`).join('')}</div></div>
 <div class="dn">${Q.lanes.map((s,l)=>`<div class="dc" data-l="${l}" style="--k:${KEY[l]}"><h3>${s.t}</h3><p>${s.x}</p><ul>${s.d.map(x=>`<li>${CHECK}${x}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
  const card=s=>{const m=by[s.s],e=mk(m?'a':'div','st'),p=mk('span','sp'),x=mk('span','sx');
   if(m){e.href='#'+m.s;const i=mk('img');i.alt='';i.loading='lazy';i.decoding='async';i.src=src(m,'');p.append(i);p.style.backgroundColor=m.d.b;p.insertAdjacentHTML('beforeend','<span class="go"><svg viewBox="0 0 56 56" aria-hidden="true">'+ARROW+'</span>');Object.assign(m,{pp:p,pa:e,pi:i});e.onpointerenter=e.onpointerdown=()=>warm(m);e.onclick=x=>{m.o=null;open(x,e,m)}}
-  else{p.classList.add('art');p.style.backgroundImage=`url(plan/k-${s.art}.webp)`}
+  else{p.classList.add('art');p.style.backgroundImage=`url(plan/k-${s.art}.webp?1)`}
   x.innerHTML=`<span class="sd"><b>${s.w}</b><span class="ch">${ico(s.i)+s.who}</span></span><h3>${s.t}</h3><p>${s.x}</p><span class="do">${ico('hand')}<span>${s.do}</span></span>`;e.append(p,x);return e};
  const turn=mk('section'),grid=mk('div','sg r0');turn.id='your-turn';turn.innerHTML='<div class="ph2"><h2>Your turn</h2><p>Six quick things. Each one opens the next step.</p></div>';grid.append(...Q.you.map(card));turn.append(grid);box.append(turn);
  const FY=[.6,.36,.58,.36,.52];
- box.insertAdjacentHTML('beforeend',`<section><div class="lab fv" style="margin:0"><div class="mh"><div><h2>Then it’s on us</h2></div><div class="say">Five steps from your yes to the first order. You can just watch.</div></div><div class="lr trk"><div class="lw">${LIGHT('five')}</div><div class="ls">${Q.us.map((s,i)=>`<div><span class="o" style="--i:${i};--y:${FY[i]}">${ico(s.i)}</span><small>${s.w}</small><h3>${s.t}</h3><p>${s.x}</p></div>`).join('')}</div></div></div>
+ box.insertAdjacentHTML('beforeend',`<section><div class="lab fv" style="margin:0"><div class="mh"><div><h2>Then it’s on us</h2></div><div class="say">Five steps from your yes to the first order. You can just watch.</div></div><div class="lr trk"><div class="lw">${LIGHT('five','?1')}</div><div class="ls">${Q.us.map((s,i)=>`<div><span class="o" style="--i:${i};--y:${FY[i]}">${ico(s.i)}</span><small>${s.w}</small><h3>${s.t}</h3><p>${s.x}</p></div>`).join('')}</div></div></div>
 <div class="on6 af"><div class="mh"><h2>After the opening</h2><div class="say">None of this holds January 1 back.</div></div><div class="og">${Q.later.map(s=>`<div>${ico(s.i)}<small>${s.who}</small><h3>${s.t}</h3><p>${s.x}</p></div>`).join('')}</div></div></section>`);
  const five=box.querySelector('.fv .lr');track({zone:five,way:five.querySelector('.lw'),items:[...five.querySelectorAll('.o')],ys:FY,grow:.3,ms:2200,on(){},off(){}});
  const prg=box.querySelector('.prg'),rd=prg.querySelector('.rd'),rw=prg.querySelector('.rw'),dn=prg.querySelector('.dn'),sky=prg.querySelector('.sk img'),flare=prg.querySelector('.sk i'),nb=[...prg.querySelectorAll('.rn button')],dc=[...prg.querySelectorAll('.dc')],rl=[...prg.querySelectorAll('.rl')],hd=[...prg.querySelectorAll('.hd')];
@@ -958,7 +958,7 @@ const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&
 const mid=new IntersectionObserver(es=>{for(const e of es){const m=all.find(x=>x.p===e.target);if(!mouse.matches&&list1.matches&&e.intersectionRatio>.95&&$('read').hidden)play(m,700);else if(!mouse.matches)stop(m)}},{rootMargin:'-14% 0px -14% 0px',threshold:[0,.96]});
 for(const m of all){seen.observe(m.a);mid.observe(m.p)}
 if(HI)HI.then(()=>{for(const m of all){mid.unobserve(m.p);mid.observe(m.p)}});
-addEventListener('load',()=>setTimeout(()=>{for(const m of all)m.i.loading='eager';for(const n of ['track','lime','five'])new Image().src='plan/'+n+(innerWidth>1100?'-w':'-t')+'.webp';for(const n of ['road-'+(list1.matches?'t':'w')+'.webp','dawn.webp','speck.png'])new Image().src='plan/'+n},300));   // all covers are ready before anyone scrolls to them
+addEventListener('load',()=>setTimeout(()=>{for(const m of all)m.i.loading='eager';for(const n of ['track','lime','five'])new Image().src='plan/'+n+(innerWidth>1100?'-w':'-t')+'.webp'+(n==='five'?'?1':'');for(const n of ['road-'+(list1.matches?'t':'w')+'.webp','dawn.webp','speck.png'])new Image().src='plan/'+n+'?1'},300));   // all covers are ready before anyone scrolls to them
 /* pictures of an email that is about to open, so that nothing on the four screens is ever empty */
 const kept=new Map();
 function warm(m){
