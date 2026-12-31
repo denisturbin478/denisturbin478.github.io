@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--ink:#1B1B19;--cream:#F7F7F1;--lime:#D5FA50;--blue:#14B8F4;--pad:clamp(20px,3.4vw,48px);--ease:cubic-bezier(.2,.9,.25,1)}
+:root{--ink:#1B1B19;--cream:#F7F7F1;--blue:#14B8F4;--pad:clamp(20px,3.4vw,48px);--ease:cubic-bezier(.2,.9,.25,1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%;background:#0A0B0C}
 body{background:#0A0B0C;color:var(--cream);font:400 17px/1.34 "Inter Display",Inter,system-ui,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,canvas{display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-:focus-visible{outline:3px solid var(--lime);outline-offset:4px;border-radius:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
 
 /* the day */
 #stage{position:absolute;inset:0;z-index:0;isolation:isolate}.logo,.ui{z-index:3}
@@ -37,10 +37,10 @@ img,canvas{display:block}a{color:inherit;text-decoration:none}button{font:inheri
 .modes{position:relative;height:44px;margin-bottom:8px}
 .modes button{position:absolute;left:50%;top:0;height:44px;padding:0 10px;font-size:29px;font-weight:500;letter-spacing:-.04em;white-space:nowrap;will-change:transform,opacity}
 .say{max-width:34ch;margin:0 auto;text-align:center;text-wrap:balance;pointer-events:none!important}.say b{font-weight:500}
-.btn{display:flex;align-items:center;justify-content:center;position:relative;height:64px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:20px;font-weight:500;letter-spacing:-.03em;cursor:pointer;transition:transform .16s ease-out;touch-action:manipulation}
+.btn{display:flex;align-items:center;justify-content:center;position:relative;height:64px;border-radius:99px;background:var(--blue);color:var(--ink);font-size:20px;font-weight:500;letter-spacing:-.03em;cursor:pointer;transition:transform .16s ease-out;touch-action:manipulation}
 .btn:active{transform:scale(.97)}
 .btn .clock{position:absolute;right:8px;top:8px;width:48px;height:48px;border-radius:50%;background:var(--ink)}
-.btn .clock i{position:absolute;left:50%;bottom:50%;width:5px;margin-left:-2.5px;border-radius:9px;background:var(--lime);transform-origin:50% calc(100% - 2.5px)}.btn .clock i:first-child{height:14px}.btn .clock i:last-child{height:19px}
+.btn .clock i{position:absolute;left:50%;bottom:50%;width:5px;margin-left:-2.5px;border-radius:9px;background:var(--cream);transform-origin:50% calc(100% - 2.5px)}.btn .clock i:first-child{height:14px}.btn .clock i:last-child{height:19px}
 .ui .btn{margin-top:16px}.say br{display:none}.note{text-align:center;font-size:14px;opacity:.78;margin-top:11px;pointer-events:none!important}
 
 /* now, next, then */
@@ -53,10 +53,10 @@ h2{font-weight:600;text-transform:uppercase;font-size:clamp(46px,7.2vw,112px);li
 .card h3{font-weight:600;text-transform:uppercase;font-size:clamp(20px,8.2cqw,50px);line-height:.94;letter-spacing:-.045em;text-wrap:balance}
 .chips{display:flex;flex-wrap:wrap;gap:.32em;font-size:clamp(12.5px,4.1cqw,20px);margin-top:1em;padding:0;list-style:none}
 .chips>*{height:2.6em;border-radius:99px;padding:0 .72em;font-size:1em;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;gap:.35em;background:rgba(247,247,241,.2);transition:background-color .3s,color .3s,transform .16s ease-out}
-.chips button:active{transform:scale(.95)}.chips .on{background:var(--lime);color:var(--ink)}
+.chips button:active{transform:scale(.95)}.chips .on{background:var(--blue);color:var(--ink)}
 .chips svg{width:0;height:1em;transition:width .35s var(--ease);overflow:hidden}.chips .on svg{width:.95em}
 .pick{position:relative;display:grid;grid-template-columns:1fr 1fr;height:3.2em;border-radius:99px;background:rgba(247,247,241,.2);font-size:clamp(13.5px,4.4cqw,21px);margin-top:1em;font-weight:500;letter-spacing:-.02em}
-.pick span{display:grid;place-items:center;position:relative;transition:color .3s}.pick::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:99px;background:var(--lime);transition:transform .7s var(--ease)}
+.pick span{display:grid;place-items:center;position:relative;transition:color .3s}.pick::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:99px;background:var(--blue);transition:transform .7s var(--ease)}
 .pick.b::before{transform:translateX(100%)}.pick:not(.b) span:first-child,.pick.b span:last-child{color:var(--ink)}
 
 /* tomorrow */
