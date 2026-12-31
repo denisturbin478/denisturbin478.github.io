@@ -25,7 +25,7 @@
     const again = n => m.decode().then(() => true, () => n > 2 ? false : new Promise(r => setTimeout(r, 500 * (n + 1))).then(() => { m.src = src + (n ? '?' + n : '?'); return again(n + 1); })); m.ready = again(0); return m; };
   const SHARP = new Promise(ok => { const t = new Image(); t.onload = () => ok(t.width === 1); t.onerror = () => ok(false); t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAAGiAhoNCAyFxlHh4Yhh5555oJAAJBBEdQxGr5n8CV4'; });
   const trio = f => ({ photo: load(f + '-s.webp'), man: load(f + '-man-s.webp'), paint: load(f + '-paint-s.webp') });
-  let line = Promise.resolve(); // sharp pictures come one scene after another, the one on screen first
+  let line = Promise.resolve(), opened = false; // sharp pictures come one scene after another, after the light ones of the opening; 3 PM is the first
   const sharpen = (set, f, still, then) => { if (set.asked) return; set.asked = true; line = line.then(() => SHARP).then(yes => { if (!yes || !still() || (navigator.connection && navigator.connection.saveData)) return; const big = ['photo', 'man', 'paint'].map(k => { const m = new Image(); m.decoding = 'async'; m.src = `${f}${k === 'photo' ? '' : '-' + k}.avif`; return m; });
     return Promise.all(big.map(m => m.decode())).then(() => { if (!still()) return; big.forEach((m, i) => { const k = ['photo', 'man', 'paint'][i], old = set[k]; m.alt = ''; m.draggable = false; m.style.cssText = old.style.cssText; if (old.parentNode) old.replaceWith(m); set[k] = m; }); set.sharp = true; then(); }, () => { }); }); };
   const cover = (bw, bh, iw, ih, px, py) => { const s = Math.max(bw / iw, bh / ih), w = iw * s, h = ih * s; return { x: (bw - w) * px, y: (bh - h) * py, w, h }; };
@@ -63,7 +63,7 @@
     x.el.append(set.photo, x.ink, set.man); x.set = set; x.live = false;
     return set.ok = Promise.all([set.photo.ready, set.man.ready, set.paint.ready]).then(() => { if (x.set === set && set.photo.naturalWidth) { x.live = true; place(x); wake(); better(); } });
   }
-  const better = () => { const b = Math.round(s); for (let i = 0; i < N; i++) { const x = sc[mod(b + i, N)]; if (x.live && x.set) { const set = x.set; sharpen(set, x.file, () => x.set === set, () => { place(x); lay(); }); } } };
+  const better = (b = Math.round(s)) => { if (!opened) return; for (let i = 0; i < N; i++) { const x = sc[mod(b + i, N)]; if (x.live && x.set) { const set = x.set; sharpen(set, x.file, () => x.set === set, () => { place(x); lay(); }); } } };
   function place(x) {
     const p = x.set.photo; if (!p.naturalWidth) return; const r = x.rect = wide ? cover(W * 1.02, H * 1.02, p.naturalWidth, p.naturalHeight, .60, .5) : block.photo; if (wide) r.x -= W * .01;
     for (const m of [x.set.photo, x.set.man]) { m.style.width = r.w + 'px'; m.style.height = r.h + 'px'; m.style.top = r.y + 'px'; }
@@ -193,7 +193,7 @@
   s = to = calm ? 1 : 0; measure(); settle(); clearTimeout(timer);
   const first = dress(sc[0], kind()), second = dress(sc[1], kind());
   fonts.then(() => { fontsReady = true; widths.clear(); measure(); });
-  Promise.all([fonts, first, second]).then(() => { measure(); setTimeout(() => { if (!touched && !calm) go(1, 1.25); }, 420); dress(sc[2], kind()); dress(sc[3], kind()); });
+  Promise.all([fonts, first, second]).then(() => { measure(); opened = true; better(1); setTimeout(() => { if (!touched && !calm) go(1, 1.25); }, 420); dress(sc[2], kind()); dress(sc[3], kind()); });
   let rt = 0; addEventListener('resize', () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { if (day.clientWidth === W && Math.abs(day.clientHeight - H) < 2) return; const k = kind(); measure(); sc.forEach(x => x.set && dress(x, k)); cards.forEach(x => x.draw()); endBox(); }); });
   window.__day = { set(x) { touched = true; clearTimeout(timer); to = s = x; v = 0; lay(); settle(); }, raw(x) { touched = true; clearTimeout(timer); to = s = x; v = 0; lay(); }, get s() { return s; } };
 })();
