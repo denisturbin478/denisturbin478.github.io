@@ -23,6 +23,11 @@
 
   const load = src => { const m = new Image(); m.decoding = 'async'; m.src = src; m.alt = ''; m.draggable = false;
     const again = n => m.decode().then(() => true, () => n > 2 ? false : new Promise(r => setTimeout(r, 500 * (n + 1))).then(() => { m.src = src + (n ? '?' + n : '?'); return again(n + 1); })); m.ready = again(0); return m; };
+  const SHARP = new Promise(ok => { const t = new Image(); t.onload = () => ok(t.width === 1); t.onerror = () => ok(false); t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAAGiAhoNCAyFxlHh4Yhh5555oJAAJBBEdQxGr5n8CV4'; });
+  const trio = f => ({ photo: load(f + '-s.webp'), man: load(f + '-man-s.webp'), paint: load(f + '-paint-s.webp') });
+  let line = Promise.resolve(); // sharp pictures come one scene after another, the one on screen first
+  const sharpen = (set, f, still, then) => { if (set.asked) return; set.asked = true; line = line.then(() => SHARP).then(yes => { if (!yes || !still() || (navigator.connection && navigator.connection.saveData)) return; const big = ['photo', 'man', 'paint'].map(k => { const m = new Image(); m.decoding = 'async'; m.src = `${f}${k === 'photo' ? '' : '-' + k}.avif`; return m; });
+    return Promise.all(big.map(m => m.decode())).then(() => { if (!still()) return; big.forEach((m, i) => { const k = ['photo', 'man', 'paint'][i], old = set[k]; m.alt = ''; m.draggable = false; m.style.cssText = old.style.cssText; if (old.parentNode) old.replaceWith(m); set[k] = m; }); set.sharp = true; then(); }, () => { }); }); };
   const cover = (bw, bh, iw, ih, px, py) => { const s = Math.max(bw / iw, bh / ih), w = iw * s, h = ih * s; return { x: (bw - w) * px, y: (bh - h) * py, w, h }; };
 
   // letters: drawn one by one with the kerning of the font
@@ -54,17 +59,18 @@
 
   function dress(x, kind) { // photo, letters, man
     if (x.kind === kind) return x.set.ok; x.kind = kind; x.el.textContent = '';
-    const t = `img/${x.k}-${kind}`, set = { photo: load(t + '.webp'), man: load(t + '-man.webp'), paint: load(t + '-paint.webp') };
+    const t = `img/${x.k}-${kind}`, set = trio(t); x.file = t;
     x.el.append(set.photo, x.ink, set.man); x.set = set; x.live = false;
-    return set.ok = Promise.all([set.photo.ready, set.man.ready, set.paint.ready]).then(() => { if (x.set === set && set.photo.naturalWidth) { x.live = true; place(x); wake(); } });
+    return set.ok = Promise.all([set.photo.ready, set.man.ready, set.paint.ready]).then(() => { if (x.set === set && set.photo.naturalWidth) { x.live = true; place(x); wake(); better(); } });
   }
+  const better = () => { const b = Math.round(s); for (let i = 0; i < N; i++) { const x = sc[mod(b + i, N)]; if (x.live && x.set) { const set = x.set; sharpen(set, x.file, () => x.set === set, () => { place(x); lay(); }); } } };
   function place(x) {
     const p = x.set.photo; if (!p.naturalWidth) return; const r = x.rect = wide ? cover(W * 1.02, H * 1.02, p.naturalWidth, p.naturalHeight, .60, .5) : block.photo; if (wide) r.x -= W * .01;
     for (const m of [x.set.photo, x.set.man]) { m.style.width = r.w + 'px'; m.style.height = r.h + 'px'; m.style.top = r.y + 'px'; }
     x.ink.width = Math.round(W * dpr); x.ink.height = Math.round(block.zone[1] * dpr); x.ink.style.width = W + 'px'; x.ink.style.height = block.zone[1] + 'px'; x.ink.style.top = '0'; x.drawn = '';
   }
   function measure() {
-    W = day.clientWidth; H = day.clientHeight; wide = W / H > 1.05; dpr = Math.min(devicePixelRatio || 1, wide ? 2 : 2.5);
+    W = day.clientWidth; H = day.clientHeight; wide = W / H > 1.05; dpr = Math.min(devicePixelRatio || 1, wide ? 2 : 3);
     const pad = wide ? Math.min(48, Math.max(20, W * .034)) : 20, one = shape('HOW’S YOUR').w, two = Math.max(...DAY.map(d => shape(say(d.h) + '?').w));
     let bw = wide ? Math.min(W * .60, H * 1.02) : W - pad * 2; const f1 = bw / one, f2 = bw / two, gap = bw * .04;
     const deep = f2 * CAP * .24, tall = f1 * CAP + gap + f2 * CAP, head = Math.min(H * .365, 78 + tall - deep + Math.max(0, H - 640) * .36), ih = Math.max(H, W * 1692 / 1290, (H - head) / .635), iw = ih * 1290 / 1692;
@@ -145,7 +151,7 @@
   $$('#read li').forEach(l => { const t = svg('svg', { viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' }); t.append(svg('path', { d: 'M2.5 8.6 6.2 12.2 13.5 4.4', stroke: 'currentColor', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); l.append(t); });
   const cards = $$('.card').map(el => {
     const n = el.dataset.img, x = { el, n, word: el.dataset.word.toUpperCase(), ink: document.createElement('canvas'), up: calm ? 1 : 0 }; x.c = x.ink.getContext('2d');
-    x.start = () => { if (x.set) return; const f = `img/${n}`; x.set = { photo: load(f + '.webp'), man: load(f + '-man.webp'), paint: load(f + '-paint.webp') }; el.prepend(x.set.photo, x.ink, x.set.man); Promise.all([x.set.photo.ready, x.set.man.ready, x.set.paint.ready]).then(() => { x.live = true; x.draw(); }); };
+    x.start = () => { if (x.set) return; const f = `img/${n}`; x.set = trio(f); el.prepend(x.set.photo, x.ink, x.set.man); Promise.all([x.set.photo.ready, x.set.man.ready, x.set.paint.ready]).then(() => { x.live = true; x.draw(); sharpen(x.set, f, () => true, () => x.draw()); }); };
     x.draw = () => {
       if (!x.live || !fontsReady) return; const w = el.clientWidth, h = el.clientHeight, d = Math.min(devicePixelRatio || 1, 2), p = x.set.photo, r = cover(w, h, p.naturalWidth, p.naturalHeight, .5, .4), c = x.c; if (x.ink.width !== Math.round(w * d) || x.ink.height !== Math.round(h * d)) { x.ink.width = Math.round(w * d); x.ink.height = Math.round(h * d); }
       const g = shape(x.word), size = (w - w * .11) / g.w, base = r.y + r.h * .262 + size * CAP * .20; // the head ends at 26 % of the photo
@@ -163,7 +169,7 @@
   const end = $('#end'); E = { ink: document.createElement('canvas'), up: calm ? 1 : 0, kind: '' }; E.c = E.ink.getContext('2d');
   const endBox = () => {
     const w = end.clientWidth, h = end.clientHeight, k = w / h > 1.05 ? 'd' : 'm'; E.w = w; E.h = h;
-    if (E.on && E.kind !== k) { E.kind = k; const f = `img/ridge-${k}`; $$('img,canvas', end).forEach(m => m.remove()); E.set = { photo: load(f + '.webp'), man: load(f + '-man.webp'), paint: load(f + '-paint.webp') }; end.prepend(E.set.photo, E.ink, E.set.man); E.live = false; const set = E.set; E.ok = Promise.all([set.photo.ready, set.man.ready, set.paint.ready]).then(() => { if (E.set === set) { E.live = true; endBox(); } }); }
+    if (E.on && E.kind !== k) { E.kind = k; const f = `img/ridge-${k}`; $$('img,canvas', end).forEach(m => m.remove()); E.set = trio(f); end.prepend(E.set.photo, E.ink, E.set.man); E.live = false; const set = E.set; E.ok = Promise.all([set.photo.ready, set.man.ready, set.paint.ready]).then(() => { if (E.set === set) { E.live = true; endBox(); sharpen(set, f, () => E.set === set, endBox); } }); }
     if (E.live) { const p = E.set.photo, r = E.r = cover(w, h, p.naturalWidth, p.naturalHeight, .5, k === 'm' ? .75 : .7); [p, E.set.man].forEach(m => { m.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }); const d = Math.min(devicePixelRatio || 1, 2); E.d = d; E.ink.width = Math.round(w * d); E.ink.height = Math.round(h * d); E.ink.style.cssText = `width:${w}px;height:${h}px`; last2 = ''; endDraw(); }
   };
   function endDraw() {
