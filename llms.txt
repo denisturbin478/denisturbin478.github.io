@@ -1,9 +1,10 @@
 # Denis Turbin
 
-> Denis Turbin is a freelance web and product designer. Websites designed and built in Framer or Astro, live in a week, from $1,200. Works remotely with clients in any country.
+> Denis Turbin is a freelance web designer who takes founders from idea to opening day: websites in Framer or Astro, live in a week, from $1,200, plus brand, emails, CRM and automations. Works remotely with clients in any country.
 
-- Services and starting prices: web development from $1,200, product design from $2,500, hourly work $50–$75.
-- Tools: Framer, Astro, Figma, Spline, Unicorn Studio.
+- Main service: a full launch, from idea to opening day. Brand, website, waitlist, emails, CRM and automations from one person. Ads, legal and medical work are done by specialists, and he helps to find them.
+- Also separately: emails, CRM and automations in GoHighLevel; a launch plan; web development from $1,200; product design from $2,500; hourly work $50–$75.
+- Tools: Framer, Astro, Figma, GoHighLevel, Spline, Unicorn Studio.
 - Working languages: English and Russian. Learning French.
 - Award: Winner, Video.js Skins Design Challenge (Contra, 2026).
 - Reviews: 5.0 on Contra, 16 client reviews across Contra and Fiverr.
@@ -18,6 +19,10 @@
 - [CV](https://trbn.design/cv/): experience and education. [In French](https://trbn.design/cv/fr/).
 
 ## Questions
+
+### Can you handle a whole launch?
+
+Yes. You bring the idea, and I build the brand, website, waitlist, emails, CRM and automations. Ads, legal and medical work are done by specialists, and I help you find them.
 
 ### How much does a website cost?
 
