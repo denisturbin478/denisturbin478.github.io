@@ -46,6 +46,7 @@ Send a short brief or book a 30-minute call. Then we agree on the scope, the tim
 ## Projects
 
 - [HUMAN](https://trbn.design/work/human/): Telehealth. Brand direction, a full Framer website and a waitlist site for a men's and women's health brand. HUMAN — a project by Denis Turbin.
+- [Lopsided](https://trbn.design/work/lopsided/): Eight emails, three texts and six GoHighLevel automations for a pottery studio that doesn't exist. Lopsided — a project by Denis Turbin.
 - [Basepoint](https://trbn.design/work/basepoint/): Healthcare. Responsive layouts and an editable Framer build for a healthcare brand. Basepoint — a project by Denis Turbin.
 - [Sunfreaks](https://trbn.design/work/sunfreaks/): Sunscreen. A retro-inspired sunscreen website with a brand story and waitlist. Sunfreaks — a project by Denis Turbin.
 - [Sabsus platform](https://trbn.design/work/sabsus-platform/): Product design for a restaurant system: orders, kitchen, supplier portal, payment, kiosk and courier app. Sabsus platform — a project by Denis Turbin.
