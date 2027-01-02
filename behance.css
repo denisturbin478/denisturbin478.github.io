@@ -22,3 +22,12 @@
 .case-gallery-layout .behance-author-notes p+p{margin-top:var(--copy-gap)}
 .case-gallery-layout .behance-video iframe{display:block;width:100%;height:auto;aspect-ratio:var(--embed-ratio);border:0;background:var(--gray-18)}
 @media(pointer:coarse){.behance-comment-credit a{min-height:44px}}
+/* A film kept on Vimeo: its first picture stands here, and Vimeo is asked only when the key is pressed. */
+.case-gallery-layout .behance-video .embed-film{position:relative;display:block;width:100%;aspect-ratio:var(--embed-ratio);margin:0;padding:0;border:0;border-radius:0;background:var(--gray-18);overflow:hidden;cursor:pointer}
+.case-gallery-layout .behance-video .embed-film[hidden],.case-gallery-layout .behance-video .embed-open[hidden]{display:none}
+.case-gallery-layout .behance-video .embed-film img{display:block;width:100%;height:100%;object-fit:cover}
+.case-gallery-layout .behance-video .embed-film:is(:hover,:focus-visible) .case-video-play{background:#000c}
+.case-gallery-layout .behance-video .embed-film:focus-visible{outline:2px solid var(--gray-255);outline-offset:-2px}
+.case-gallery-layout .behance-video .embed-open{display:flex;align-items:center;width:fit-content;min-height:44px;color:var(--gray-221);text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* A phone on its side: the whole film fits between the header and the keys. */
+@media (max-width: 1023px) and (max-height: 500px){.case-gallery-layout .case-visual-card.behance-video{width:min(100%,calc((100svh - 140px) * var(--embed-ratio)));margin-inline:auto}}
