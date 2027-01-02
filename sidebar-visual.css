@@ -561,6 +561,6 @@ body .site-shell .case-reachout .reachout-note { grid-column: 1 / -1; margin: 12
 /* Phones: keep arrows inside their buttons (an older tap-area rule positions ::after), and keep the work close to the top. */
 body .site-shell .contact-start-button::after,
 body .site-shell .sidebar :is(.profile-section, .profile-proof) > a.secondary-action-button.small-link::after { position: static; inset: auto; transform: none; }
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body .site-shell .sidebar .profile-proof > a.secondary-action-button.small-link.profile-proof-more { display: none; }
 }

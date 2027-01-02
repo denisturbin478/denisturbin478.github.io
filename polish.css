@@ -29,7 +29,7 @@
 .case-prototype-viewport[style*='--prototype-poster'] .case-prototype-frame { transition: opacity 240ms ease; }
 
 /* 4. Phones: one swipeable row of filters instead of two wrapped rows. */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   .work-toolbar,
   .work-toolbar[data-has-concepts],
   .work-toolbar[data-has-behance] {
@@ -48,10 +48,13 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
-            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    /* Soft only on the edge that hides something: --fade-l and --fade-r are set by app.js. */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 28px)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 28px)), transparent);
     padding-right: 24px;
   }
+  /* Read from the right, the strip goes on to the left. */
+  html[dir=rtl] .site-shell .work-toolbar .work-filters { --fade-l: 28px; --fade-r: 0px; padding-right: 0; padding-left: 24px; }
   .work-toolbar .work-filters::-webkit-scrollbar { display: none; }
   .work-toolbar .work-filters a { flex: none; scroll-snap-align: start; white-space: nowrap; }
   .work-toolbar .toolbar-utilities { flex: none; }
@@ -59,7 +62,7 @@
 
 /* 5. Phones and narrow windows (≤809px) ------------------------------- */
 .mobile-reachout { display: none; }
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   /* Desktop hover treatments do not apply at phone width, even with a mouse:
      full colour, titles always visible. */
   .project-media img,
@@ -104,7 +107,7 @@
 }
 
 /* 6. Phone intro on Home and Work: one composed card ------------------- */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body:is([data-page=home], [data-page=work]) .profile-content {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -117,13 +120,6 @@
 
   body:is([data-page=home], [data-page=work]) .profile-content .identity { grid-column: 1 / -1; margin: 0; }
   body:is([data-page=home], [data-page=work]) .identity img { border-radius: 14px; }
-  body:is([data-page=home], [data-page=work]) .identity .portfolio-like-button {
-    min-height: 32px;
-    padding: 0 12px;
-    border-radius: 999px;
-    background:var(--gray-34);
-  }
-
   body:is([data-page=home], [data-page=work]) .sidebar-statement {
     grid-column: 1 / -1;
     margin: 18px 0 0;
@@ -193,7 +189,7 @@ body .site-shell .profile-actions .contact-start-button { width: 100%; max-width
 @media (prefers-reduced-motion: reduce) { .profile-actions .footer-email { transition: none; } }
 
 /* 8. Phones: floating glass tab bar at the bottom ---------------------- */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   /* The nav no longer sits at the top, so the top strip and its padding go. */
   body::before { content: none !important; }
   body:is([data-page=home], [data-page=work]) .profile-content { padding-top: 28px; }
@@ -244,7 +240,7 @@ body .site-shell .profile-actions .contact-start-button { width: 100%; max-width
 }
 
 /* 9. Phones: one identity header, same place and style on every page ---- */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body:is(.about-layout-page, .information-layout-page) .sidebar { padding-top: 0; }
   body:is(.about-layout-page, .information-layout-page) .case-sidebar-intro { margin-top: 0; }
   body.information-layout-page .information-sidebar .profile-content,
@@ -296,7 +292,7 @@ body .site-shell .profile-actions .contact-start-button { width: 100%; max-width
 }
 .trbn-toast.is-in { opacity: 1; transform: none; }
 .trbn-toast.is-out { opacity: 0; transform: translateY(-6px) scale(.98); transition-duration: 200ms; }
-@media (max-width: 809px) { .trbn-toasts { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .trbn-toasts { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 
 /* Like: the heart pops, the count bumps */
 .portfolio-like-button.is-popping svg { animation: like-pop 520ms cubic-bezier(.22, .68, 0, 1); }
@@ -310,7 +306,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
 @keyframes copy-check { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
 
 /* Phone tab bar: stretching highlight */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   .mobile-switch { position: fixed; isolation: isolate; }
   .mobile-switch .tab-stretch {
     position: absolute;
@@ -400,7 +396,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
   .case-gallery-footer a:hover .nav-thumb { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); }
   .case-gallery-footer a[rel="next"]:hover .nav-thumb { transform: translateY(0) rotate(3deg) scale(1); }
 }
-@media (hover: none), (max-width: 809px) { .case-gallery-footer .nav-thumb { display: none; } }
+@media (hover: none), (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .case-gallery-footer .nav-thumb { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .case-gallery-footer a, .case-gallery-footer .nav-thumb { transition: opacity 150ms ease; }
   .case-gallery-footer a:hover { transform: none; }
@@ -490,7 +486,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
 /* 15. Audit fixes (November 2026) ------------------------------------- */
 
 /* Welcome card sits above the phone tab bar. */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body .regional-welcome {
     --regional-edge-block: calc(84px + env(safe-area-inset-bottom));
     max-height: calc(100dvh - 84px - 32px - env(safe-area-inset-bottom));
@@ -523,7 +519,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
 .case-prototype-viewport .case-prototype-frame { transition: opacity 320ms ease; }
 
 /* Desktop: the same Work · About · Services bar, floating at the foot of the sidebar. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .mobile-switch,
   .case-gallery-layout .mobile-switch,
   .about-layout-page .mobile-switch,
@@ -597,7 +593,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
 }
 
 /* Desktop grid: full colour and titles always visible; hover lifts gently. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .project-media img, .photo-project-media img,
   .case-video-button[data-hover-video] > img { filter: none !important; }
   .work-grid .project-caption { opacity: 1 !important; transform: none !important; }
@@ -611,7 +607,7 @@ button.footer-email.is-confirmed [data-evil-face="success"] svg { animation: cop
 }
 
 /* Phones: Services and Contact end with their content, not a repeated gallery. */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   .information-layout-page:not(.photography-layout-page) .main-pane { display: none; }
   .information-layout-page:not(.photography-layout-page) .sidebar { padding-bottom: 24px; }
 }
@@ -720,7 +716,7 @@ body .sidebar .trust-credentials-inline .trust-credential-icon img { width: 15px
 .profile-hiring:hover { border-color: var(--gray-90); background: var(--gray-34); }
 .profile-hiring:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .profile-hiring { transition: none; } }
-@media (max-width: 809px) { .profile-hiring { min-height: 44px; } }
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .profile-hiring { min-height: 44px; } }
 .contact-hiring { margin: 12px 0 0; font-size: 14px; line-height: 21px; color: var(--muted); }
 :is(.contact-hiring, .case-reachout p) a:is([download], [href*="service=role"]) { color: var(--gray-245); text-decoration: underline; text-decoration-color: var(--gray-119); text-underline-offset: 3px; }
 
@@ -737,7 +733,7 @@ body .sidebar .trust-credentials-inline .trust-credential-icon img { width: 15px
 body .site-shell .sidebar .profile-proof-more { display: inline-flex; margin-top: 16px; }
 .service-price { display: block; margin-top: 3px; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--gray-221); }
 .profile-services-compact .service-price { display: none; }
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body:is([data-page=home], [data-page=work]) .profile-proof { grid-column: 1 / -1; margin-top: 14px; }
   .profile-proof > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .profile-proof-stats { margin-top: 0; }
@@ -755,7 +751,7 @@ body .site-shell .work-closing .contact-start-button { display: inline-flex; ali
 .work-closing-link:hover { border-color: var(--gray-90); background: var(--gray-34); color: var(--gray-255); }
 .work-closing-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .work-closing-name { margin-top: 56px; }
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   .work-closing { margin: 56px 0 0; padding-bottom: 96px; }
   .work-closing > h2 { font-size: 24px; line-height: 30px; }
   .work-closing-actions > * { flex: 1 1 auto; justify-content: center; }
@@ -814,7 +810,7 @@ body .sidebar .bio-stack { color: var(--gray-255); }
 .work-all-label { display: none; }
 .work-stream[hidden], .work-all-label[hidden] { display: none !important; }
 
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   body:is([data-page=home], [data-page=work]) .work-toolbar {
     flex-wrap: nowrap; min-height: 64px; height: 64px; padding-block: 0; margin-top: 0; margin-bottom: 0;
     box-shadow: 0 1px 0 var(--gray-34);
@@ -839,7 +835,7 @@ body .sidebar .bio-stack { color: var(--gray-255); }
 .project-card .project-media, .project-card .photo-project-media { border-radius: 8px; }
 .work-grid .project-caption { padding: 10px 1px 0; }
 .work-grid .project-title { font-size: 15px; }
-@media (hover: hover) and (pointer: fine) and (min-width: 810px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 810px) and (min-height: 501px), (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .card-tools { opacity: 0; transition: opacity 180ms ease; }
   .project-link:is(:hover, :focus-visible) .card-tools { opacity: 1; }
 }
@@ -866,7 +862,7 @@ body .sidebar .bio-stack { color: var(--gray-255); }
 .identity.identity-row .portfolio-like-button { grid-column: 3; grid-row: 1; align-self: start; margin: 0; }
 body:is([data-page=home], [data-page=work]) .profile-content .identity.identity-row { margin: 0 0 32px !important; }
 body:is([data-page=home], [data-page=work]) .profile-intro { gap: 0; }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   body:is([data-page=home], [data-page=work]) .profile-content { padding-top: 24px; }
   .about-layout-page .sidebar.case-sidebar { padding-top: 24px; }
   .about-layout-page .about-profile-intro { margin-top: 0; }
@@ -882,7 +878,7 @@ body:is([data-page=home], [data-page=work]) .profile-intro { gap: 0; }
 body .site-shell :is(.case-reachout, #profile-contact, .mobile-reachout) { position: relative; isolation: isolate; overflow: hidden; background: #000; border-color: var(--gray-48); }
 
 /* Native scrollbars are off only where the LED scale runs. */
-@media (min-width: 810px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 810px) and (min-height: 501px) and (pointer: fine) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(.main-pane, .sidebar) { scrollbar-width: none; scrollbar-gutter: auto; }
   :is(.main-pane, .sidebar)::-webkit-scrollbar { display: none; }
 }
@@ -899,10 +895,10 @@ body .site-shell :is(.case-reachout, #profile-contact, .mobile-reachout) :is(.co
 /* Spikes need room to read: small sidebar icons step up to 22px. Tool logos stay as they are. */
 /* Sizes of the turning marks are set in tv.css. */
 
-@media (max-width: 809px) { .work-all-label { display: block; margin: 12px 0 16px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -.03em; color: var(--gray-245); } }
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .work-all-label { display: block; margin: 12px 0 16px; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -.03em; color: var(--gray-245); } }
 
 /* The filters never wrap: when the panel is narrow they scroll sideways. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .work-toolbar[data-has-concepts] .work-filters, .work-toolbar[data-has-behance] .work-filters { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 }
 

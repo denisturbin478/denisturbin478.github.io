@@ -35,5 +35,5 @@
 .infinite-faq input:focus-visible{outline:none}
 @media(hover:hover) and (pointer:fine){.infinite-faq-item summary:hover,.faq-suggestions button:hover,.faq-contact:hover{color:var(--gray-255)}.faq-find:hover:not(:disabled){background:var(--gray-58)}}
 @media(pointer:coarse){.infinite-faq .faq-find{flex-basis:44px;width:44px;height:44px}.infinite-faq .faq-input-row input{height:44px}.faq-suggestions button,.faq-contact{min-height:44px}}
-@media(max-width:809px){.infinite-faq{scroll-margin-top:80px}.infinite-faq .faq-input-row input{font-size:16px}}
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px){.infinite-faq{scroll-margin-top:80px}.infinite-faq .faq-input-row input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.faq-chevron,.faq-find{transition:none}.faq-find:active:not(:disabled){transform:none}}

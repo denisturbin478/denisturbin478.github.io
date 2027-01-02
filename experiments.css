@@ -36,7 +36,7 @@
   outline-offset: -2px;
 }
 
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   .experiment-layout-page .experiment-stage {
     height: clamp(640px, calc(100svh - 76px), 960px);
     scroll-margin-top: 72px;

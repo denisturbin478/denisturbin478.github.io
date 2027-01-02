@@ -96,7 +96,7 @@
 .estimate-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .estimate-status{font-size:12px;line-height:1.5;color:var(--muted);min-height:18px;margin-top:8px;overflow-wrap:anywhere}
 @container(min-width:390px){.contact-layout-page .brief-form .form-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:809px){.contact-layout-page .contact-brief,.contact-layout-page .brief-result{scroll-margin-top:88px}.contact-layout-page .contact-intro{margin-top:24px}}
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px){.contact-layout-page .contact-brief,.contact-layout-page .brief-result{scroll-margin-top:88px}.contact-layout-page .contact-intro{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){.contact-primary-button,.contact-secondary-button,.optional-toggle::after,.clipboard-paste-button{transition:none}}
 
 /* A brief is the main task. Pricing, files and a call stay optional. */
@@ -137,4 +137,4 @@
 .contact-layout-page .case-sidebar-footer>a{margin-inline-start:auto;flex-shrink:0;white-space:nowrap}
 .contact-layout-page .case-sidebar-footer .contact-utility-row button.footer-email{min-height:36px}
 @media(pointer:coarse){.contact-entry-options a,.brief-price-guide>summary,.contact-layout-page .brief-attachments-disclosure>summary{min-height:44px}}
-@media(max-width:809px){.contact-call,.contact-direct{scroll-margin-top:88px}}
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px){.contact-call,.contact-direct{scroll-margin-top:88px}}

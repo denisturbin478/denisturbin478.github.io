@@ -58,8 +58,8 @@ html:not([lang=en]) body .site-shell [data-evil-status-button][data-evil-button=
 html:not([lang=en]) body .site-shell [data-evil-status-button][data-evil-button="chrome"] [data-evil-label] { width: auto; max-width: none; }
 /* ---------- Boot: while a page tunes in, both screens run the set's own start-up instead of going dark ---------- */
 html:not(.booting):not(.boot-out) .tv-boot { display: none !important; }
-@media (max-width: 809px) { .tv-boot { display: none !important; } }
-@media (min-width: 810px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .tv-boot { display: none !important; } }
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   html.booting body .site-shell .main-pane, html.booting:not(.side-on) body .site-shell .sidebar { opacity: 0; pointer-events: none; }
   /* When the page is in, the screens come up through the boot screen instead of cutting to it. */
   html.boot-out body .site-shell :is(.sidebar, .main-pane) { opacity: 1; transition: opacity 560ms cubic-bezier(.22, .68, 0, 1); }
@@ -179,7 +179,7 @@ html[dir=rtl] :is(.tv-plate, .tv-osd, .tv-lang) { direction: ltr; }
 /* Words that lead somewhere are brightest; touching one lights the block behind it. */
 html body .site-shell .sidebar :is(.bio-stack, .punk-word), html body .site-shell .main-pane .punk-word { color: #fff; }
 html body .site-shell .sidebar .bio-stack:is(:hover, .is-active) { background: var(--lit); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
-@media (min-width: 810px) { html body .site-shell .sidebar .bio-stack { padding: 0; margin: 0; } }
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) { html body .site-shell .sidebar .bio-stack { padding: 0; margin: 0; } }
 
 /* ---------- Nothing on a screen is rounded or boxed by a line: rows of dots, lit blocks, old window bars ---------- */
 body .site-shell :is(.sidebar, .main-pane) *:not(svg, svg *, .ui-sound-toggle) { border-radius: 0 !important; }
@@ -230,15 +230,16 @@ html body .site-shell .identity-portrait.is-live img { opacity: 0; }
 .identity.identity-row .identity-portrait, .identity.identity-row .identity-portrait img { width: 88px; height: 88px; }
 body:is([data-page=home], [data-page=work]) .profile-intro { gap: 0; }
 html body .site-shell .sidebar .case-back { min-height: 0; margin: 0 0 16px; padding: 0; }
-@media (min-width: 810px) and (max-width: 1100px) {
+/* Small links keep their look and take a finger: the area around them answers too. */
+html body .site-shell .sidebar :is(.case-back, .trbn-cookie-link, .community-post-link, .portfolio-like-button) { position: relative; }
+html body .site-shell .sidebar :is(.case-back, .trbn-cookie-link, .community-post-link, .portfolio-like-button)::before { content: ''; position: absolute; inset: -11px -10px; }
+@media (min-width: 810px) and (min-height: 501px) and (max-width: 1240px), (min-width: 1024px) and (max-width: 1240px) {
   .identity.identity-row { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; }
   .identity.identity-row .identity-portrait, .identity.identity-row .identity-portrait img { width: 56px; height: 56px; }
-  body .site-shell .sidebar .identity-name { font-size: 16px !important; line-height: 22px !important; }
 }
 @media (max-width: 360px) {
-  .identity.identity-row { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 12px; }
-  .identity.identity-row .identity-portrait, .identity.identity-row .identity-portrait img { width: 64px; height: 64px; }
-  body .site-shell .sidebar .identity-name { font-size: 16px !important; line-height: 22px !important; }
+  .identity.identity-row { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; }
+  .identity.identity-row .identity-portrait, .identity.identity-row .identity-portrait img { width: 56px; height: 56px; }
 }
 
 /* ---------- LED buttons. Secondary: an outline of dots. Primary: a lit block. Touching one switches its dots on ---------- */
@@ -273,11 +274,11 @@ html body .site-shell .sidebar :is(.case-action-row, .contact-entry-options, .ca
 html body .site-shell .sidebar :is(.contact-utility-row, .email-copy-control) { display: block; width: 100%; }
 html body .site-shell .sidebar .disclosure-content:has(> .social-profile-button) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 html body .site-shell .sidebar .footer-email { text-transform: none; }
-html body .site-shell .sidebar .profile-hiring { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px; text-align: left; }
+html body .site-shell .sidebar .profile-hiring { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px; text-align: start; }
 html body .site-shell .sidebar .profile-hiring > span { text-transform: none; }
 html body .site-shell .sidebar .profile-hiring > strong svg { display: none; }
 html body .site-shell .sidebar .profile-hiring > strong::after { content: " \2193"; }
-html body .site-shell .sidebar :is(.secondary-action-button, .about-proof-link):has(> .proof-thumb) { justify-content: flex-start; text-align: left; padding-block: 4px; }
+html body .site-shell .sidebar :is(.secondary-action-button, .about-proof-link):has(> .proof-thumb) { justify-content: flex-start; text-align: start; padding-block: 4px; }
 html body .site-shell .sidebar .evil-copy-value { left: auto; right: 0; background: #000; border: 2px dotted rgba(255, 255, 255, .6); }
 html body .site-shell :is(.sidebar, .main-pane) button[data-evil-status-button] { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 html body .site-shell .sidebar button.footer-email[data-evil-status-button] [data-evil-face] { justify-self: center; flex-direction: row; gap: 10px; }
@@ -286,7 +287,12 @@ html body .site-shell .sidebar .footer-email [data-evil-icon] svg { stroke-width
 html body .site-shell .sidebar .case-action-row > * { width: 100% !important; min-width: 0; flex: none; }
 html body .site-shell .sidebar .proof-thumb { flex: none; }
 html body .site-shell .sidebar :is(.trust-credential, .trust-credentials-inline .trust-credential) { min-height: 26px; height: auto; gap: 8px; }
+/* One LED space between the name and the rank. */
+html body .site-shell .sidebar .trust-credential > span:last-child { gap: 0 8px; }
 html body .site-shell .sidebar .trust-credentials-inline { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: start; }
+
+/* A hint longer than its field ends in dots, not in half a letter. */
+html body .site-shell input:placeholder-shown { text-overflow: ellipsis; }
 
 /* Selects are the set's own menus: the choice shown in a box, the list opening right under it. */
 .led-select-native { position: absolute !important; width: 1px !important; height: 1px !important; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
@@ -341,15 +347,18 @@ html body.case-gallery-layout .site-shell .sidebar :is(.case-copy-challenge, .ca
 html body.case-gallery-layout .site-shell .sidebar :is(.case-copy-challenge, .case-copy-solution, .case-copy-outcome) > p { margin: 0; padding: 10px 12px 12px; color: #fff; }
 /* Key and value tables. */
 html body.case-gallery-layout .site-shell .sidebar .case-facts { padding: 2px 12px; margin: 0 0 14px; }
-html body.case-gallery-layout .sidebar .case-facts > div:not(.case-tools-fact) { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+html body.case-gallery-layout .sidebar .case-facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+/* The box has its own rule around it: the first row needs none. On the television it stands a line below the text. */
+html body.case-gallery-layout .site-shell .sidebar .case-facts > div:first-child { border-top: 0; }
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) { html body.case-gallery-layout .site-shell .sidebar .case-facts { margin-top: 16px; } }
 html body.case-gallery-layout .sidebar .case-facts > div > dt { margin: 0; text-transform: uppercase; }
 html body.case-gallery-layout .sidebar .case-facts > div > dd { margin: 0; }
-html body.case-gallery-layout .sidebar .case-facts > .case-tools-fact { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; }
 html body.case-gallery-layout .sidebar .case-facts > .case-tools-fact > dt { overflow-wrap: normal; }
+html body.case-gallery-layout .sidebar .case-facts .case-tool-brands { gap: 0 16px; }
 html body.case-gallery-layout .site-shell .sidebar :is(.about-working-facts, .about-toolkit) { padding: 2px 12px; }
 html body.case-gallery-layout .site-shell .sidebar :is(.about-working-facts, .about-toolkit) dd { margin-top: 8px; }
-@media (min-width: 810px) and (max-width: 1100px) { html body.case-gallery-layout .sidebar .case-facts > div:not(.case-tools-fact) { display: block; } }
-@media (max-width: 360px) { html body.case-gallery-layout .sidebar .case-facts > div:not(.case-tools-fact) { display: block; } }
+@media (min-width: 810px) and (min-height: 501px) and (max-width: 1240px), (min-width: 1024px) and (max-width: 1240px) { html body.case-gallery-layout .sidebar .case-facts > div { display: block; } }
+@media (max-width: 360px) { html body.case-gallery-layout .sidebar .case-facts > div { display: block; } }
 /* Lists are lines of type with a prompt, not pills. */
 html body .site-shell .sidebar :is(.case-feature-list, .case-delivery-checklist) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
 html body.case-gallery-layout .site-shell .sidebar :is(.case-feature-list, .case-delivery-checklist) > li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--led-2); }
@@ -422,13 +431,14 @@ html body .site-shell .main-pane .card-tool-name { opacity: 1; display: none; wh
 /* Previous and next project: two channels at the end of the page. */
 html body .site-shell .main-pane .case-gallery-footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 28px; padding-top: 16px; border-top: 2px dotted var(--led-rule); }
 html body .site-shell .main-pane .case-gallery-footer a { display: block; min-width: 0; padding: 4px 6px; margin: -4px -6px; color: #fff; text-transform: uppercase; }
-html body .site-shell .main-pane .case-gallery-footer a[rel=next] { text-align: right; }
+html body .site-shell .main-pane .case-gallery-footer a[rel=next] { text-align: end; }
 html body .site-shell .main-pane .case-gallery-footer small { display: block; color: var(--led-3); text-transform: none; }
 html body .site-shell .main-pane .case-gallery-footer a:is(:hover, :focus-visible) { background: var(--lit); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
 html body .site-shell .main-pane .case-gallery-footer a:is(:hover, :focus-visible) small { color: #000; }
 html body .site-shell .main-pane .case-gallery-footer .nav-thumb { display: none; }
-@media (max-width: 809px) { html body .site-shell .main-pane .case-gallery-footer { flex-direction: column; gap: 14px; } html body .site-shell .main-pane .case-gallery-footer a { width: 100%; } }
-@media (min-width: 810px) and (max-width: 1100px) { html body .site-shell .main-pane .case-gallery-footer a { font-size: 16px !important; line-height: 22px !important; } }
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { html body .site-shell .main-pane .case-gallery-footer { flex-direction: column; gap: 14px; } html body .site-shell .main-pane .case-gallery-footer a { width: 100%; } }
+@media (min-width: 810px) and (min-height: 501px) and (max-width: 1100px), (min-width: 1024px) and (max-width: 1100px) { html body .site-shell .main-pane .case-gallery-footer a { font-size: 16px !important; line-height: 22px !important; } }
+@media (min-width: 810px) and (min-height: 501px) and (max-width: 1023px) { html body .site-shell .main-pane .case-gallery-footer { flex-direction: column; gap: 14px; } html body .site-shell .main-pane .case-gallery-footer a { width: 100%; } }
 /* ---------- The list under the tapes: a tape library. Every project in the same small monitor, its code lit beside the name ---------- */
 html body .site-shell .work-grid, html body .site-shell .work-grid.masonry, html body .site-shell .work-grid[data-filter] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 34px 26px; height: auto !important; }
 html body .site-shell .work-grid.masonry > .project-card { position: relative; top: auto; left: auto; width: auto; }
@@ -439,10 +449,16 @@ html body .site-shell .work-grid :is(.project-media, .photo-project-media) :is(i
 html body .site-shell .work-grid :is(.project-media, .photo-project-media) img { filter: grayscale(.55) brightness(.78) contrast(1.08); transition: filter 220ms steps(4, end); }
 /* The picture sits behind glass: lines and a little falloff at the edges. */
 html body .site-shell .work-grid :is(.project-media, .photo-project-media)::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 42px rgba(0, 0, 0, .55); transition: opacity 220ms steps(4, end); }
-html body .site-shell .work-grid .project-caption { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 16px 0 0; opacity: 1; transform: none; }
+/* A name is never cut. On a narrow card the kind of work stands on its own line under it; on a wide one it keeps its place at the right. */
+html body .site-shell .work-grid .project-link { container-type: inline-size; }
+html body .site-shell .work-grid .project-caption { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 10px; margin: 0; padding: 16px 0 0; opacity: 1; transform: none; }
 html body .site-shell .work-grid .project-caption::before { content: attr(data-code); flex: none; padding: 0 6px; background: rgba(255, 255, 255, .16); color: #fff; }
-html body .site-shell .work-grid .project-title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; color: #fff; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-html body .site-shell .work-grid .project-category { flex: none; color: var(--led-3); }
+html body .site-shell .work-grid .project-title { min-width: 0; margin: 0; overflow: visible; color: #fff; text-transform: uppercase; white-space: normal; }
+html body .site-shell .work-grid .project-category { grid-column: 2; color: var(--led-3); text-align: start; }
+@container (min-width: 400px) {
+  html body .site-shell .work-grid .project-caption { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html body .site-shell .work-grid .project-category { grid-column: 3; text-align: end; }
+}
 /* Pointing at a tape: its monitor comes on, the frame lights, the code becomes a lit PLAY tag. */
 html body .site-shell .work-grid .project-link:is(:hover, :focus-visible) :is(.project-media, .photo-project-media) { outline: 2px solid #fff; box-shadow: 0 0 22px rgba(255, 255, 255, .16); }
 html body .site-shell .work-grid .project-link:is(:hover, :focus-visible) :is(.project-media, .photo-project-media) img { filter: none; }
@@ -450,11 +466,11 @@ html body .site-shell .work-grid .project-link:is(:hover, :focus-visible) :is(.p
 html body .site-shell .work-grid .project-link:is(:hover, :focus-visible) .project-caption::before { content: "\25B6 " attr(data-code); background: var(--lit) var(--lit-mesh); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
 html body .site-shell .work-grid .project-link:focus-visible { outline: 0; }
 @media (prefers-reduced-motion: reduce) { html body .site-shell .work-grid :is(.project-media, .photo-project-media) img, html body .site-shell .work-grid :is(.project-media, .photo-project-media)::after { transition: none; } }
-@media (hover: hover) and (pointer: fine) and (min-width: 810px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 810px) and (min-height: 501px), (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .card-tools { opacity: 0; transition: opacity 180ms ease; }
   .project-link:is(:hover, :focus-visible) .card-tools { opacity: 1; }
 }
-@media (max-width: 809px) { .work-all-label { display: block; margin: 12px 0 16px; } }
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) { .work-all-label { display: block; margin: 12px 0 16px; } }
 /* The name at the end of the list. */
 .work-closing { container-type: inline-size; margin-top: 44px; padding-top: 22px; border-top: 2px dotted var(--led-rule); }
 .work-closing-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -518,13 +534,19 @@ html body .mobile-switch .tab-stretch { display: none !important; }
 html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-plate :is(.ui-sound-toggle, .tv-lang-key):focus-visible, .tv-lang-phone:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* The language menu: the on-screen menu of an old set. */
-html body .tv-lang { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 22px 18px; border: 0; background: rgba(0, 0, 0, .94); color: #fff; font: 400 16px/22px "DT LED", "Inter Tight", sans-serif; font-synthesis: none; font-kerning: none; overflow: auto; text-shadow: 0 0 5px rgba(255, 255, 255, .2); }
+html body .tv-lang { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 22px 18px; border: 0; background: #000; color: #fff; font: 400 16px/22px "DT LED", "Inter Tight", sans-serif; font-synthesis: none; font-kerning: none; overflow: auto; text-shadow: 0 0 5px rgba(255, 255, 255, .2); }
 .tv-lang:not([open]) { display: none; }
 .tv-lang::backdrop { background: transparent; }
-html body .tv-lang-title { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 24px; line-height: 33px; color: #fff; }
+/* The name of the menu and its way out stay on top while the list scrolls. */
+html body .tv-lang-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; margin: -12px -18px 6px; padding: 10px 18px; background: #000; }
+html body .tv-lang-title { display: flex; flex: 1 1 auto; align-items: center; gap: 10px; min-width: 0; margin: 0; font-size: 24px; line-height: 33px; color: #fff; }
+@media (max-width: 340px) { html body .tv-lang-title { font-size: 16px; line-height: 22px; } }
+html body .tv-lang-close { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 2px dotted rgba(255, 255, 255, .62); border-radius: 0; background: #000; color: var(--lit); box-shadow: none; cursor: pointer; transition: none; }
+html body .tv-lang-close:is(:hover, :active, :focus-visible) { border: 2px solid var(--lit); background: var(--lit) var(--lit-mesh); color: #000; outline: 0; }
+html body .tv-lang-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; shape-rendering: crispEdges; }
 .tv-lang-title::after { content: ''; flex: 1 1 24px; height: 12px; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .5) 0 2px, transparent 2px 4px); }
-.tv-lang-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 10px; }
-html body .tv-lang-list button { position: relative; display: block; width: 100%; min-height: 44px; padding: 5px 12px 5px 30px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--led-2); font: 400 24px/33px "DT LED", "Inter Tight", sans-serif; font-synthesis: none; font-kerning: none; text-align: left; cursor: pointer; transition: none; }
+html body .tv-lang-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, calc(50% - 5px)), 1fr)); gap: 4px 10px; }
+html body .tv-lang-list button { position: relative; display: block; width: 100%; min-height: 44px; padding: 5px 12px 5px 30px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--led-2); font: 400 18px/24px "DT LED", "Inter Tight", sans-serif; font-synthesis: none; font-kerning: none; text-align: left; cursor: pointer; transition: none; }
 .tv-lang-list button::before { content: ''; position: absolute; left: 12px; top: 50%; width: 6px; height: 10px; margin-top: -5px; }
 html body .tv-lang-list button:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .16); color: #fff; outline: 0; }
 .tv-lang-list button:is(:hover, :focus-visible)::before { background: #fff; }
@@ -551,18 +573,8 @@ html body .mobile-switch.is-stretching a[aria-current]:not(.is-target)::before {
 html body .mobile-switch .tab-stretch { display: none !important; }
 html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-plate :is(.ui-sound-toggle, .tv-lang-key):focus-visible, .tv-lang-phone:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* The language menu: the on-screen menu of an old set. */
-.tv-lang { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 22px 18px; border: 0; background: rgba(0, 0, 0, .9); color: #fff; font: 400 16px/22px "DT LED", "Inter Tight", sans-serif; font-synthesis: none; overflow: auto; }
-.tv-lang:not([open]) { display: none; }
-.tv-lang::backdrop { background: transparent; }
-.tv-lang-title { margin: 0 0 14px; font-size: 24px; line-height: 33px; color: #fff; }
-.tv-lang-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 8px; }
-.tv-lang-list button { display: block; width: 100%; min-height: 40px; padding: 4px 10px; border: 2px dotted transparent; background: transparent; color: var(--led-2); font: inherit; text-align: left; cursor: pointer; }
-.tv-lang-list button:is(:hover, :focus-visible) { border-color: #fff; color: #fff; outline: 0; }
-.tv-lang-list button[aria-current] { background: var(--lit) var(--lit-mesh); color: #000; -webkit-text-stroke: .55px #000; }
-
 /* ---------- Phones: one screen, the channels are real keys along the bottom on a graphite strip ---------- */
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body::after { content: ''; position: fixed; inset: 0; z-index: 25; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px); }
   html body .work-stream { display: none; }
   /* The words start as far below the name as on every other page. */
@@ -575,13 +587,43 @@ html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-pla
   .case-gallery-layout .case-gallery-bar .case-gallery-links { display: none; }
   html body .site-shell .case-gallery-bar { justify-content: flex-end; }
   html body .mobile-switch, html body.case-gallery-layout .mobile-switch, html body.about-layout-page .mobile-switch, html body.information-layout-page .mobile-switch {
-    position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 44px; gap: 6px; height: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); transform: none; border: 0; border-radius: 0; background: linear-gradient(to bottom, #39393c, #2b2b2e 40%, #232325); backdrop-filter: none; box-shadow: 0 -1px 0 #030303, inset 0 1px 0 rgba(255, 255, 255, .2);
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)) 44px; gap: 6px; height: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); transform: none; border: 0; border-radius: 0; background: linear-gradient(to bottom, #39393c, #2b2b2e 40%, #232325); backdrop-filter: none; box-shadow: 0 -1px 0 #030303, inset 0 1px 0 rgba(255, 255, 255, .2);
   }
   html body .site-shell .ui-sound-toggle { width: 44px; min-height: 44px; border: 2px dotted rgba(255, 255, 255, .72); border-radius: 0; background: rgba(0, 0, 0, .55); box-shadow: none; color: #fff; }
+  /* The list ends with the name, just above the keys. The canvas already keeps room under it for falling dots. */
+  html body .site-shell .work-closing { padding-bottom: 0; }
+  /* The marks on the CV's line are wider than the margin they hang in. */
+  html body .site-shell .main-pane:has(.cv-doc) { overflow-x: clip; }
+  html body .site-shell .work-closing-name { margin-bottom: -40px; padding-bottom: 0; }
+}
+/* The photo series on a phone: the pictures follow the opening words, the card and the address close the page. */
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
+  html body.photography-layout-page .site-shell { display: flex; flex-direction: column; }
+  html body.photography-layout-page .site-shell :is(.sidebar, .sidebar > .profile-content) { display: contents; }
+  html body.photography-layout-page .site-shell .sidebar > .profile-content > * { margin-inline: 20px; }
+  html body.photography-layout-page .site-shell .sidebar > .profile-content > .case-back { align-self: flex-start; margin-top: 16px; }
+  html body.photography-layout-page .site-shell .main-pane { order: 1; margin-top: 28px; }
+  html body.photography-layout-page .site-shell .sidebar > .profile-content > :is(.case-reachout, .case-sidebar-footer) { order: 2; width: auto !important; }
+  /* The hint is about a mouse and arrow keys. */
+  html body.photography-layout-page .site-shell .sidebar > .profile-content > .information-section { display: none; }
+  html body.photography-layout-page .site-shell .sidebar > .profile-content > .case-reachout { margin-top: 12px; }
+}
+/* A phone on its side and a small tablet: the opening lines take the room there is. */
+@media (min-width: 560px) and (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
+  body:is([data-page=home], [data-page=work]) .sidebar-statement { max-width: 54ch; }
+}
+/* The narrowest phones: smaller lettering on the keys, so every word stays inside its own. */
+@media (max-width: 374px) {
+  html body .mobile-switch a, html body .mobile-switch a:hover:not([aria-current]) { font-size: 10.5px; letter-spacing: .04em; }
+}
+@media (max-width: 430px) {
+  html body.photography-layout-page .site-shell .case-gallery-count { display: none; }
+  html body .mobile-switch a, html body .mobile-switch a:hover:not([aria-current]) { padding-inline: clamp(2px, calc(2px + (100vw - 320px) * .1), 6px); }
+  html:lang(hu) body .mobile-switch a, html:lang(hu) body .mobile-switch a:hover:not([aria-current]) { font-size: clamp(9px, 2.6vw, 11.5px); letter-spacing: 0; }
 }
 
 /* ---------- On a computer screen the page is the set ---------- */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   :root {
     --sidebar-width: clamp(390px, 33.333vw, 480px);
     --m: 16px; --wall: 18px; --swell: 9px; --gap: 8px; --deck: 72px; --plate: 10px; --screen-r: 30px; --pad: 34px;
@@ -667,13 +709,18 @@ html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-pla
     position: sticky; top: 0; z-index: 14; display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; height: 98px; min-height: 98px; margin: -64px calc(var(--pad) * -1) 8px; padding: 54px var(--pad) 8px; backdrop-filter: none; box-shadow: none; background: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0));
   }
   html body.tv-show .site-shell .main-pane .work-toolbar { background: none; }
-  html body .site-shell .work-toolbar .work-filters { flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  /* Where the row is longer than the screen, the edge that hides something goes soft (--fade-l and --fade-r, set by app.js). */
+  html body .site-shell .work-toolbar .work-filters {
+    flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+  }
   html body .site-shell .work-toolbar .work-filters::-webkit-scrollbar { display: none; }
   html body .site-shell .work-toolbar .toolbar-utilities { flex: none; display: flex; align-items: center; gap: 0; }
 
   /* The deck: one line, the same on every page. */
   html body .mobile-switch, html body.case-gallery-layout .mobile-switch, html body.about-layout-page .mobile-switch, html body.information-layout-page .mobile-switch {
-    position: fixed; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; left: var(--m); right: auto; top: auto; bottom: 14px; width: calc(var(--sidebar-width) - var(--m) - var(--gap)); height: 44px; margin: 0; padding: 0; transform: none; background: transparent; backdrop-filter: none; border: 0; border-radius: 0; box-shadow: none;
+    position: fixed; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); gap: 6px; left: var(--m); right: auto; top: auto; bottom: 14px; width: calc(var(--sidebar-width) - var(--m) - var(--gap)); height: 44px; margin: 0; padding: 0; transform: none; background: transparent; backdrop-filter: none; border: 0; border-radius: 0; box-shadow: none;
   }
   .mobile-switch .tv-lang-phone { display: none; }
   .tv-plate { position: fixed; z-index: 20; display: flex; align-items: center; gap: 6px; left: calc(var(--sidebar-width) + var(--gap)); right: var(--m); bottom: 14px; height: 44px; pointer-events: none; view-transition-name: tv-plate; }
@@ -699,17 +746,28 @@ html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-pla
   @media (max-width: 1000px) {
     .tv-dial-s { display: none; }
   }
+  /* A tablet held upright has no room for the display: the keys stand alone, evenly spread, rather than beside a sliver of it. */
+  @media (max-width: 940px) {
+    .tv-plate { justify-content: space-between; }
+    .tv-led, .tv-power { display: none; }
+  }
   /* The language menu opens on the tube, with the same curve. */
   html body .tv-lang { inset: auto; left: var(--tube-left); top: var(--glass-top); width: calc(100vw - var(--tube-left) - var(--tube-right)); height: var(--tube-h); padding: 62px var(--pad) 40px; border-radius: var(--screen-r); background: transparent; }
   html.crt body .tv-lang { filter: url(#crt-main); }
   /* Thirty channels, five to a row, filling the screen. */
   html body .tv-lang[open] { display: flex; flex-direction: column; }
+  html body .tv-lang-head { position: static; flex: none; margin: 0 0 12px; padding: 0; background: none; }
   html body .tv-lang .tv-lang-list { flex: 1 1 auto; min-height: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
   html body .tv-lang .tv-lang-list button { flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 0; padding: 4px; font-size: 20px; line-height: 25px; text-align: center; }
   .tv-lang-flag { width: 44px; height: 30px; }
   @media (max-height: 800px), (max-width: 1240px) {
     html body .tv-lang .tv-lang-list button { gap: 4px; font-size: 15px; line-height: 19px; }
     .tv-lang-flag { width: 30px; height: 20px; }
+  }
+  /* An upright tablet: three to a row, or the names run into each other. */
+  @media (max-width: 900px) {
+    html body .tv-lang .tv-lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    html body .tv-lang-title { font-size: 16px; line-height: 22px; }
   }
   /* The dark behind the menu lies under the light on the contour and fills the glass to its corners; only the words are bent. */
   body.lang-open .tv-spill { background: rgba(0, 0, 0, .97); }
@@ -730,13 +788,13 @@ html body .mobile-switch a:focus-visible, .tv-transport a:focus-visible, .tv-pla
   html body .site-shell .main-pane .stream-skip:not(:hover, :active, :focus-visible) { background: #000 !important; }
   .work-all-label { display: block; margin: 40px 0 16px; scroll-margin-top: 106px; }
 }
-@media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 810px) and (min-height: 501px) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html body .work-stream { --stream-step: 220px; position: relative; height: calc(var(--tube-h) + 19 * var(--stream-step)); }
   .stream-stage { position: sticky; top: 0; z-index: 13; height: var(--tube-h); overflow: clip; container-type: size; }
   .stream-stage.is-pulled { cursor: grabbing; user-select: none; }
 }
 /* With less motion asked for, the list is the whole panel. */
-@media (min-width: 810px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 810px) and (min-height: 501px) and (prefers-reduced-motion: reduce), (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   html body .work-stream { display: none !important; }
 }
 @media print {
@@ -769,13 +827,14 @@ html body .site-shell .sidebar .services-step[open] > summary > .case-process-in
 @media screen {
   html.crt body .site-shell :is(.sidebar, .main-pane) { text-shadow: .9px 0 0 rgba(255, 60, 60, .36), -.9px 0 0 rgba(60, 150, 255, .32), 0 0 7px rgba(255, 255, 255, .24); }
 }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .tv-led :is(canvas, .tv-led-first) { filter: drop-shadow(1.5px 0 0 rgba(255, 64, 64, .3)) drop-shadow(-1.5px 0 0 rgba(64, 140, 255, .3)) drop-shadow(0 0 2px rgba(255, 255, 255, .55)) drop-shadow(0 0 7px rgba(255, 255, 255, .28)); }
   .tv-led .tv-led-glow { position: absolute; z-index: 3; left: 9px; top: 8px; display: block; pointer-events: none; image-rendering: auto; opacity: .62; mix-blend-mode: screen; filter: blur(7px) brightness(1.5); transform: scale(1.02, 1.5); }
 }
 
 /* ---------- Rotating silver marks beside platform figures: 36 frames on one strip, moved by the compositor ---------- */
-.spin-icon { display: inline-block; flex: none; width: var(--s, 44px); height: var(--s, 44px); overflow: hidden; vertical-align: middle; pointer-events: none; }
+/* The strip of frames always runs left to right, in Arabic, Persian, Hebrew and Urdu as well: otherwise it slides out of its window. */
+.spin-icon { display: inline-block; direction: ltr; flex: none; width: var(--s, 44px); height: var(--s, 44px); overflow: hidden; vertical-align: middle; pointer-events: none; }
 html body .spin-icon > img { display: block; width: calc(var(--s, 44px) * 36) !important; max-width: none !important; height: var(--s, 44px) !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; object-fit: fill !important; background: none !important; filter: none !important; animation: spin-icon 3.6s steps(36) infinite; }
 @keyframes spin-icon { to { transform: translateX(calc(var(--s, 44px) * -36)); } }
 @keyframes spin-bg { to { background-position-x: var(--spin-to); } }
@@ -797,11 +856,12 @@ html body .site-shell :is(.contact-contra-badge, .contact-whatsapp-button) .spin
 /* The silver marks are objects on the black screen: no white tile behind any of them. */
 html body .site-shell .tool-logo, html body .site-shell .tool-logo.logo-light, html body .site-shell .tool-logo.logo-wordmark { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
 html body .site-shell .case-stat-line:has(> .spin-icon) { display: grid !important; grid-template-columns: 44px auto minmax(0, 1fr); align-items: center; column-gap: 12px; }
-html body .site-shell .case-evidence-metric:has(.spin-icon) .case-evidence-context { padding-left: 56px; }
+html body .site-shell .case-evidence-metric:has(.spin-icon) .case-evidence-context { padding-inline-start: 56px; }
 html body .site-shell .community-post:has(> .spin-icon) { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: center; }
 html body .site-shell .community-post > .spin-icon { grid-row: 1 / span 3; align-self: start; }
-html body .site-shell .profile-proof-stats:has(> .spin-icon) { position: relative; padding-left: 56px; min-height: 44px; }
+html body .site-shell .profile-proof-stats:has(> .spin-icon) { position: relative; padding-inline-start: 56px; min-height: 44px; }
 html body .site-shell .profile-proof-stats > .spin-icon { position: absolute; left: 0; top: 50%; margin-top: -22px; }
+html[dir=rtl] body .site-shell .profile-proof-stats > .spin-icon { left: auto; right: 0; }
 
 /* ---------- Awards: a turning cup and star, one row each. The whole row is the link ---------- */
 html body .site-shell .sidebar .profile-awards { margin-top: 24px; }
@@ -817,14 +877,14 @@ html body .site-shell .sidebar .profile-award-copy > em::after { content: " \219
 html[dir=rtl] body .site-shell .sidebar .profile-award-copy > em::after { content: " \2190"; }
 html body .site-shell .sidebar .profile-award:is(:hover, :focus-visible) .profile-award-copy > strong { background: var(--lit) var(--lit-mesh); color: #000; justify-self: start; }
 html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotted #fff; outline-offset: 4px; }
-@media (max-width: 809px) {
+@media (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
   body:is([data-page=home], [data-page=work]) .site-shell .sidebar .profile-awards { grid-column: 1 / -1; order: 9; margin-top: 16px; }
   /* Phones keep the prize only, so the work still starts soon. */
   body:is([data-page=home], [data-page=work]) .site-shell .sidebar .profile-awards-list > li + li { display: none; }
 }
 
 /* ---------- The pictures on the tube switch on like little sets when the start-up hands over: a line of light that opens, tilting up into place ---------- */
-@media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 810px) and (min-height: 501px) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html.booted body .site-shell .main-pane .case-masonry { perspective: 1400px; }
   html.booted body .site-shell .main-pane .case-masonry:not(.is-positioned) > .case-visual-card { position: relative; }
   html.booted body .site-shell .main-pane .case-masonry > .case-visual-card:nth-child(-n+6) { animation: card-on 1050ms cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: calc(var(--n, 0) * 90ms + 160ms); transform-origin: 50% 60%; }
@@ -847,7 +907,7 @@ html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotte
 
 /* ---------- The theme switch: a satin key sliding in its well, a moon or a sun in dots, lit from below ---------- */
 .tv-theme { display: none; }
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .tv-plate > .tv-theme { pointer-events: auto; }
   .tv-theme { position: relative; display: block; flex: none; width: 80px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
   .tv-theme::before { content: ''; position: absolute; inset: 0; box-sizing: border-box; border-style: solid; border-width: 18px; border-image: url("/assets/tv-well.webp?v=ab82de6057") 54 fill / 18px stretch; border-radius: 14px; }
@@ -869,7 +929,7 @@ html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotte
 }
 
 /* ---------- Light theme: paper-white screens with black dots. Pictures, videos and the 3D tube keep their true colours ---------- */
-@media screen and (min-width: 810px) {
+@media screen and (min-width: 810px) and (min-height: 501px), screen and (min-width: 1024px) {
   html.theme-light body .site-shell :is(.sidebar, .main-pane), html.theme-light .tv-lang, html.theme-light .tv-boot { filter: invert(1); }
   html.theme-light.crt body main.main-pane, html.theme-light.crt body .tv-lang { filter: url(#crt-main) invert(1); }
   html.theme-light.crt.site-glass body main.main-pane { filter: invert(1); }
@@ -904,7 +964,7 @@ html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotte
 
 
 /* The screensaver: the whole tube as one LED matrix, fading in over the page and gone at the first touch. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .tube-saver { position: absolute; z-index: 30; left: 0; top: 0; width: 100%; height: var(--tube-h); opacity: 0; transition: opacity 900ms ease; background: #000; pointer-events: none; }
   .tube-saver canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; -webkit-mask: var(--dot-mask) 0 0 / 3px 3px; mask: var(--dot-mask) 0 0 / 3px 3px; }
   .tube-saver.is-on { opacity: 1; }
@@ -912,7 +972,7 @@ html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotte
 }
 
 /* Every so often the set checks who is on the panel: brackets lock on the portrait and a scan bar passes over it. */
-@media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 810px) and (min-height: 501px) and (prefers-reduced-motion: no-preference), (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html body .site-shell .identity-portrait::before {
     content: ''; position: absolute; z-index: 2; inset: -5px; pointer-events: none; opacity: 0;
     background:
@@ -933,7 +993,7 @@ html body .site-shell .sidebar .profile-award:focus-visible { outline: 2px dotte
 
 /* ---------- The inner edge of each screen: a hairline groove, and the light that runs along it as the screen scrolls ---------- */
 .tv-ring { display: none; }
-@media screen and (min-width: 810px) {
+@media screen and (min-width: 810px) and (min-height: 501px), screen and (min-width: 1024px) {
   .tv-ring { display: block; z-index: 12; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, .075); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55); pointer-events: none; }
   .tv-rings { position: fixed; z-index: 13; left: 0; top: 0; pointer-events: none; }
   /* On the light set the groove is dark. */
@@ -961,7 +1021,7 @@ html body .site-shell :is(.sidebar, .main-pane) a.is-writing { position: relativ
 
 /* ---------- The set has been lived with: fine scratches and rubbed spots on the body and bezels, never on the glass ---------- */
 .tv-wear { display: none; }
-@media screen and (min-width: 810px) {
+@media screen and (min-width: 810px) and (min-height: 501px), screen and (min-width: 1024px) {
   .tv-wear {
     --tube-w: calc(100vw - var(--tube-left) - var(--tube-right));
     display: block; position: fixed; z-index: 14; inset: 0; pointer-events: none;
@@ -979,7 +1039,7 @@ html body .site-shell :is(.sidebar, .main-pane) a.is-writing { position: relativ
 
 /* ---------- The hologram on the big screen (Contact: the digital copy, Services: the teleshopping channel) ---------- */
 html.holo-on body .site-shell .main-pane .case-masonry { display: none !important; }
-@media screen and (min-width: 810px) {
+@media screen and (min-width: 810px) and (min-height: 501px), screen and (min-width: 1024px) {
   html body .site-shell .main-pane .holo-stage { position: sticky; top: 0; height: var(--tube-h); margin: -64px calc(var(--pad) * -1) -60px; overflow: hidden; background: #000; }
   .holo-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
   .holo-hud { position: absolute; inset: 0; pointer-events: none; }
@@ -993,7 +1053,7 @@ html.holo-on body .site-shell .main-pane .case-masonry { display: none !importan
   html body .site-shell .main-pane .holo-labels { position: absolute; left: var(--pad); top: 68px; display: grid; gap: 12px; text-transform: uppercase; }
   html body .site-shell .main-pane .holo-labels dt { color: var(--led-3); }
   html body .site-shell .main-pane .holo-labels dd { color: #fff; }
-  html body .site-shell .main-pane .holo-say { position: absolute; left: var(--pad); right: var(--pad); bottom: 50px; min-height: 33px; text-align: center; text-transform: uppercase; color: #fff; font-size: 24px !important; line-height: 33px !important; text-shadow: 0 0 5px #000, 0 0 12px #000, 0 0 2px #000; }
+  html body .site-shell .main-pane .holo-say { position: absolute; left: var(--pad); right: var(--pad); bottom: 18px; min-height: 66px; text-align: center; text-transform: uppercase; color: #fff; font-size: 24px !important; line-height: 33px !important; text-shadow: 0 0 5px #000, 0 0 12px #000, 0 0 2px #000; }
   html body .site-shell .main-pane .holo-say.is-typing::after { content: ''; display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: #fff; }
   /* The channel: what is on the turntable, its price, how to order. */
   html body .site-shell .main-pane .holo-shop .holo-count { position: absolute; right: var(--pad); top: 68px; color: var(--led-3); }
@@ -1004,14 +1064,33 @@ html.holo-on body .site-shell .main-pane .case-masonry { display: none !importan
   html body .site-shell .main-pane .holo-shop .holo-cta:hover { border: 2px solid var(--lit); background: var(--lit) var(--lit-mesh); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
   html body .site-shell .main-pane .holo-shop .holo-joke { position: absolute; right: var(--pad); bottom: 48px; color: var(--led-2); text-transform: uppercase; animation: boot-blink 1.6s steps(2, start) infinite; }
 }
+/* A tablet on its side: who he is stands in one row above the head, not beside it, where the hat covers the words. */
+@media (min-width: 1024px) and (max-width: 1340px) and (orientation: landscape) {
+  html body .site-shell .main-pane .holo-labels { right: var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+  .holo-brackets { top: 122px; }
+}
+/* Beside the head there is room for about eighteen letters; longer words take a second line. */
+@media (min-width: 1341px) and (max-width: 1439px) and (orientation: landscape) { html body .site-shell .main-pane .holo-labels { max-width: 204px; } }
+/* An upright tablet: the name on one line, and the blinking line goes under the button, never into it. */
+@media (min-width: 810px) and (min-height: 501px) and (max-width: 1100px), (min-width: 1024px) and (max-width: 1100px) {
+  html body .site-shell .main-pane .holo-shop .holo-name { right: var(--pad); bottom: 144px; }
+  html body .site-shell .main-pane .holo-shop .holo-price { bottom: 102px; }
+  html body .site-shell .main-pane .holo-shop .holo-cta { bottom: 48px; }
+  html body .site-shell .main-pane .holo-shop .holo-joke { left: var(--pad); right: auto; bottom: 16px; white-space: nowrap; }
+}
 
 /* The set is one size: no pinching. Pictures opened full screen keep their own zoom. */
 body:not(.image-open) { touch-action: pan-x pan-y; }
 
 /* As the 3D picture lifts off at the end of the tapes, its lower edge dissolves into the screen: never a hard line. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   html body .stream-stage::after { content: ''; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--stage-fade, 0px); background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000 72%); pointer-events: none; }
 }
+
+/* The calendar did not load: the key to try again is a key like the others. */
+html body .site-shell .booking-retry { width: auto; height: auto; min-height: 44px; margin-top: 12px; padding: 0 16px; border: 2px dotted rgba(255, 255, 255, .72); border-radius: 0; background: rgba(0, 0, 0, .55); color: #fff; text-transform: uppercase; white-space: nowrap; }
+html body .site-shell .booking-retry:hover { border: 2px solid var(--lit); background: var(--lit) var(--lit-mesh); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
+html body .site-shell .booking-retry[hidden] { display: none; }
 
 /* The picture viewer and the player are part of the same television: black glass, LED lettering, dotted keys, a tape counter. */
 @media screen {
@@ -1045,9 +1124,47 @@ body:not(.image-open) { touch-action: pan-x pan-y; }
   html body .lightbox .image-loading { font-size: 16px; line-height: 22px; color: var(--lit); }
 }
 @media (max-width: 599px) { html body .video-player { width: calc(100% - 24px); bottom: 64px; } html body .video-player-chapter-label { display: none; } }
+/* Under a finger every key of the viewer is 44 pixels high, and so is the line to drag along. */
+@media (pointer: coarse), (max-width: 809px), (max-width: 1023px) and (max-height: 500px) {
+  html body .lightbox button { height: 44px; }
+  html body .lightbox .video-player button, html body .video-player-speed { height: 44px; min-height: 44px; }
+  html body .lightbox-previous, html body .lightbox-next { top: calc(50% - 22px); }
+  html body .video-player { padding: 4px 10px 8px; }
+  html body .video-player-track { height: 40px; }
+}
+/* On a phone the two arrows stand in the bottom corners, beside the caption, and not on the picture. */
+@media (max-width: 599px) {
+  html body .lightbox-previous, html body .lightbox-next { top: auto; bottom: 12px; }
+  html body .lightbox-caption > #image-title, html body .lightbox-caption > small:not([hidden]) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  html body .lightbox-caption > small:not([hidden]), html body .lightbox:has(#lightbox-video:not([hidden])) #image-title { -webkit-line-clamp: 2; }
+}
+@media (max-width: 374px) {
+  html body .lightbox-caption { left: 58px; right: 58px; }
+  html body .video-player { width: calc(100% - 16px); padding-inline: 6px; }
+  html body .video-player-controls { gap: 6px; }
+  html body .video-player-time::before { content: none; }
+  html body .video-player-speed { max-width: 62px; padding-inline: 6px 14px; }
+}
+/* A phone on its side: the picture or the film takes the height of the screen, the keys stand beside it and the player is one line. */
+@media (max-height: 500px) {
+  html body .lightbox-toolbar { inset: 12px 14px auto; }
+  html body .lightbox-previous, html body .lightbox-next { top: calc(50% - 22px); bottom: auto; }
+  html body .lightbox #image-zoom { position: absolute; right: 0; top: 50px; }
+  html body .lightbox-caption { bottom: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .lightbox-caption > small { display: inline; margin: 0 0 0 12px; }
+  html body .lightbox-caption > small[hidden], html body .lightbox:has(#lightbox-video:not([hidden])) .lightbox-caption { display: none; }
+  html body .video-player { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; bottom: 10px; width: min(780px, calc(100% - 28px)); padding: 3px 8px; }
+  html body .video-player[hidden], html body .video-player-chapter-label { display: none; }
+  html body .video-player-controls { display: contents; }
+  html body .video-player-track { order: 1; flex: 1 1 90px; }
+  html body .lightbox .video-player-controls > :is(button, select):not(:first-child) { order: 2; }
+  html body .lightbox:has(#lightbox-video:not([hidden])) .lightbox-toolbar > #image-count::before { content: none; }
+  html body .lightbox-caption > #image-title { display: inline; }
+  html body .video-player-status { order: 3; flex: 1 0 100%; }
+}
 
 /* The display asks a question: it can be clicked, and the two wind keys become its answers. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .tv-led.is-asking { pointer-events: auto; cursor: pointer; }
   .tv-transport a { position: relative; }
   .tv-transport a .tv-ask { position: absolute; inset: 0; display: grid; place-items: center; background: inherit; color: #fff; font: 400 14px/1 "DT LED", "Inter Tight", sans-serif; letter-spacing: .04em; text-shadow: 0 0 6px rgba(255, 255, 255, .6); pointer-events: none; animation: tv-ask 620ms steps(2, end) infinite; }
@@ -1057,7 +1174,7 @@ body:not(.image-open) { touch-action: pan-x pan-y; }
 @keyframes tv-ask { 50% { opacity: .55; } }
 
 /* The big screen handed over: a live website, or Wolfie. */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   html body .site-shell main.main-pane { position: relative; }
   .screen-layer { position: absolute; left: 0; right: 0; z-index: 40; overflow: hidden; background: #000; border-radius: var(--screen-r); }
   html.screen-taken .tube-top .tv-osd { visibility: hidden; }
@@ -1079,7 +1196,7 @@ body:not(.image-open) { touch-action: pan-x pan-y; }
 }
 
 /* Wolfie */
-@media (min-width: 810px) {
+@media (min-width: 810px) and (min-height: 501px), (min-width: 1024px) {
   .wolfie-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; touch-action: none; cursor: grab; }
   .wolfie-canvas.is-holding { cursor: grabbing; }
   html body .site-shell .main-pane .wolfie-hint, html body .site-shell .main-pane .wolfie-score { position: absolute; z-index: 3; margin: 0; color: #fff; font: 400 20px/1.1 "DT LED", "Inter Tight", sans-serif; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 255, 255, .45); pointer-events: none; }
@@ -1090,6 +1207,7 @@ body:not(.image-open) { touch-action: pan-x pan-y; }
 
 /* The flags are the one place in the menu with colour: three stripes in grey would all be the same country. */
 html body .tv-lang-list button { display: flex; align-items: center; gap: 10px; padding-left: 12px; }
+@media (max-width: 374px) { html body .tv-lang-list button { gap: 8px; padding-inline: 6px 2px; font-size: 16px; line-height: 22px; } }
 html body .tv-lang-list button::before { display: none; }
 .tv-lang-flag { display: block; flex: none; width: 30px; height: 20px; }
 html.theme-light .tv-lang-flag { filter: invert(1); }
