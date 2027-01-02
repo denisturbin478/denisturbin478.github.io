@@ -68,12 +68,13 @@ html:not(.booting):not(.boot-out) .tv-boot { display: none !important; }
   .tv-boot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .24) 0 1px, transparent 1px 3px); }
   .tv-boot ol { list-style: none; margin: 0; padding: 0; }
   /* The header scales with the tube, so a longer language still sits on one line. */
-  .tv-boot-tube { container-type: inline-size; }
+  html .tv-boot-tube { container-type: inline-size; display: flex; flex-direction: column; }
   .tv-boot-head { display: flex; justify-content: space-between; gap: 16px; font-size: clamp(16px, 2.6cqi, 24px); line-height: 1.375; white-space: nowrap; }
   .tv-boot-head > span:first-child { min-width: 0; overflow: hidden; }
   .tv-boot-rule { height: 4px; margin: 10px 0 20px; background: repeating-linear-gradient(to right, rgba(255, 255, 255, .55) 0 2px, transparent 2px 5px); }
-  .tv-boot-log { display: grid; gap: 8px; width: min(46%, 440px); }
-  .tv-boot-log li { position: relative; display: flex; align-items: baseline; gap: 8px; }
+  .tv-boot-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; width: min(46%, 440px); }
+  /* A value that does not fit beside its name takes a line of its own. */
+  .tv-boot-log li { position: relative; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 8px; }
   /* Each line is uncovered left to right, in steps like a printer, by a black block sliding off it. */
   .tv-boot-log li::after { content: ''; position: absolute; z-index: 1; top: -2px; bottom: -2px; left: -2px; right: -2px; background: #000; transform-origin: 100% 50%; animation: boot-uncover calc(var(--step) * 2.4) steps(16, end) calc(var(--i) * var(--step) * 1.6) both; }
   .tv-boot-log li::before { content: '>'; flex: none; }
@@ -83,24 +84,25 @@ html:not(.booting):not(.boot-out) .tv-boot { display: none !important; }
   .tv-boot-log li > b:not(.tv-boot-bar) { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .tv-boot-log li > i { flex: 1 1 12px; min-width: 12px; height: 2px; background: repeating-linear-gradient(to right, rgba(255, 255, 255, .5) 0 2px, transparent 2px 6px); }
   .tv-boot-log li > b { flex: none; padding: 0 6px; font-weight: 400; background: var(--lit); color: #000; text-shadow: none; -webkit-text-stroke: .5px #000; opacity: 0; animation: boot-on 1ms calc((var(--i) * 1.6 + 2.6) * var(--step)) forwards; }
-  .tv-boot-log li > b.tv-boot-bar { position: relative; width: 140px; height: 14px; padding: 0; background: repeating-linear-gradient(to right, rgba(255, 255, 255, .2) 0 10px, transparent 10px 14px); opacity: 1; animation: none; }
+  .tv-boot-log li > b.tv-boot-bar { position: relative; flex: 1000 1 84px; max-width: 140px; height: 14px; padding: 0; background: repeating-linear-gradient(to right, rgba(255, 255, 255, .2) 0 10px, transparent 10px 14px); opacity: 1; animation: none; }
   .tv-boot-bar i { position: absolute; inset: 0; background: repeating-linear-gradient(to right, #fff 0 10px, transparent 10px 14px); transform-origin: left; transform: scaleX(0); animation: boot-fill calc(var(--step) * 8) steps(10, end) calc(var(--step) * 8) forwards; }
   html.boot-tv .tv-boot-bar i { animation: none; transform: scaleX(var(--boot-p, .1)); transition: transform 240ms steps(5, end); }
   .tv-boot-ready { margin: 20px 0 0; opacity: 0; animation: boot-on 1ms calc(var(--step) * 11) forwards; }
   .tv-boot-cursor { display: inline-block; width: 10px; height: 18px; margin-left: 10px; vertical-align: -3px; background: #fff; animation: boot-blink 900ms steps(2, start) infinite; }
   .tv-boot-foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: flex; justify-content: space-between; color: var(--led-3); }
   /* The approach: a floor of wire lines rushing towards the screen, a ridge on the horizon, a target box. */
-  .tv-boot-scope { position: absolute; right: var(--pad); top: 96px; width: 42%; height: 50%; border: 1px dotted rgba(255, 255, 255, .4); overflow: hidden; perspective: 240px; }
+  .tv-boot-scope { position: absolute; inset-inline-end: var(--pad); top: 96px; width: 42%; height: 50%; border: 1px dotted rgba(255, 255, 255, .4); overflow: hidden; perspective: 240px; }
   .tv-boot-floor { position: absolute; left: -80%; right: -80%; top: 48%; height: 260%; transform-origin: 50% 0; transform: rotateX(80deg); background: repeating-linear-gradient(to right, rgba(255, 255, 255, .42) 0 1px, transparent 1px 30px), repeating-linear-gradient(to bottom, rgba(255, 255, 255, .42) 0 1px, transparent 1px 30px); animation: boot-fly 520ms linear infinite; }
   .tv-boot-horizon { position: absolute; left: 0; right: 0; top: 48%; height: 1px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .7); }
   .tv-boot-ridge { position: absolute; left: 0; bottom: 52%; width: 100%; height: 24%; opacity: .75; }
   .tv-boot-target { position: absolute; left: 50%; top: 28%; width: 66px; height: 44px; margin-left: -33px; border: 1px solid #fff; animation: boot-blink 1.2s steps(2, start) infinite; }
   .tv-boot-target::before, .tv-boot-target::after { content: ''; position: absolute; left: 50%; top: -12px; bottom: -12px; width: 1px; background: rgba(255, 255, 255, .6); }
   .tv-boot-target::after { left: -14px; right: -14px; top: 50%; bottom: auto; width: auto; height: 1px; }
-  .tv-boot-tag { position: absolute; left: 10px; top: 8px; max-width: calc(42% - 12px); overflow: hidden; white-space: nowrap; color: var(--led-2); }
-  .tv-boot-tag-r { left: auto; right: 10px; max-width: calc(58% - 20px); }
+  .tv-boot-tag { position: absolute; inset-inline-start: 10px; top: 8px; max-width: calc(42% - 12px); overflow: hidden; white-space: nowrap; color: var(--led-2); }
+  .tv-boot-tag-r { inset-inline: auto 10px; max-width: calc(58% - 20px); }
   /* Telemetry scrolling up the lower half of the tube. */
-  .tv-boot-data { position: absolute; left: var(--pad); bottom: 60px; width: min(52%, 470px); height: 154px; overflow: hidden; color: var(--led-3); -webkit-mask: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent); mask: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent); }
+  .tv-boot-data { position: absolute; inset-inline-start: var(--pad); bottom: 60px; width: min(52%, 470px); height: 154px; overflow: hidden; color: var(--led-3); -webkit-mask: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent); mask: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent); }
+  @container (min-width: 481px) { html[dir="rtl"] .tv-boot-data { left: auto; right: var(--pad); } }
   .tv-boot-data div { animation: boot-scroll 5.6s steps(56, end) infinite; }
   .tv-boot-data p { margin: 0; white-space: pre; }
   .tv-boot-data p::before { content: attr(data-t); }
@@ -143,20 +145,28 @@ html:not(.booting):not(.boot-out) .tv-boot { display: none !important; }
   .bs .bs-scan-x { animation-name: bs-scan-x; animation-duration: 1.2s; }
   /* A narrower tube: the log keeps its own column and the picture takes what is left. On an upright tablet the picture goes under the log. */
   .tv-boot-head > span:first-child { text-overflow: ellipsis; }
+  @container (max-width: 960px) {
+    .tv-boot-tag { max-width: calc(100% - 20px); }
+    .tv-boot-tag-r { top: auto; bottom: 8px; text-align: end; }
+  }
   @container (max-width: 760px) {
     .tv-boot-log { width: min(308px, 100%); }
-    .tv-boot-log li > b.tv-boot-bar { flex: 0 1 140px; width: auto; min-width: 42px; }
+    .tv-boot-log li:nth-child(5) > b { white-space: normal; text-align: end; }
     .tv-boot-scope, .tv-boot-scope.is-object { width: calc(100% - 2 * var(--pad) - 324px); }
-    .tv-boot-tag { max-width: calc(100% - 20px); }
-    .tv-boot-tag-r { top: auto; bottom: 8px; }
+    .tv-boot-tag { white-space: normal; }
   }
   @container (max-width: 480px) {
     .tv-boot-sub { display: none; }
+    .tv-boot-head { flex-wrap: wrap; row-gap: 0; }
+    .tv-boot-head > :last-child { margin-inline-start: auto; }
     .tv-boot-log { width: 100%; }
-    .tv-boot-scope, .tv-boot-scope.is-object { left: var(--pad); top: 316px; width: auto; height: calc(100% - 316px - 236px); }
-    .tv-boot-data { width: auto; right: var(--pad); }
+    .tv-boot-scope, .tv-boot-scope.is-object { position: relative; inset: auto; flex: 1 1 0; width: auto; height: auto; min-height: 0; margin: 20px 0 208px; }
+    .tv-boot-data { width: auto; inset-inline-end: var(--pad); }
     .bs { scale: 1.5 1.5 1.5; }
   }
+  /* A low screen has no room for everything: the log stays, the running numbers go, and on a narrow tube the picture goes too. */
+  @media (max-height: 740px) { .tv-boot-data { display: none; } }
+  @media (max-height: 799px) { @container (max-width: 480px) { .tv-boot-scope { display: none; } } }
   html.boot-out .tv-boot { animation: boot-out 560ms cubic-bezier(.22, .68, 0, 1) forwards; }
   /* A bright line runs down once as the picture locks on. */
   html.boot-out .tv-boot::before { content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 3px; background: #fff; box-shadow: 0 0 18px 4px rgba(255, 255, 255, .5); animation: boot-line 460ms cubic-bezier(.4, 0, .6, 1) forwards; }
