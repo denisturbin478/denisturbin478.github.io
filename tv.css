@@ -442,12 +442,6 @@ html body .site-shell .work-filters a[aria-current] { background: var(--lit) var
 .filter-indicator { display: none !important; }
 html body .site-shell #work-count { display: inline-flex; color: var(--led-2); white-space: nowrap; background: none; box-shadow: none; min-height: 0; padding: 0; }
 @media (max-width: 1720px) { html body .site-shell #work-count { display: none; } }
-/* On-line / Off-line is a two-way LED switch. */
-html body .site-shell .offline-switch { display: inline-flex; align-items: stretch; gap: 0; min-height: 34px; padding: 0; border: 2px dotted rgba(255, 255, 255, .6); background: none; }
-html body .site-shell .offline-switch i { display: none; }
-html body .site-shell .offline-switch span { display: inline-flex; align-items: center; padding: 3px 10px; color: var(--led-2); text-transform: uppercase; }
-html body .site-shell .offline-switch:not([aria-checked=true]) span:first-child, html body .site-shell .offline-switch[aria-checked=true] span:last-child { background: var(--lit) var(--lit-mesh); color: #000; text-shadow: none; -webkit-text-stroke: .55px #000; }
-html body .site-shell .offline-bar { align-items: center; gap: 8px 20px; padding: 0 0 16px; }
 /* Small tags over pictures read as a lit tag. */
 html body .site-shell .main-pane .case-media-label { top: 8px; left: 8px; padding: 1px 6px; background: #000; color: #fff; }
 /* Tool names on a project card: a stack of lit lines in the corner, inside the card. */
@@ -517,7 +511,7 @@ html body .project-preview :is(img, video) { border-radius: 0; box-shadow: none;
 .bio-stack-layer .bio-stack-pile canvas { display: block; width: 104px; height: 78px; }
 
 /* Without the filter, pictures still sit a little out of register, as tape does. */
-html:not(.crt) body .site-shell .main-pane :is(.project-media img, .case-gallery img, .case-media img, .photo-item img, .offline-stage img) { box-shadow: 2px 0 0 rgba(255, 64, 64, .14), -2px 0 0 rgba(64, 140, 255, .14); }
+html:not(.crt) body .site-shell .main-pane :is(.project-media img, .case-gallery img, .case-media img, .photo-item img) { box-shadow: 2px 0 0 rgba(255, 64, 64, .14), -2px 0 0 rgba(64, 140, 255, .14); }
 
 /* ---------- The pointer is the set's own: a pixel arrow, a pixel hand on anything that can be pressed ---------- */
 @media (hover: hover) and (pointer: fine) {
@@ -582,7 +576,7 @@ html body .tv-lang-list button[aria-current] { background: var(--lit) var(--lit-
 html body .tv-lang-note { margin: 18px 0 0; color: var(--led-3); }
 
 /* Without the filter, pictures still sit a little out of register, as tape does. */
-html:not(.crt) body .site-shell .main-pane :is(.project-media img, .case-gallery img, .case-media img, .photo-item img, .offline-stage img) { box-shadow: 2px 0 0 rgba(255, 64, 64, .14), -2px 0 0 rgba(64, 140, 255, .14); }
+html:not(.crt) body .site-shell .main-pane :is(.project-media img, .case-gallery img, .case-media img, .photo-item img) { box-shadow: 2px 0 0 rgba(255, 64, 64, .14), -2px 0 0 rgba(64, 140, 255, .14); }
 
 /* ---------- The real keys ---------- */
 html body .mobile-switch a, html body .mobile-switch a:hover:not([aria-current]), .tv-lang-phone {
